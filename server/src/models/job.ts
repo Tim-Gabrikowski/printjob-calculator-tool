@@ -1,6 +1,7 @@
 import { JobStates } from "@ctypes/enums";
 import { Model, DataTypes } from "sequelize";
 import type { Sequelize } from "sequelize";
+import { Buildplate } from "./buildplate";
 
 export class Job extends Model {
 	public id?: string;
@@ -8,6 +9,7 @@ export class Job extends Model {
 	public recipient!: string;
 	public status!: JobStates;
 	public fileId?: string;
+	public buildplates?: Buildplate[];
 
 	static initModel(sequelize: Sequelize) {
 		Job.init(

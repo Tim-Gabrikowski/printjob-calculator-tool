@@ -1,12 +1,17 @@
 import { Model, DataTypes } from "sequelize";
 import type { Sequelize } from "sequelize";
+import { Material } from "./material";
+import { Job } from "./job";
 
 export class Buildplate extends Model {
 	public id!: string;
 	public description!: string | null;
 	public extraInformation!: string | null;
+	public count!: number;
 	public printTime!: number;
 	public totalMaterial!: number;
+	public materials?: Material[];
+	public job?: Job;
 
 	static initModel(sequelize: Sequelize) {
 		Buildplate.init(
@@ -16,13 +21,18 @@ export class Buildplate extends Model {
 					defaultValue: DataTypes.UUIDV4,
 					primaryKey: true,
 				},
-				description: {
+				name: {
 					type: DataTypes.STRING,
 					allowNull: true,
 				},
-				extraInformation: {
-					type: DataTypes.STRING,
+				description: {
+					type: DataTypes.TEXT,
 					allowNull: true,
+				},
+				count: {
+					type: DataTypes.INTEGER,
+					allowNull: false,
+					defaultValue: 1,
 				},
 				printTime: {
 					type: DataTypes.FLOAT,

@@ -4,7 +4,6 @@ import type { Sequelize } from "sequelize";
 export class BuildplateMaterial extends Model {
 	public buildplateId!: string;
 	public materialId!: string;
-	public usageGrams!: number;
 
 	static initModel(sequelize: Sequelize) {
 		BuildplateMaterial.init(
@@ -15,10 +14,6 @@ export class BuildplateMaterial extends Model {
 				},
 				materialId: {
 					type: DataTypes.UUID,
-					allowNull: false,
-				},
-				usageGrams: {
-					type: DataTypes.FLOAT,
 					allowNull: false,
 				},
 			},

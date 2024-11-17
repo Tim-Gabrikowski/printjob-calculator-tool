@@ -7,7 +7,7 @@ export class Material extends Model {
 	public type!: string;
 	public colorName!: string;
 	public colorHex!: string;
-	public pricePerGram!: number;
+	public centsPerGram!: number;
 
 	static initModel(sequelize: Sequelize) {
 		Material.init(
@@ -37,7 +37,7 @@ export class Material extends Model {
 					allowNull: false,
 					defaultValue: "000000",
 				},
-				pricePerGram: {
+				centsPerGram: {
 					type: DataTypes.INTEGER,
 					allowNull: false,
 				},

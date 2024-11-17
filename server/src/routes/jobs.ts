@@ -1,5 +1,5 @@
 import { Router, Request, Response } from "express";
-import { Job } from "@models";
+import { Buildplate, Job } from "@models";
 import { JobStates } from "@ctypes/enums";
 const router: Router = Router();
 
@@ -10,7 +10,9 @@ router.get("/", async (req: Request, res: Response) => {
 
 router.get("/:id", async (req: Request, res: Response) => {
 	let id = req.params.id;
-	let job = await Job.findByPk(id);
+	let job = await Job.findByPk(id, {
+		include: [{ model: Buildplate, as: "buildplates" }],
+	});
 
 	if (!job) return res.status(404).send();
 
