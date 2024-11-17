@@ -20,8 +20,8 @@ BuildplateMaterial.initModel(sequelize);
 Job.hasMany(Buildplate, { foreignKey: "jobId", as: "buildplates" });
 Buildplate.belongsTo(Job, { foreignKey: "jobId", as: "job" });
 
-Job.belongsTo(File, { foreignKey: "fileId", as: "printFile" });
-File.hasMany(Job, { foreignKey: "fileId", as: "jobs" });
+Job.hasOne(File, { foreignKey: "fileId", as: "printFile" });
+// File.belongsTo(Job, { foreignKey: "jobId", as: "job" });
 
 Buildplate.belongsToMany(PrintModel, {
 	through: BuildplateModel,

@@ -3,11 +3,11 @@ import { Model, DataTypes } from "sequelize";
 import type { Sequelize } from "sequelize";
 
 export class Job extends Model {
-	public id!: string;
+	public id?: string;
 	public name!: string;
 	public recipient!: string;
 	public status!: JobStates;
-	public fileId!: string;
+	public fileId?: string;
 
 	static initModel(sequelize: Sequelize) {
 		Job.init(
@@ -31,7 +31,7 @@ export class Job extends Model {
 				},
 				fileId: {
 					type: DataTypes.UUID,
-					allowNull: false,
+					allowNull: true,
 				},
 			},
 			{ sequelize, modelName: "job" }
