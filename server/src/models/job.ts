@@ -1,0 +1,40 @@
+import { JobStates } from "@ctypes/enums";
+import { Model, DataTypes } from "sequelize";
+import type { Sequelize } from "sequelize";
+
+export class Job extends Model {
+	public id!: string;
+	public name!: string;
+	public recipient!: string;
+	public status!: JobStates;
+	public fileId!: string;
+
+	static initModel(sequelize: Sequelize) {
+		Job.init(
+			{
+				id: {
+					type: DataTypes.UUID,
+					defaultValue: DataTypes.UUIDV4,
+					primaryKey: true,
+				},
+				name: {
+					type: DataTypes.STRING,
+					allowNull: false,
+				},
+				recipient: {
+					type: DataTypes.STRING,
+					allowNull: false,
+				},
+				status: {
+					type: DataTypes.ENUM(...Object.values(JobStates)),
+					allowNull: false,
+				},
+				fileId: {
+					type: DataTypes.UUID,
+					allowNull: false,
+				},
+			},
+			{ sequelize, modelName: "job" }
+		);
+	}
+}

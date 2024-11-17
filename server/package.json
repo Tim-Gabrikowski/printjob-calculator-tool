@@ -14,11 +14,14 @@
 	"dependencies": {
 		"dotenv": "^16.4.5",
 		"express": "^4.21.1",
+		"mysql2": "^3.11.4",
+		"sequelize": "^6.37.5",
 		"tsconfig-paths": "^4.2.0"
 	},
 	"devDependencies": {
 		"@types/express": "^5.0.0",
 		"@types/node": "^22.8.4",
+		"@types/sequelize": "^4.28.20",
 		"concurrently": "^9.0.1",
 		"nodemon": "^3.1.7",
 		"tsc-alias": "^1.8.10",
