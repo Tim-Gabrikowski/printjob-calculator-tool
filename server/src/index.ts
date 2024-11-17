@@ -7,13 +7,8 @@ const port = process.env.PORT;
 
 import { sequelize } from "@models";
 
-import basic from "@routes/basic";
-
-app.use("/basic", basic);
-
-app.get("/", (req: Request, res: Response) => {
-	res.send("Express + TypeScript Server");
-});
+import routes from "@routes";
+app.use("/", routes);
 
 const main = async () => {
 	await sequelize.sync({ alter: true });
