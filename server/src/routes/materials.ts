@@ -1,12 +1,12 @@
-import { Router, Request, Response } from "express";
-import { Material } from "@models";
+import { Router, Request, Response } from 'express';
+import { Material } from '@models';
 const router: Router = Router();
 
-router.get("/", async (req: Request, res: Response) => {
+router.get('/', async (req: Request, res: Response) => {
 	let materials = await Material.findAll();
 	res.send(materials);
 });
-router.get("/:id", async (req: Request, res: Response) => {
+router.get('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let material = await Material.findByPk(id);
 
@@ -14,7 +14,7 @@ router.get("/:id", async (req: Request, res: Response) => {
 
 	res.send(material);
 });
-router.post("/", async (req: Request, res: Response) => {
+router.post('/', async (req: Request, res: Response) => {
 	let material = new Material({
 		vendor: req.body.vendor,
 		type: req.body.type,
@@ -26,7 +26,7 @@ router.post("/", async (req: Request, res: Response) => {
 
 	res.send(material);
 });
-router.put("/", async (req: Request, res: Response) => {
+router.put('/', async (req: Request, res: Response) => {
 	let id = req.body.id;
 	let material = await Material.findByPk(id);
 
@@ -34,11 +34,11 @@ router.put("/", async (req: Request, res: Response) => {
 
 	material.setAttributes(req.body);
 	await material.save({
-		fields: ["vendor", "type", "colorName", "colorHex", "centsPerGram"],
+		fields: ['vendor', 'type', 'colorName', 'colorHex', 'centsPerGram'],
 	});
 	res.send(material);
 });
-router.delete("/:id", async (req: Request, res: Response) => {
+router.delete('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let material = await Material.findByPk(id);
 	if (!material) return res.status(404).send();
