@@ -1,0 +1,25 @@
+body {
+	background-color: #f5ecdb;
+	padding: 0;
+	margin: 0;
+}
+#headbar {
+	border-bottom: 1px solid #603a25;
+	height: 3lh;
+	padding: 0 1lh;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	column-gap: 1lh;
+
+	position: sticky;
+	top: 0;
+	right: 0;
+}
+.flex-spacer {
+	flex: 1 1 auto;
+}
+
+#content {
+	width: 100%;
+}
