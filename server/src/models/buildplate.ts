@@ -1,7 +1,7 @@
-import { Model, DataTypes } from "sequelize";
-import type { Sequelize } from "sequelize";
-import { Material } from "./material";
-import { Job } from "./job";
+import { Model, DataTypes } from 'sequelize';
+import type { Sequelize } from 'sequelize';
+import { Material } from './material';
+import { Job } from './job';
 
 export class Buildplate extends Model {
 	public id!: string;
@@ -35,15 +35,15 @@ export class Buildplate extends Model {
 					defaultValue: 1,
 				},
 				printTime: {
-					type: DataTypes.FLOAT,
+					type: DataTypes.INTEGER,
 					allowNull: false,
 				},
 				totalMaterial: {
-					type: DataTypes.FLOAT,
+					type: DataTypes.INTEGER,
 					allowNull: false,
 				},
 			},
-			{ sequelize, modelName: "buildplate" }
+			{ sequelize, modelName: 'buildplate' }
 		);
 	}
 }
