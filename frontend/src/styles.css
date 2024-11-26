@@ -4,17 +4,17 @@
 /* https://www.realtimecolors.com/?colors=14120f-ebdacc-00b88a-8a6f9b-fe8d8b&fonts=Inter-Inter */
 body {
 	--text: #14120f;
-	--background: #ebdacc;
-	--primary: #00b88a;
-	--secondary: #8a6f9b;
-	--accent: #fe8d8b;
+	--background: #fcfaf8;
+	--primary: #b29466;
+	--secondary: #c5cd9d;
+	--accent: #aebe7e;
 }
 body.dark-theme {
 	--text: #f0eeeb;
-	--background: #332214;
-	--primary: #47ffd1;
-	--secondary: #806490;
-	--accent: #740301;
+	--background: #070503;
+	--primary: #997a4d;
+	--secondary: #5a6232;
+	--accent: #718141;
 }
 
 * {
