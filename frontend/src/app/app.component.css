@@ -1,0 +1,17 @@
+app-header-bar {
+	height: 3lh;
+
+	position: sticky;
+	top: 0;
+	right: 0;
+}
+app-detail-bar {
+	position: absolute;
+	top: 3lh;
+	right: 0;
+	bottom: 0;
+	width: 300px;
+	box-sizing: border-box;
+}
+router-outlet {
+}

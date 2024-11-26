@@ -2,14 +2,11 @@
 	outline: 1px solid var(--text);
 	border-bottom: 1px solid var(--text);
 	background-color: var(--background);
-	height: 3lh;
+
 	padding: 0 1lh;
+
 	display: flex;
 	flex-direction: row;
 	align-items: center;
 	column-gap: 1lh;
-
-	position: sticky;
-	top: 0;
-	right: 0;
 }
