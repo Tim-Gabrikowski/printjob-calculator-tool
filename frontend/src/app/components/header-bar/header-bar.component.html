@@ -1,0 +1,6 @@
+<h1>{{ title }}</h1>
+<span class="flex-spacer"></span>
+<button (click)="toggleTheme()" icon>
+	<mat-icon *ngIf="!isDarkMode()">dark_mode</mat-icon>
+	<mat-icon *ngIf="isDarkMode()">light_mode</mat-icon>
+</button>
