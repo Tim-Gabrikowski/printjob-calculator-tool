@@ -9,6 +9,8 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatIconModule } from '@angular/material/icon';
 import { DetailBarComponent } from './components/detail-bar/detail-bar.component';
 import { JobListComponent } from './components/job-list/job-list.component';
+import { NotFoundComponent } from './components/not-found/not-found.component';
+import { ErrorPageComponent } from './components/error-page/error-page.component';
 
 @NgModule({
 	declarations: [
@@ -16,6 +18,8 @@ import { JobListComponent } from './components/job-list/job-list.component';
 		HeaderBarComponent,
 		DetailBarComponent,
 		JobListComponent,
+  NotFoundComponent,
+  ErrorPageComponent,
 	],
 	imports: [
 		BrowserModule,
