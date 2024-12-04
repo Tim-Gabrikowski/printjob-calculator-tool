@@ -1,8 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { IJob } from '@ctypes/interfaces';
 
 @Component({
 	selector: '[job-list-item]',
 	templateUrl: './job-list-item.component.html',
 	styleUrls: ['./job-list-item.component.css'],
 })
-export class JobListItemComponent {}
+export class JobListItemComponent {
+	@Input() job!: IJob;
+}

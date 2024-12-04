@@ -1,6 +1,6 @@
-<td>efbgh</td>
-<td>Basic flowers</td>
-<td>Me</td>
-<td>pending</td>
-<td>3</td>
-<td>2.99€</td>
+<td>{{ job.id | uuid }}</td>
+<td>{{ job.name }}</td>
+<td>{{ job.recipient }}</td>
+<td>{{ job.status }}</td>
+<td>{{ job.buildplates?.length || "0" }}</td>
+<td>---</td>
