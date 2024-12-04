@@ -1,9 +1,10 @@
-import { JobStates } from "@ctypes/enums";
-import { Model, DataTypes } from "sequelize";
-import type { Sequelize } from "sequelize";
-import { Buildplate } from "./buildplate";
+import { JobStates } from '@ctypes/enums';
+import { IJob } from '@ctypes/interfaces';
+import { Model, DataTypes } from 'sequelize';
+import type { Sequelize } from 'sequelize';
+import { Buildplate } from './buildplate';
 
-export class Job extends Model {
+export class Job extends Model implements IJob {
 	public id?: string;
 	public name!: string;
 	public recipient!: string;
@@ -36,7 +37,7 @@ export class Job extends Model {
 					allowNull: true,
 				},
 			},
-			{ sequelize, modelName: "job" }
+			{ sequelize, modelName: 'job' }
 		);
 	}
 }

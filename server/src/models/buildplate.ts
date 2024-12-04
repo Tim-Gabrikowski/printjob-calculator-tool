@@ -2,9 +2,10 @@ import { Model, DataTypes } from 'sequelize';
 import type { Sequelize } from 'sequelize';
 import { Material } from './material';
 import { Job } from './job';
+import { IBuildplate } from '@ctypes/interfaces';
 
-export class Buildplate extends Model {
-	public id!: string;
+export class Buildplate extends Model implements IBuildplate {
+	public id?: string;
 	public description!: string | null;
 	public extraInformation!: string | null;
 	public count!: number;

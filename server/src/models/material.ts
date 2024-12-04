@@ -1,7 +1,8 @@
-import { Model, DataTypes } from "sequelize";
-import type { Sequelize } from "sequelize";
+import { IMaterial } from '@ctypes/interfaces';
+import { Model, DataTypes } from 'sequelize';
+import type { Sequelize } from 'sequelize';
 
-export class Material extends Model {
+export class Material extends Model implements IMaterial {
 	public id!: string;
 	public vendor!: string;
 	public type!: string;
@@ -20,29 +21,29 @@ export class Material extends Model {
 				vendor: {
 					type: DataTypes.STRING,
 					allowNull: false,
-					defaultValue: "generic",
+					defaultValue: 'generic',
 				},
 				type: {
 					type: DataTypes.STRING,
 					allowNull: false,
-					defaultValue: "PLA",
+					defaultValue: 'PLA',
 				},
 				colorName: {
 					type: DataTypes.STRING,
 					allowNull: false,
-					defaultValue: "BLACK",
+					defaultValue: 'BLACK',
 				},
 				colorHex: {
 					type: DataTypes.STRING,
 					allowNull: false,
-					defaultValue: "000000",
+					defaultValue: '000000',
 				},
 				centsPerGram: {
 					type: DataTypes.INTEGER,
 					allowNull: false,
 				},
 			},
-			{ sequelize, modelName: "material" }
+			{ sequelize, modelName: 'material' }
 		);
 	}
 }

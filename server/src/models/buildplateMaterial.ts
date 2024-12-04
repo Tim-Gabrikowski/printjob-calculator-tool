@@ -1,5 +1,5 @@
-import { Model, DataTypes } from "sequelize";
-import type { Sequelize } from "sequelize";
+import { Model, DataTypes } from 'sequelize';
+import type { Sequelize } from 'sequelize';
 
 export class BuildplateMaterial extends Model {
 	public buildplateId!: string;
@@ -17,7 +17,7 @@ export class BuildplateMaterial extends Model {
 					allowNull: false,
 				},
 			},
-			{ sequelize, modelName: "buildplateMaterial" }
+			{ sequelize, modelName: 'buildplateMaterial' }
 		);
 	}
 }

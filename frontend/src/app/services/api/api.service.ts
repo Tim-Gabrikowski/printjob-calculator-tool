@@ -1,9 +1,13 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+	providedIn: 'root',
 })
 export class ApiService {
+	constructor(private http: HttpClient) {}
+	apiUrl = environment.apiUrl;
 
-  constructor() { }
+	getJobList() {}
 }
