@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
+import { importProvidersFrom } from '@angular/core';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -12,6 +13,7 @@ import { DetailBarComponent } from './components/detail-bar/detail-bar.component
 import { JobListComponent } from './components/job-list/job-list.component';
 import { NotFoundComponent } from './components/not-found/not-found.component';
 import { ErrorPageComponent } from './components/error-page/error-page.component';
+import { JobListItemComponent } from './components/job-list/job-list-item/job-list-item.component';
 
 @NgModule({
 	declarations: [
@@ -21,6 +23,7 @@ import { ErrorPageComponent } from './components/error-page/error-page.component
 		JobListComponent,
 		NotFoundComponent,
 		ErrorPageComponent,
+  JobListItemComponent,
 	],
 	imports: [
 		BrowserModule,
@@ -29,7 +32,7 @@ import { ErrorPageComponent } from './components/error-page/error-page.component
 		NoopAnimationsModule,
 		MatIconModule,
 	],
-	providers: [HttpClientModule],
+	providers: [importProvidersFrom(HttpClientModule)],
 	bootstrap: [AppComponent],
 })
 export class AppModule {}

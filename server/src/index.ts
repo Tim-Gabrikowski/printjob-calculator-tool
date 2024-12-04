@@ -1,16 +1,19 @@
-import express, { Express, Request, Response } from "express";
-import dotenv from "dotenv";
+import express, { Express, Request, Response } from 'express';
+import dotenv from 'dotenv';
 dotenv.config();
 
 const app: Express = express();
 const port = process.env.PORT;
 
+import cors from 'cors';
+
 app.use(express.json());
+app.use(cors());
 
-import { sequelize } from "@models";
+import { sequelize } from '@models';
 
-import routes from "@routes";
-app.use("/", routes);
+import routes from '@routes';
+app.use('/', routes);
 
 const main = async () => {
 	await sequelize.sync({ alter: true });

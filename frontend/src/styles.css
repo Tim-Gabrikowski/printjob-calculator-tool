@@ -76,3 +76,27 @@ button[icon] > * {
 button[icon] > *:first-child {
 	display: unset;
 }
+
+.flex-spacer {
+	flex: 1 1 auto;
+}
+.flex-row {
+	display: flex;
+	flex-direction: row;
+	column-gap: 1lh;
+}
+.flex-row.lh2 {
+	height: 2lh;
+}
+
+.flex-row.sbtw {
+	justify-content: space-between;
+}
+.flex-row.actr {
+	align-items: center;
+}
+.no-wrap {
+	text-wrap: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}

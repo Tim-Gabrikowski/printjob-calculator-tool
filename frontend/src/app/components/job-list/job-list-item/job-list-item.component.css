@@ -1,0 +1,15 @@
+:host {
+	height: 2lh;
+	border-bottom: 1px solid var(--text);
+	cursor: pointer;
+	transition: 100ms;
+}
+:host:hover {
+	background-color: rgba(255, 255, 255, 0.35);
+}
+td {
+	text-align: center;
+	text-wrap: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
