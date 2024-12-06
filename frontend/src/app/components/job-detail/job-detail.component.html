@@ -1,1 +1,44 @@
-<h2>Detail: {{ job?.name }}</h2>
+<div class="flex-row sbtw actr lh2">
+	<h2>Details: {{ job?.name }}</h2>
+	<button>Edit</button>
+</div>
+<div class="flex-row">
+	<div class="container half-wdt">
+		<div class="property">
+			<div class="name">Job ID</div>
+			<div class="value">{{ job?.id | uuid : "full" }}</div>
+		</div>
+		<div class="property">
+			<div class="name">name</div>
+			<div class="value">{{ job?.name }}</div>
+		</div>
+		<div class="property">
+			<div class="name">Recipient</div>
+			<div class="value">{{ job?.recipient }}</div>
+		</div>
+		<div class="property">
+			<div class="name">Status</div>
+			<div class="value">{{ job?.status }}</div>
+		</div>
+	</div>
+	<div class="container half-wdt">
+		<div class="property">
+			<div class="name">Number of Buildplates</div>
+			<div class="value">{{ job?.buildplates?.length || "0" }}</div>
+		</div>
+		<div class="property">
+			<div class="name">Total Prints</div>
+			<div class="value">({{ job?.buildplates?.length }})*</div>
+		</div>
+		<div class="property">
+			<div class="name">Number of Colors</div>
+			<div class="value">({{ job?.buildplates?.length }})*</div>
+		</div>
+		<div class="property">
+			<div class="name">Price</div>
+			<div class="value">
+				{{ job?.precalculatedPrice || 0 | priceString : true : true }}
+			</div>
+		</div>
+	</div>
+</div>

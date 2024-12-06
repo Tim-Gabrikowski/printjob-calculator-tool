@@ -100,3 +100,28 @@ button[icon] > *:first-child {
 	text-overflow: ellipsis;
 	overflow: hidden;
 }
+.container {
+	border: 2px solid var(--text);
+	background-color: var(--background);
+	padding: 1lh;
+}
+.half-wdt {
+	width: 50%;
+}
+
+.container .property {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	height: 1.5lh;
+	text-align: center;
+	border-bottom: 1px solid var(--text);
+}
+.container .property:last-child {
+	border-bottom: none;
+}
+
+.property .name {
+	font-weight: bold;
+}

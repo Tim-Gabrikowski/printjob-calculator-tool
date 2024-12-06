@@ -7,6 +7,7 @@ export interface IJob {
 	status: JobStates;
 	fileId?: string;
 	buildplates?: IBuildplate[];
+	precalculatedPrice?: number;
 }
 export interface IBuildplate {
 	id?: string;
