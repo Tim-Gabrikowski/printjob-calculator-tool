@@ -15,6 +15,7 @@ import { NotFoundComponent } from './components/not-found/not-found.component';
 import { ErrorPageComponent } from './components/error-page/error-page.component';
 import { JobListItemComponent } from './components/job-list/job-list-item/job-list-item.component';
 import { UuidPipe } from './pipes/uuid/uuid.pipe';
+import { JobDetailComponent } from './components/job-detail/job-detail.component';
 
 @NgModule({
 	declarations: [
@@ -26,6 +27,7 @@ import { UuidPipe } from './pipes/uuid/uuid.pipe';
 		ErrorPageComponent,
   JobListItemComponent,
   UuidPipe,
+  JobDetailComponent,
 	],
 	imports: [
 		BrowserModule,
