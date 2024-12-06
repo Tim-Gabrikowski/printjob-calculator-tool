@@ -1,4 +1,10 @@
-import { Component, Input } from '@angular/core';
+import {
+	Component,
+	EventEmitter,
+	Input,
+	Output,
+	HostListener,
+} from '@angular/core';
 import { IJob } from '@ctypes/interfaces';
 
 @Component({

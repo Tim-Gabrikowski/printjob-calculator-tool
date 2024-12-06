@@ -1,10 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { IJob } from '@ctypes/interfaces';
+import { ApiService } from 'src/app/services/api/api.service';
 
 @Component({
-  selector: 'app-job-detail',
-  templateUrl: './job-detail.component.html',
-  styleUrls: ['./job-detail.component.css']
+	selector: 'app-job-detail',
+	templateUrl: './job-detail.component.html',
+	styleUrls: ['./job-detail.component.css'],
 })
-export class JobDetailComponent {
+export class JobDetailComponent implements OnInit {
+	constructor(
+		private route: ActivatedRoute,
+		private api: ApiService,
+		private router: Router
+	) {}
 
+	job?: IJob;
+
+	async ngOnInit() {
+		let id = this.route.snapshot.paramMap.get('uuid') || '';
+		let j = await this.api.getJob(id).catch((e) => console.log(e));
+		if (j) {
+			this.job = j;
+		} else {
+			this.router.navigate(['not-found']);
+		}
+	}
 }

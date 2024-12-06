@@ -14,4 +14,9 @@ export class ApiService {
 	getJobList(): Promise<IJob[]> {
 		return lastValueFrom(this.http.get<IJob[]>(this.apiUrl + '/jobs'));
 	}
+	getJob(uuid: string): Promise<IJob> {
+		return lastValueFrom(
+			this.http.get<IJob>(this.apiUrl + '/jobs/' + uuid)
+		);
+	}
 }
