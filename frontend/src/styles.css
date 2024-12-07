@@ -122,6 +122,23 @@ button[icon] > *:first-child {
 	border-bottom: none;
 }
 
-.property .name {
+.property .name,
+.property label {
 	font-weight: bold;
+}
+.no-border {
+	border: none !important;
+}
+
+input {
+	background: none;
+	border: 1px solid var(--text);
+	color: var(--text);
+}
+
+.property > input {
+	width: 70%;
+}
+.border-bottom {
+	border-bottom: 1px solid var(--text);
 }

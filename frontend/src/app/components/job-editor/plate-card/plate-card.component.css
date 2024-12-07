@@ -1,0 +1,54 @@
+:host {
+	display: flex;
+	flex-direction: row;
+
+	height: 3lh;
+
+	border: 1px solid var(--text);
+	width: 100%;
+	overflow: hidden;
+}
+
+#countBox {
+	height: 100%;
+	aspect-ratio: 1/1;
+	border-right: 1px solid var(--text);
+	text-align: center;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	font-size: 1lh;
+}
+#detailBox {
+	height: 3lh;
+
+	overflow: hidden;
+
+	flex: 1 1 auto;
+	padding: 0 5px;
+}
+#detailBox > .name {
+	height: 1lh;
+	text-wrap: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+#detailBox > .desc {
+	height: 2lh;
+	display: -webkit-box;
+	line-clamp: 2;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+#numBox {
+	height: 100%;
+	aspect-ratio: 1.5;
+	border-left: 1px solid var(--text);
+	text-align: end;
+	padding-right: 5px;
+}

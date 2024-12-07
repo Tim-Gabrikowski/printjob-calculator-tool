@@ -20,4 +20,7 @@ export class JobListComponent implements OnInit {
 	onJobListEvent(job: IJob) {
 		this.router.navigate(['job/' + job.id]);
 	}
+	onNewButton() {
+		this.router.navigate(['new']);
+	}
 }
