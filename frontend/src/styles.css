@@ -108,6 +108,12 @@ button[icon] > *:first-child {
 .half-wdt {
 	width: 50%;
 }
+.full-wdt {
+	width: 100%;
+}
+.lh2 {
+	height: 2lh;
+}
 
 .container .property {
 	display: flex;
@@ -120,6 +126,20 @@ button[icon] > *:first-child {
 }
 .container .property:last-child {
 	border-bottom: none;
+}
+
+.property.lh3 {
+	height: 3lh;
+}
+.property.lh3 > input {
+	font-size: 1.5rem;
+}
+
+.property.ml {
+	flex-direction: column;
+}
+.container:has(.property.ml) {
+	justify-content: center;
 }
 
 .property .name,
