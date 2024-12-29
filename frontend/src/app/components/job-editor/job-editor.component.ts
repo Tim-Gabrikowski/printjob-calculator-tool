@@ -8,5 +8,15 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class JobEditorComponent implements OnInit {
 	constructor(private route: ActivatedRoute) {}
-	ngOnInit(): void {}
+
+	name: string = '';
+	recipient: string = '';
+
+	ngOnInit(): void {
+		this.name = this.route.snapshot.queryParamMap.get('name') || '';
+		this.recipient =
+			this.route.snapshot.queryParamMap.get('recipient') || '';
+
+		console.log(this.name, this.recipient);
+	}
 }

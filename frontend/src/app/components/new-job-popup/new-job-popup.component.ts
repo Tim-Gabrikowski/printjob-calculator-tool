@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { ApiService } from 'src/app/services/api/api.service';
 
 @Component({
 	selector: 'app-new-job-popup',
@@ -8,7 +9,7 @@ import { Router } from '@angular/router';
 	styleUrls: ['./new-job-popup.component.css'],
 })
 export class NewJobPopupComponent {
-	constructor(private router: Router) {}
+	constructor(private router: Router, private api: ApiService) {}
 	jobForm: FormGroup = new FormGroup({
 		name: new FormControl<string>('', {
 			validators: [Validators.required],
@@ -18,8 +19,12 @@ export class NewJobPopupComponent {
 		}),
 	});
 
-	onSubmit() {
-		this.router.navigate(['new'], { queryParams: this.jobForm.value });
+	async onSubmit() {
+		let job = await this.api.createJob(
+			this.jobForm.value.name,
+			this.jobForm.value.recipient
+		);
+		this.router.navigate(['job/' + job.id]);
 	}
 	onReset() {}
 }

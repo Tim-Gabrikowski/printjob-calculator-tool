@@ -1,24 +1,23 @@
-import { Router, Request, Response } from "express";
-import { Buildplate, Job } from "@models";
-import { JobStates } from "@ctypes/enums";
+import { Router, Request, Response } from 'express';
+import { Buildplate, Job } from '@models';
+import { JobStates } from '@ctypes/enums';
 const router: Router = Router();
 
-router.get("/", async (req: Request, res: Response) => {
+router.get('/', async (req: Request, res: Response) => {
 	let jobs = await Job.findAll();
 	res.send(jobs);
 });
-
-router.get("/:id", async (req: Request, res: Response) => {
+router.get('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let job = await Job.findByPk(id, {
-		include: [{ model: Buildplate, as: "buildplates" }],
+		include: [{ model: Buildplate, as: 'buildplates' }],
 	});
 
 	if (!job) return res.status(404).send();
 
 	res.send(job);
 });
-router.post("/", async (req: Request, res: Response) => {
+router.post('/', async (req: Request, res: Response) => {
 	let job = new Job({
 		name: req.body.name,
 		recipient: req.body.recipient,
@@ -28,17 +27,17 @@ router.post("/", async (req: Request, res: Response) => {
 
 	res.send(job);
 });
-router.put("/", async (req: Request, res: Response) => {
+router.put('/', async (req: Request, res: Response) => {
 	let id = req.body.id;
 	let job = await Job.findByPk(id);
 
 	if (!job) return res.status(404).send();
 
 	job.setAttributes(req.body);
-	await job.save({ fields: ["name", "recipient", "status", "fileId"] });
+	await job.save({ fields: ['name', 'recipient', 'status', 'fileId'] });
 	res.send(job);
 });
-router.delete("/:id", async (req: Request, res: Response) => {
+router.delete('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let job = await Job.findByPk(id);
 	if (!job) return res.status(404).send();

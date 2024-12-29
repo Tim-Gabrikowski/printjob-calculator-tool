@@ -9,6 +9,7 @@ import { lastValueFrom } from 'rxjs';
 })
 export class ApiService {
 	constructor(private http: HttpClient) {}
+
 	apiUrl = environment.apiUrl;
 
 	getJobList(): Promise<IJob[]> {
@@ -17,6 +18,14 @@ export class ApiService {
 	getJob(uuid: string): Promise<IJob> {
 		return lastValueFrom(
 			this.http.get<IJob>(this.apiUrl + '/jobs/' + uuid)
+		);
+	}
+	createJob(name: string, recipient: string): Promise<IJob> {
+		return lastValueFrom(
+			this.http.post<IJob>(this.apiUrl + '/jobs', {
+				name,
+				recipient,
+			})
 		);
 	}
 }

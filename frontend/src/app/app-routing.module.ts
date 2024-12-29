@@ -8,7 +8,7 @@ import { JobEditorComponent } from './components/job-editor/job-editor.component
 
 const routes: Routes = [
 	{ path: '', component: JobListComponent },
-	{ path: 'new', component: JobEditorComponent },
+	{ path: 'job/edit/:uuid', component: JobEditorComponent },
 	{ path: 'job/:uuid', component: JobDetailComponent },
 	{ path: 'not-found', component: NotFoundComponent },
 	{ path: 'error', component: ErrorPageComponent },
