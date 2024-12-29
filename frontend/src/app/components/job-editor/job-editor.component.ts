@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
-  selector: 'app-job-editor',
-  templateUrl: './job-editor.component.html',
-  styleUrls: ['./job-editor.component.css']
+	selector: 'app-job-editor',
+	templateUrl: './job-editor.component.html',
+	styleUrls: ['./job-editor.component.css'],
 })
-export class JobEditorComponent {
-
+export class JobEditorComponent implements OnInit {
+	constructor(private route: ActivatedRoute) {}
+	ngOnInit(): void {}
 }

@@ -1,0 +1,21 @@
+<form action="" [formGroup]="jobForm" (ngSubmit)="onSubmit()">
+	<h2>New Job</h2>
+
+	<label for="name"> Name</label>
+	<input type="text" id="name" formControlName="name" />
+
+	<label for="rec">Recipient</label>
+	<input type="text" id="rec" formControlName="recipient" />
+
+	<div class="flex-row">
+		<button class="cancel" type="reset" (click)="onReset()">Cancel</button>
+		<button
+			class="create"
+			type="submit"
+			[disabled]="!this.jobForm.valid"
+			primary
+		>
+			Create
+		</button>
+	</div>
+</form>

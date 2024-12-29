@@ -19,6 +19,8 @@ import { JobDetailComponent } from './components/job-detail/job-detail.component
 import { PriceStringPipe } from './pipes/priceString/price-string.pipe';
 import { JobEditorComponent } from './components/job-editor/job-editor.component';
 import { PlateCardComponent } from './components/job-editor/plate-card/plate-card.component';
+import { NewJobPopupComponent } from './components/new-job-popup/new-job-popup.component';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
 	declarations: [
@@ -28,12 +30,13 @@ import { PlateCardComponent } from './components/job-editor/plate-card/plate-car
 		JobListComponent,
 		NotFoundComponent,
 		ErrorPageComponent,
-  JobListItemComponent,
-  UuidPipe,
-  JobDetailComponent,
-  PriceStringPipe,
-  JobEditorComponent,
-  PlateCardComponent,
+		JobListItemComponent,
+		UuidPipe,
+		JobDetailComponent,
+		PriceStringPipe,
+		JobEditorComponent,
+		PlateCardComponent,
+		NewJobPopupComponent,
 	],
 	imports: [
 		BrowserModule,
@@ -41,6 +44,7 @@ import { PlateCardComponent } from './components/job-editor/plate-card/plate-car
 		AppRoutingModule,
 		NoopAnimationsModule,
 		MatIconModule,
+		ReactiveFormsModule,
 	],
 	providers: [importProvidersFrom(HttpClientModule)],
 	bootstrap: [AppComponent],

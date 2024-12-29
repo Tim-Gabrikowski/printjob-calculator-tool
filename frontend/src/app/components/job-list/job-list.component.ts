@@ -13,6 +13,8 @@ export class JobListComponent implements OnInit {
 
 	jobs: IJob[] = [];
 
+	newJob: boolean = true;
+
 	async ngOnInit(): Promise<void> {
 		this.jobs = await this.api.getJobList();
 	}
