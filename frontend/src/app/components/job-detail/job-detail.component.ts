@@ -26,7 +26,5 @@ export class JobDetailComponent implements OnInit {
 			this.router.navigate(['not-found']);
 		}
 	}
-	onEditButton() {
-		this.router.navigate(['job', 'edit', this.job!.id]);
-	}
+	onEditButton() {}
 }

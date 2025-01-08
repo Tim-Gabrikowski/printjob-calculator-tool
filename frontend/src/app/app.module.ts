@@ -17,8 +17,6 @@ import { JobListItemComponent } from './components/job-list/job-list-item/job-li
 import { UuidPipe } from './pipes/uuid/uuid.pipe';
 import { JobDetailComponent } from './components/job-detail/job-detail.component';
 import { PriceStringPipe } from './pipes/priceString/price-string.pipe';
-import { JobEditorComponent } from './components/job-editor/job-editor.component';
-import { PlateCardComponent } from './components/job-editor/plate-card/plate-card.component';
 import { NewJobPopupComponent } from './components/new-job-popup/new-job-popup.component';
 import { ReactiveFormsModule } from '@angular/forms';
 
@@ -34,8 +32,6 @@ import { ReactiveFormsModule } from '@angular/forms';
 		UuidPipe,
 		JobDetailComponent,
 		PriceStringPipe,
-		JobEditorComponent,
-		PlateCardComponent,
 		NewJobPopupComponent,
 	],
 	imports: [
