@@ -13,7 +13,7 @@ export class JobListComponent implements OnInit {
 
 	jobs: IJob[] = [];
 
-	newJob: boolean = true;
+	newJob: boolean = false;
 
 	async ngOnInit(): Promise<void> {
 		this.jobs = await this.api.getJobList();
@@ -23,6 +23,9 @@ export class JobListComponent implements OnInit {
 		this.router.navigate(['job/' + job.id]);
 	}
 	onNewButton() {
-		this.router.navigate(['new']);
+		this.newJob = true;
+	}
+	onCloseEditor() {
+		this.newJob = false;
 	}
 }

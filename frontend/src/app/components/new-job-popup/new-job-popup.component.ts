@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ApiService } from 'src/app/services/api/api.service';
@@ -9,7 +9,10 @@ import { ApiService } from 'src/app/services/api/api.service';
 	styleUrls: ['./new-job-popup.component.css'],
 })
 export class NewJobPopupComponent {
+	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();
+
 	constructor(private router: Router, private api: ApiService) {}
+
 	jobForm: FormGroup = new FormGroup({
 		name: new FormControl<string>('', {
 			validators: [Validators.required],
@@ -25,6 +28,9 @@ export class NewJobPopupComponent {
 			this.jobForm.value.recipient
 		);
 		this.router.navigate(['job/' + job.id]);
+	}
+	onCancel() {
+		this.onClose.emit();
 	}
 	onReset() {}
 }

@@ -23,6 +23,6 @@
 	</tbody>
 </table>
 
-<div id="new-job-menu" *ngIf="newJob">
-	<app-new-job-popup></app-new-job-popup>
+<div id="new-job-menu" *ngIf="newJob" (click)="onCloseEditor()">
+	<app-new-job-popup (onClose)="onCloseEditor()"></app-new-job-popup>
 </div>

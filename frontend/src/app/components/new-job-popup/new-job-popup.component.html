@@ -1,4 +1,9 @@
-<form action="" [formGroup]="jobForm" (ngSubmit)="onSubmit()">
+<form
+	action=""
+	[formGroup]="jobForm"
+	(ngSubmit)="onSubmit()"
+	(click)="$event.stopPropagation()"
+>
 	<h2>New Job</h2>
 
 	<label for="name"> Name</label>
@@ -8,7 +13,7 @@
 	<input type="text" id="rec" formControlName="recipient" />
 
 	<div class="flex-row">
-		<button class="cancel" type="reset" (click)="onReset()">Cancel</button>
+		<button class="cancel" type="reset" (click)="onCancel()">Cancel</button>
 		<button
 			class="create"
 			type="submit"
