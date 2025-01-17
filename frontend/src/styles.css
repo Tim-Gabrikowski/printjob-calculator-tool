@@ -2,6 +2,9 @@
 /* You can add global styles to this file, and also import other style files */
 
 /* https://www.realtimecolors.com/?colors=14120f-ebdacc-00b88a-8a6f9b-fe8d8b&fonts=Inter-Inter */
+html {
+	font-size: 18px;
+}
 body {
 	--text: #040316;
 	--background: #dce0e5;
@@ -23,6 +26,7 @@ body.dark-theme {
 
 * {
 	font-family: "Funnel Sans", sans-serif;
+	font-weight: 300;
 	font-optical-sizing: auto;
 	font-style: normal;
 }
