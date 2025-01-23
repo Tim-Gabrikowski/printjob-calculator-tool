@@ -3,10 +3,12 @@ import { Buildplate, Job } from '@models';
 import { JobStates } from '@ctypes/enums';
 const router: Router = Router();
 
+// list all jobs
 router.get('/', async (req: Request, res: Response) => {
 	let jobs = await Job.findAll();
 	res.send(jobs);
 });
+// get detail of job by id
 router.get('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let job = await Job.findByPk(id, {
@@ -17,6 +19,7 @@ router.get('/:id', async (req: Request, res: Response) => {
 
 	res.send(job);
 });
+// create new job
 router.post('/', async (req: Request, res: Response) => {
 	let job = new Job({
 		name: req.body.name,
@@ -27,6 +30,7 @@ router.post('/', async (req: Request, res: Response) => {
 
 	res.send(job);
 });
+// update Job
 router.put('/', async (req: Request, res: Response) => {
 	let id = req.body.id;
 	let job = await Job.findByPk(id);
@@ -37,6 +41,7 @@ router.put('/', async (req: Request, res: Response) => {
 	await job.save({ fields: ['name', 'recipient', 'status', 'fileId'] });
 	res.send(job);
 });
+// delete job
 router.delete('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let job = await Job.findByPk(id);

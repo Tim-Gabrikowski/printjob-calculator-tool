@@ -2,10 +2,12 @@ import { Router, Request, Response } from 'express';
 import { Material } from '@models';
 const router: Router = Router();
 
+// list all materials
 router.get('/', async (req: Request, res: Response) => {
 	let materials = await Material.findAll();
 	res.send(materials);
 });
+// get single material by ID
 router.get('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let material = await Material.findByPk(id);
@@ -14,6 +16,7 @@ router.get('/:id', async (req: Request, res: Response) => {
 
 	res.send(material);
 });
+// create new Material
 router.post('/', async (req: Request, res: Response) => {
 	let material = new Material({
 		vendor: req.body.vendor,
@@ -26,6 +29,7 @@ router.post('/', async (req: Request, res: Response) => {
 
 	res.send(material);
 });
+// update material
 router.put('/', async (req: Request, res: Response) => {
 	let id = req.body.id;
 	let material = await Material.findByPk(id);
@@ -38,6 +42,7 @@ router.put('/', async (req: Request, res: Response) => {
 	});
 	res.send(material);
 });
+// delete material
 router.delete('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let material = await Material.findByPk(id);

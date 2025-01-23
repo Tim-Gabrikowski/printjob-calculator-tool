@@ -1,18 +1,19 @@
-import { Router, Request, Response } from "express";
-import { Buildplate, Material, BuildplateMaterial, Job } from "@models";
+import { Router, Request, Response } from 'express';
+import { Buildplate, Material, BuildplateMaterial, Job } from '@models';
 const router: Router = Router();
 
-router.get("/", async (req: Request, res: Response) => {
+router.get('/', async (req: Request, res: Response) => {
 	let plates = await Buildplate.findAll();
 	res.send(plates);
 });
 
-router.get("/:id", async (req: Request, res: Response) => {
+// get Buildplate by ID
+router.get('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let plate = await Buildplate.findByPk(id, {
 		include: [
-			{ model: Material, as: "materials" },
-			{ model: Job, as: "job" },
+			{ model: Material, as: 'materials' },
+			{ model: Job, as: 'job' },
 		],
 	});
 
@@ -20,7 +21,8 @@ router.get("/:id", async (req: Request, res: Response) => {
 
 	res.send(plate);
 });
-router.post("/", async (req: Request, res: Response) => {
+// Create new Buildplate
+router.post('/', async (req: Request, res: Response) => {
 	let plate = new Buildplate({
 		name: req.body.name,
 		description: req.body.description,
@@ -33,7 +35,8 @@ router.post("/", async (req: Request, res: Response) => {
 
 	res.send(plate);
 });
-router.put("/", async (req: Request, res: Response) => {
+// edit buildplate
+router.put('/', async (req: Request, res: Response) => {
 	let id = req.body.id;
 	let plate = await Buildplate.findByPk(id);
 
@@ -41,22 +44,23 @@ router.put("/", async (req: Request, res: Response) => {
 
 	plate.setAttributes(req.body);
 	await plate.save({
-		fields: ["name", "description", "count", "printTime", "totalMaterial"],
+		fields: ['name', 'description', 'count', 'printTime', 'totalMaterial'],
 	});
 	res.send(plate);
 });
-router.delete("/:id", async (req: Request, res: Response) => {
+// delete buildplate
+router.delete('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let plate = await Buildplate.findByPk(id);
 	if (!plate) return res.status(404).send();
 	await plate.destroy();
 	res.status(200).send();
 });
-
-router.post("/:id/material/:mid", async (req: Request, res: Response) => {
+// add material to plate
+router.post('/:id/material/:mid', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let plate = await Buildplate.findByPk(id, {
-		include: [{ model: Material, as: "materials" }],
+		include: [{ model: Material, as: 'materials' }],
 	});
 	if (!plate) return res.status(404).send();
 
@@ -71,13 +75,14 @@ router.post("/:id/material/:mid", async (req: Request, res: Response) => {
 
 	pm = new BuildplateMaterial({ buildplateId: id, materialId: mid });
 	await pm.save();
-	await plate.reload({ include: [{ model: Material, as: "materials" }] });
+	await plate.reload({ include: [{ model: Material, as: 'materials' }] });
 	res.send(plate);
 });
-router.delete("/:id/material/:mid", async (req: Request, res: Response) => {
+// remove Material from plate
+router.delete('/:id/material/:mid', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let plate = await Buildplate.findByPk(id, {
-		include: [{ model: Material, as: "materials" }],
+		include: [{ model: Material, as: 'materials' }],
 	});
 	if (!plate) return res.status(404).send();
 
