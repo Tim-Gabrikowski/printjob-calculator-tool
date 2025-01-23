@@ -10,3 +10,14 @@
 	align-items: center;
 	column-gap: 1lh;
 }
+
+h1 {
+	margin-right: 2rem;
+}
+
+a {
+	display: block;
+	font-size: x-large;
+	color: var(--text);
+	text-decoration: none;
+}
