@@ -1,6 +1,7 @@
 import { IMaterial } from '@ctypes/interfaces';
 import { Model, DataTypes } from 'sequelize';
 import type { Sequelize } from 'sequelize';
+import { BuildplateMaterial } from './buildplateMaterial';
 
 export class Material extends Model implements IMaterial {
 	public id!: string;
@@ -9,6 +10,7 @@ export class Material extends Model implements IMaterial {
 	public colorName!: string;
 	public colorHex!: string;
 	public centsPerGram!: number;
+	public buildplateMaterial?: BuildplateMaterial;
 
 	static initModel(sequelize: Sequelize) {
 		Material.init(

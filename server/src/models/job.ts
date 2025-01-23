@@ -1,8 +1,9 @@
 import { JobStates } from '@ctypes/enums';
-import { IJob } from '@ctypes/interfaces';
+import { IJob, IJobCostCalculation } from '@ctypes/interfaces';
 import { Model, DataTypes } from 'sequelize';
 import type { Sequelize } from 'sequelize';
 import { Buildplate } from './buildplate';
+import { calculateJobPrice } from '@/services/priceCalculator';
 
 export class Job extends Model implements IJob {
 	public id?: string;
@@ -11,6 +12,13 @@ export class Job extends Model implements IJob {
 	public status!: JobStates;
 	public fileId?: string;
 	public buildplates?: Buildplate[];
+	public costCalculation?: IJobCostCalculation;
+
+	public async calculateCost(): Promise<IJobCostCalculation> {
+		let cost = await calculateJobPrice(this);
+		this.costCalculation = cost;
+		return cost;
+	}
 
 	static initModel(sequelize: Sequelize) {
 		Job.init(
@@ -35,6 +43,9 @@ export class Job extends Model implements IJob {
 				fileId: {
 					type: DataTypes.UUID,
 					allowNull: true,
+				},
+				costCalculation: {
+					type: DataTypes.VIRTUAL,
 				},
 			},
 			{ sequelize, modelName: 'job' }

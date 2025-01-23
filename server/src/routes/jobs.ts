@@ -17,6 +17,8 @@ router.get('/:id', async (req: Request, res: Response) => {
 
 	if (!job) return res.status(404).send();
 
+	await job.calculateCost();
+
 	res.send(job);
 });
 // create new job

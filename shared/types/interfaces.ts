@@ -7,7 +7,7 @@ export interface IJob {
 	status: JobStates;
 	fileId?: string;
 	buildplates?: IBuildplate[];
-	precalculatedPrice?: number;
+	costCalculation?: IJobCostCalculation;
 }
 export interface IBuildplate {
 	id?: string;
@@ -15,9 +15,9 @@ export interface IBuildplate {
 	extraInformation: string | null;
 	count: number;
 	printTime: number;
-	totalMaterial: number;
 	materials?: IMaterial[];
 	job?: IJob;
+	costCalculation?: IPlateCostCalculation;
 }
 export interface IMaterial {
 	id?: string;
@@ -26,4 +26,30 @@ export interface IMaterial {
 	colorName: string;
 	colorHex: string;
 	centsPerGram: number;
+}
+export interface IBuildplateMaterial {
+	id?: string;
+	buildplateId: string;
+	materialId: string;
+	amount: number;
+}
+export interface IPlateCostCalculation {
+	plateId: string;
+	materialCost: number;
+	timeCost: number;
+	plateFixCost: number;
+	totalPlateCost: number;
+	printAmount: number;
+	totalPrintCost: number;
+}
+export interface IJobCostCalculation {
+	jobId: string;
+	jobSetupCost: number;
+	colorsCount: number;
+	costPerColor: number;
+	colorCostTotal: number;
+	setupCostTotal: number;
+	printCostTotal: number;
+	totalJobCost: number;
+	plates?: IPlateCostCalculation[];
 }

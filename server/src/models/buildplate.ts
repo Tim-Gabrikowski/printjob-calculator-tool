@@ -2,7 +2,8 @@ import { Model, DataTypes } from 'sequelize';
 import type { Sequelize } from 'sequelize';
 import { Material } from './material';
 import { Job } from './job';
-import { IBuildplate } from '@ctypes/interfaces';
+import { IBuildplate, IPlateCostCalculation } from '@ctypes/interfaces';
+import { calculateBuildplatePrice } from '@/services/priceCalculator';
 
 export class Buildplate extends Model implements IBuildplate {
 	public id?: string;
@@ -10,9 +11,15 @@ export class Buildplate extends Model implements IBuildplate {
 	public extraInformation!: string | null;
 	public count!: number;
 	public printTime!: number;
-	public totalMaterial!: number;
 	public materials?: Material[];
 	public job?: Job;
+	public costCalculation?: IPlateCostCalculation;
+
+	public async calculateCost(): Promise<IPlateCostCalculation> {
+		let cost = await calculateBuildplatePrice(this);
+		this.costCalculation = cost;
+		return cost;
+	}
 
 	static initModel(sequelize: Sequelize) {
 		Buildplate.init(
@@ -39,9 +46,8 @@ export class Buildplate extends Model implements IBuildplate {
 					type: DataTypes.INTEGER,
 					allowNull: false,
 				},
-				totalMaterial: {
-					type: DataTypes.INTEGER,
-					allowNull: false,
+				costCalculation: {
+					type: DataTypes.VIRTUAL,
 				},
 			},
 			{ sequelize, modelName: 'buildplate' }

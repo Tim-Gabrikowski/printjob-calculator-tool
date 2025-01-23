@@ -19,6 +19,8 @@ router.get('/:id', async (req: Request, res: Response) => {
 
 	if (!plate) return res.status(404).send();
 
+	await plate.calculateCost();
+
 	res.send(plate);
 });
 // Create new Buildplate
@@ -44,7 +46,7 @@ router.put('/', async (req: Request, res: Response) => {
 
 	plate.setAttributes(req.body);
 	await plate.save({
-		fields: ['name', 'description', 'count', 'printTime', 'totalMaterial'],
+		fields: ['name', 'description', 'count', 'printTime'],
 	});
 	res.send(plate);
 });
@@ -73,11 +75,19 @@ router.post('/:id/material/:mid', async (req: Request, res: Response) => {
 	});
 	if (pm) return res.status(200).send(plate);
 
-	pm = new BuildplateMaterial({ buildplateId: id, materialId: mid });
+	let amount = req.query.amount;
+	if (amount == undefined) return res.status(400).send();
+
+	pm = new BuildplateMaterial({
+		buildplateId: id,
+		materialId: mid,
+		amount: amount,
+	});
 	await pm.save();
 	await plate.reload({ include: [{ model: Material, as: 'materials' }] });
 	res.send(plate);
 });
+//TODO: Update material amount
 // remove Material from plate
 router.delete('/:id/material/:mid', async (req: Request, res: Response) => {
 	let id = req.params.id;
