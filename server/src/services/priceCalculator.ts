@@ -37,7 +37,9 @@ export async function calculateBuildplatePrice(
 	return cost;
 }
 
-export async function calculateJobPrice(job: Job) {
+export async function calculateJobPrice(
+	job: Job
+): Promise<IJobCostCalculation> {
 	await job.reload({
 		include: [
 			{
