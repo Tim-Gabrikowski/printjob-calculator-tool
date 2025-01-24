@@ -27,4 +27,14 @@ export class JobDetailComponent implements OnInit {
 		}
 	}
 	onEditButton() {}
+
+	getPrintCount(): number {
+		let sum = 0;
+
+		for (let i = 0; i < this.job!.buildplates!.length; i++) {
+			const element = this.job!.buildplates![i];
+			sum += element!.count;
+		}
+		return sum;
+	}
 }

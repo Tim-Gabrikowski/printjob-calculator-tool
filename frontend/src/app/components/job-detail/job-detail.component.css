@@ -1,0 +1,51 @@
+div.divider {
+	width: 100%;
+	border-bottom: 1px solid var(--text);
+	margin: 1rem 0;
+}
+p.jobId {
+	font-weight: 200;
+	font-size: small;
+}
+p.jobName {
+	font-weight: 500;
+	font-size: xxx-large;
+}
+p.recipient {
+	font-style: italic;
+}
+p.status {
+	border-radius: 0.5rem;
+	padding: 0 0.5rem;
+	background-color: var(--on-background);
+}
+ul.plateList {
+	list-style-type: none;
+	padding: 0;
+}
+
+li.plateListEntry {
+	border-radius: 0.5rem;
+	padding: 0.5rem;
+	background-color: var(--on-background);
+}
+
+li.plateListEntry p.name {
+	font-size: x-large;
+	font-weight: 500;
+}
+li.plateListEntry p.description {
+	font-weight: 300;
+	font-size: large;
+}
+
+ul.bulletList {
+	list-style-type: none;
+	padding: 0;
+	font-size: medium;
+	display: flex;
+	flex-direction: row;
+	column-gap: 0.5rem;
+}
+ul.bulletList li {
+}

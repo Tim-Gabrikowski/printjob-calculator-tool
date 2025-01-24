@@ -1,15 +1,35 @@
 <div class="flex-row sbtw actr lh2">
-	<h2>Details: {{ job?.name }}</h2>
+	<h2>Job details</h2>
 	<button (click)="onEditButton()">Edit</button>
 </div>
+
 <div class="flex-row">
 	<div class="container half-wdt">
-		<div class="property">
+		<p class="jobId">{{ job?.id }}</p>
+		<p class="jobName">{{ job?.name }}</p>
+		<div class="flex-row statusbar">
+			<p class="recipient">{{ job?.recipient }}</p>
+			<p class="status">{{ job?.status }}</p>
+		</div>
+		<div class="divider"></div>
+		<h3>Buildplates</h3>
+		<ul class="plateList">
+			<li class="plateListEntry" *ngFor="let plate of job?.buildplates">
+				<p class="name">{{ plate.name }}</p>
+				<p class="description">{{ plate.description }}</p>
+				<ul class="bulletList">
+					<li class="count">{{ plate.count }}x</li>
+					<li class="time">{{ plate.printTime }} min</li>
+					<li class="material"></li>
+				</ul>
+			</li>
+		</ul>
+		<!-- <div class="property">
 			<div class="name">Job ID</div>
 			<div class="value">{{ job?.id | uuid : "full" }}</div>
 		</div>
 		<div class="property">
-			<div class="name">name</div>
+			<div class="name">Job name</div>
 			<div class="value">{{ job?.name }}</div>
 		</div>
 		<div class="property">
@@ -20,25 +40,19 @@
 			<div class="name">Status</div>
 			<div class="value">{{ job?.status }}</div>
 		</div>
-	</div>
-	<div class="container half-wdt">
 		<div class="property">
 			<div class="name">Number of Buildplates</div>
-			<div class="value">{{ job?.buildplates?.length || "0" }}</div>
+			<div class="value">{{ job?.buildplates?.length || 0 }}</div>
 		</div>
 		<div class="property">
 			<div class="name">Total Prints</div>
-			<div class="value">({{ job?.buildplates?.length }})*</div>
+			<div class="value">{{ getPrintCount() }}</div>
 		</div>
 		<div class="property">
-			<div class="name">Number of Colors</div>
-			<div class="value">({{ job?.buildplates?.length }})*</div>
-		</div>
-		<div class="property">
-			<div class="name">Price</div>
-			<div class="value">
-				{{ job?.precalculatedPrice || 0 | priceString : true : true }}
-			</div>
-		</div>
+			<div class="name">Number of differentColors</div>
+			<div class="value">{{ job?.costCalculation?.colorsCount }}</div>
+		</div> -->
 	</div>
+
+	<div class="container half-wdt"></div>
 </div>

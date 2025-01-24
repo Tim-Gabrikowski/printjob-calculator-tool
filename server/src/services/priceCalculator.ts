@@ -61,7 +61,7 @@ export async function calculateJobPrice(
 			colors.add(mat.id);
 		}
 		let plateCost = await plate.calculateCost();
-		totalPrintCost += plateCost.totalPlateCost;
+		totalPrintCost += plateCost.totalPrintCost;
 	}
 	let colorsCount = colors.size;
 	let totalSetupCost = jobSetupCost + colorsCount * costPerColor;

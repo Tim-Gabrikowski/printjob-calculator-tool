@@ -11,8 +11,8 @@ export interface IJob {
 }
 export interface IBuildplate {
 	id?: string;
+	name: string;
 	description: string | null;
-	extraInformation: string | null;
 	count: number;
 	printTime: number;
 	materials?: IMaterial[];
