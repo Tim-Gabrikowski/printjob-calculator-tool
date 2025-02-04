@@ -18,7 +18,10 @@
 		<ul class="plateList">
 			<li class="plateListEntry" *ngFor="let plate of job?.buildplates">
 				<div class="plateEntryTitle">
-					<p class="name">{{ plate.name }}</p>
+					<p class="name">
+						<span>{{ plate.name }}</span>
+						<mat-icon button>edit</mat-icon>
+					</p>
 					<p class="description">{{ plate.description }}</p>
 				</div>
 				<ul class="plateEntryData">

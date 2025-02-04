@@ -44,29 +44,40 @@ li.plateListEntry {
 }
 div.plateEntryTitle {
 	flex: 1 1 auto;
+	overflow: hidden;
 }
 ul.plateEntryData {
-	justify-self: end;
-	display: block;
 	width: 5rem;
-	height: fit-content;
+	flex: 0 0 5rem;
 	list-style-type: none;
 	padding: 0;
-	row-gap: 0.25rem;
 }
 ul.plateEntryData li {
 	display: flex;
 	flex-direction: row;
 	column-gap: 0.5rem;
 }
-
+ul.plateEntryData li:not(:last-child) {
+	margin-bottom: 0.25rem;
+}
 li.plateListEntry p.name {
 	font-size: x-large;
 	font-weight: 500;
+	margin-bottom: 0.25rem;
+	display: flex;
+	flex-direction: row;
+	column-gap: 0.5rem;
 }
 li.plateListEntry p.description {
 	font-weight: 300;
-	font-size: large;
+	font-size: medium;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	-webkit-box-orient: vertical;
+	text-overflow: ellipsis;
+	word-wrap: break-word;
 }
 
 ul.bulletList {

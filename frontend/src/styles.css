@@ -13,6 +13,7 @@ body {
 	--secondary: #906b5a;
 	--accent: #a8b6bd;
 	--warn: #ff0000;
+	--hover-highlight: rgba(0, 0, 0, 0.35);
 }
 body.dark-theme {
 	--text: #eae9fc;
@@ -22,6 +23,7 @@ body.dark-theme {
 	--secondary: #a5806f;
 	--accent: #425057;
 	--warn: #ff0000;
+	--hover-highlight: rgba(255, 255, 255, 0.35);
 }
 
 * {
@@ -66,35 +68,39 @@ button {
 	text-align: center;
 }
 button:hover {
-	background-color: rgba(255, 255, 255, 0.35);
+	background-color: var(--hover-highlight);
 }
 
 button[primary] {
 	background-color: var(--primary);
 }
 button[primary]:hover {
-	background-color: color-mix(in srgb, var(--primary) 100%, white 35%);
+	background-color: color-mix(in srgb, var(--primary) 100%, var(--text) 35%);
 }
 
 button[secondary] {
 	background-color: var(--secondary);
 }
 button[secondary]:hover {
-	background-color: color-mix(in srgb, var(--secondary) 100%, white 35%);
+	background-color: color-mix(
+		in srgb,
+		var(--secondary) 100%,
+		var(--text) 35%
+	);
 }
 
 button[accent] {
 	background-color: var(--accent);
 }
 button[accent]:hover {
-	background-color: color-mix(in srgb, var(--accent) 100%, white 35%);
+	background-color: color-mix(in srgb, var(--accent) 100%, var(--text) 35%);
 }
 
 button[warn] {
 	background-color: var(--warn);
 }
 button[warn]:hover {
-	background-color: color-mix(in srgb, var(--warn) 100%, white 35%);
+	background-color: color-mix(in srgb, var(--warn) 100%, var(--text) 35%);
 }
 
 button[disabled] {
@@ -107,13 +113,22 @@ button[disabled]:hover {
 
 button[icon] {
 	border: none;
-	width: 2lh;
-	height: 2lh;
+	width: 2rem;
+	height: 2rem;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	border-radius: 1lh;
+	border-radius: 1rem;
+}
+mat-icon[button] {
+	border: none;
+	background-color: unset;
+}
+mat-icon[button]:hover {
+	border: none;
+	background-color: var(--hover-highlight);
+	border-radius: 50%;
 }
 button[icon] > * {
 	display: none;
