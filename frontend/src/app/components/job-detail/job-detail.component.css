@@ -11,23 +11,53 @@ p.jobName {
 	font-weight: 500;
 	font-size: xxx-large;
 }
-p.recipient {
+.recipient {
 	font-style: italic;
+	font-size: large;
 }
-p.status {
+.status {
 	border-radius: 0.5rem;
 	padding: 0 0.5rem;
 	background-color: var(--on-background);
+	font-size: large;
+}
+h3.platesHeading {
+	margin-bottom: 0.5rem;
 }
 ul.plateList {
 	list-style-type: none;
 	padding: 0;
+	margin: 0;
 }
-
+li.plateListEntry:not(:last-child) {
+	margin-bottom: 0.5rem;
+}
 li.plateListEntry {
 	border-radius: 0.5rem;
 	padding: 0.5rem;
 	background-color: var(--on-background);
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	line-height: 1;
+	column-gap: 0.5rem;
+}
+div.plateEntryTitle {
+	flex: 1 1 auto;
+}
+ul.plateEntryData {
+	justify-self: end;
+	display: block;
+	width: 5rem;
+	height: fit-content;
+	list-style-type: none;
+	padding: 0;
+	row-gap: 0.25rem;
+}
+ul.plateEntryData li {
+	display: flex;
+	flex-direction: row;
+	column-gap: 0.5rem;
 }
 
 li.plateListEntry p.name {
@@ -46,6 +76,5 @@ ul.bulletList {
 	display: flex;
 	flex-direction: row;
 	column-gap: 0.5rem;
-}
-ul.bulletList li {
+	margin: 0;
 }

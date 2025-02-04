@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IJob } from '@ctypes/interfaces';
+import { IJob, IMaterial } from '@ctypes/interfaces';
 import { ApiService } from 'src/app/services/api/api.service';
 
 @Component({
@@ -36,5 +36,15 @@ export class JobDetailComponent implements OnInit {
 			sum += element!.count;
 		}
 		return sum;
+	}
+	calculateTotalMass(materials: IMaterial[] = []): number {
+		let result = 0;
+		for (let i = 0; i < materials.length; i++) {
+			const m = materials[i];
+			if (m.buildplateMaterial) {
+				result += m.buildplateMaterial.amount;
+			}
+		}
+		return result;
 	}
 }

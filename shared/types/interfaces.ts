@@ -14,6 +14,7 @@ export interface IBuildplate {
 	name: string;
 	description: string | null;
 	count: number;
+	printed: number;
 	printTime: number;
 	materials?: IMaterial[];
 	job?: IJob;
@@ -26,6 +27,7 @@ export interface IMaterial {
 	colorName: string;
 	colorHex: string;
 	centsPerGram: number;
+	buildplateMaterial?: IBuildplateMaterial;
 }
 export interface IBuildplateMaterial {
 	id?: string;

@@ -7,52 +7,40 @@
 	<div class="container half-wdt">
 		<p class="jobId">{{ job?.id }}</p>
 		<p class="jobName">{{ job?.name }}</p>
-		<div class="flex-row statusbar">
-			<p class="recipient">{{ job?.recipient }}</p>
-			<p class="status">{{ job?.status }}</p>
-		</div>
+		<ul class="bulletList statusbar">
+			<li class="recipient">for: {{ job?.recipient }}</li>
+			<li class="status">{{ job?.status }}</li>
+		</ul>
 		<div class="divider"></div>
-		<h3>Buildplates</h3>
+		<h3 class="platesHeading">
+			Buildplates ({{ job?.buildplates?.length }})
+		</h3>
 		<ul class="plateList">
 			<li class="plateListEntry" *ngFor="let plate of job?.buildplates">
-				<p class="name">{{ plate.name }}</p>
-				<p class="description">{{ plate.description }}</p>
-				<ul class="bulletList">
-					<li class="count">{{ plate.count }}x</li>
-					<li class="time">{{ plate.printTime }} min</li>
-					<li class="material"></li>
+				<div class="plateEntryTitle">
+					<p class="name">{{ plate.name }}</p>
+					<p class="description">{{ plate.description }}</p>
+				</div>
+				<ul class="plateEntryData">
+					<li class="count">
+						<mat-icon>repeat</mat-icon>
+						<span> {{ plate.printed }}/{{ plate.count }} </span>
+					</li>
+					<li class="time">
+						<mat-icon>schedule</mat-icon
+						><span>{{ plate.printTime }} min</span>
+					</li>
+					<li class="material">
+						<mat-icon>fitness_center</mat-icon>
+						<span
+							>{{
+								calculateTotalMass(plate.materials) || "0"
+							}}g</span
+						>
+					</li>
 				</ul>
 			</li>
 		</ul>
-		<!-- <div class="property">
-			<div class="name">Job ID</div>
-			<div class="value">{{ job?.id | uuid : "full" }}</div>
-		</div>
-		<div class="property">
-			<div class="name">Job name</div>
-			<div class="value">{{ job?.name }}</div>
-		</div>
-		<div class="property">
-			<div class="name">Recipient</div>
-			<div class="value">{{ job?.recipient }}</div>
-		</div>
-		<div class="property">
-			<div class="name">Status</div>
-			<div class="value">{{ job?.status }}</div>
-		</div>
-		<div class="property">
-			<div class="name">Number of Buildplates</div>
-			<div class="value">{{ job?.buildplates?.length || 0 }}</div>
-		</div>
-		<div class="property">
-			<div class="name">Total Prints</div>
-			<div class="value">{{ getPrintCount() }}</div>
-		</div>
-		<div class="property">
-			<div class="name">Number of differentColors</div>
-			<div class="value">{{ job?.costCalculation?.colorsCount }}</div>
-		</div> -->
 	</div>
-
 	<div class="container half-wdt"></div>
 </div>

@@ -9,6 +9,7 @@ export class Buildplate extends Model implements IBuildplate {
 	public id?: string;
 	public description!: string | null;
 	public count!: number;
+	public printed!: number;
 	public printTime!: number;
 	public materials?: Material[];
 	public job?: Job;
@@ -40,6 +41,11 @@ export class Buildplate extends Model implements IBuildplate {
 					type: DataTypes.INTEGER,
 					allowNull: false,
 					defaultValue: 1,
+				},
+				printed: {
+					type: DataTypes.INTEGER,
+					allowNull: false,
+					defaultValue: 0,
 				},
 				printTime: {
 					type: DataTypes.INTEGER,
