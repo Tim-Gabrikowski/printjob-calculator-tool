@@ -4,6 +4,39 @@
 	(ngSubmit)="onSubmit()"
 	(click)="$event.stopPropagation()"
 >
+	<h2>Edit Job</h2>
+
+	<label for="name">Name</label>
+	<input type="text" id="name" formControlName="name" />
+
+	<label for="rec">Recipient</label>
+	<input type="text" id="rec" formControlName="recipient" />
+
+	<label for="status">Status</label>
+	<select type="text" id="status" formControlName="status">
+		<option *ngFor="let state of stateOptions" [value]="state">
+			{{ state }}
+		</option>
+	</select>
+
+	<div class="flex-row">
+		<button class="cancel" type="reset" (click)="onCancel()">Cancel</button>
+		<button
+			class="create"
+			type="submit"
+			[disabled]="!this.jobForm.valid"
+			primary
+		>
+			Save
+		</button>
+	</div>
+</form>
+<form
+	action=""
+	[formGroup]="jobForm"
+	(ngSubmit)="onSubmit()"
+	(click)="$event.stopPropagation()"
+>
 	<h2>New Job</h2>
 
 	<label for="name"> Name</label>
