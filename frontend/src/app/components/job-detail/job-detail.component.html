@@ -47,3 +47,11 @@
 	</div>
 	<div class="container half-wdt"></div>
 </div>
+
+<div id="edit-job-menu" *ngIf="job && editJob" (click)="onCloseEditor()">
+	<app-edit-job-popup
+		[job]="this.job"
+		(onClose)="onCloseEditor()"
+		(onSaved)="onSavedEditor($event)"
+	></app-edit-job-popup>
+</div>

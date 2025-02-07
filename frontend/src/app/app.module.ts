@@ -19,6 +19,7 @@ import { JobDetailComponent } from './components/job-detail/job-detail.component
 import { PriceStringPipe } from './pipes/priceString/price-string.pipe';
 import { NewJobPopupComponent } from './components/new-job-popup/new-job-popup.component';
 import { ReactiveFormsModule } from '@angular/forms';
+import { EditJobPopupComponent } from './components/edit-job-popup/edit-job-popup.component';
 
 @NgModule({
 	declarations: [
@@ -33,6 +34,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 		JobDetailComponent,
 		PriceStringPipe,
 		NewJobPopupComponent,
+		EditJobPopupComponent,
 	],
 	imports: [
 		BrowserModule,

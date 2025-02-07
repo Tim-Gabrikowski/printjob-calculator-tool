@@ -17,6 +17,8 @@ export class JobDetailComponent implements OnInit {
 
 	job?: IJob;
 
+	editJob: boolean = true;
+
 	async ngOnInit() {
 		let id = this.route.snapshot.paramMap.get('uuid') || '';
 		let j = await this.api.getJob(id).catch((e) => console.log(e));
@@ -26,7 +28,6 @@ export class JobDetailComponent implements OnInit {
 			this.router.navigate(['not-found']);
 		}
 	}
-	onEditButton() {}
 
 	getPrintCount(): number {
 		let sum = 0;
@@ -46,5 +47,18 @@ export class JobDetailComponent implements OnInit {
 			}
 		}
 		return result;
+	}
+
+	onEditButton() {
+		this.editJob = true;
+	}
+	onCloseEditor() {
+		this.editJob = false;
+	}
+	onSavedEditor(nj: IJob) {
+		this.job!.name = nj.name;
+		this.job!.recipient = nj.recipient;
+		this.job!.status = nj.status;
+		this.editJob = false;
 	}
 }

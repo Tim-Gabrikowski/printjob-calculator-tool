@@ -28,4 +28,14 @@ export class ApiService {
 			})
 		);
 	}
+	updateJob(job: IJob): Promise<IJob> {
+		return lastValueFrom(
+			this.http.put<IJob>(this.apiUrl + '/jobs', {
+				id: job.id,
+				name: job.name,
+				recipient: job.recipient,
+				status: job.status,
+			})
+		);
+	}
 }
