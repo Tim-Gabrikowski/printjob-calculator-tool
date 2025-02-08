@@ -228,7 +228,7 @@ select {
 	appearance: none;
 	color: var(--text);
 	border: 1px solid var(--text); /* Subtle border */
-
+	padding-left: 0.1rem;
 	font-size: 16px;
 	border-radius: 5px;
 	outline: none;
@@ -239,11 +239,10 @@ select {
 	width: 70%;
 }
 
-/*
 option {
 	background-color: var(--background);
 	color: var(--text);
-	padding: 10px;
+	padding: 1rem;
 	font-size: 16px;
 	appearance: none;
 }
@@ -251,4 +250,3 @@ option {
 option:hover {
 	background-color: var(--on-background);
 }
-*/
