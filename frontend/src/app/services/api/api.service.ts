@@ -89,4 +89,18 @@ export class ApiService {
 			)
 		);
 	}
+	updateAssignment(plateId: string, materialId: string, amount: number) {
+		return lastValueFrom(
+			this.http.put(
+				this.apiUrl +
+					'/plates/' +
+					plateId +
+					'/material/' +
+					materialId +
+					'?amount=' +
+					amount,
+				{}
+			)
+		);
+	}
 }

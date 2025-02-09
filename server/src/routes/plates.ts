@@ -87,7 +87,31 @@ router.post('/:id/material/:mid', async (req: Request, res: Response) => {
 	await plate.reload({ include: [{ model: Material, as: 'materials' }] });
 	res.send(plate);
 });
-//TODO: Update material amount
+// Update material amount
+router.put('/:id/material/:mid', async (req: Request, res: Response) => {
+	let id = req.params.id;
+	let plate = await Buildplate.findByPk(id, {
+		include: [{ model: Material, as: 'materials' }],
+	});
+	if (!plate) return res.status(404).send();
+
+	let mid = req.params.mid;
+	let material = await Material.findByPk(mid);
+	if (!material) return res.status(404).send();
+
+	let pm = await BuildplateMaterial.findOne({
+		where: { buildplateId: id, materialId: mid },
+	});
+	if (!pm) return res.status(200).send(plate);
+
+	let amount = req.query.amount;
+	if (amount == undefined) return res.status(400).send();
+
+	pm.amount = Number(amount || 1);
+	await pm.save();
+	await plate.reload({ include: [{ model: Material, as: 'materials' }] });
+	res.send(plate);
+});
 // remove Material from plate
 router.delete('/:id/material/:mid', async (req: Request, res: Response) => {
 	let id = req.params.id;

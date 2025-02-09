@@ -53,3 +53,37 @@ button {
 #materialMenu > input {
 	max-width: 45%;
 }
+
+div#selectedMaterials {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	row-gap: 0.5lh;
+	width: 100%;
+}
+div.material {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	border: 1px solid var(--text);
+	padding: 0.25rem;
+	column-gap: 0.25rem;
+}
+div.material > input {
+	width: 4rem;
+}
+div.mat-data {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	flex: 1 1 auto;
+}
+div.mat-data > p {
+	margin: 0;
+}
+p.name {
+	font-weight: bold;
+}

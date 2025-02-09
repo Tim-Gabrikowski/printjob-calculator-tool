@@ -20,11 +20,11 @@ export class BuildplateEditorComponent implements OnInit {
 
 	allMaterials: IMaterial[] = [];
 	selectableMaterials: IMaterial[] = [];
-	selectedMaterials: IMaterial[] = [];
+	selectedMaterials: { m: IMaterial; f: FormControl<number | null> }[] = [];
 	buildplateMaterials: IMaterial[] = [];
 
 	materialControl = new FormControl<string>('', [Validators.required]);
-	amountControl = new FormControl<number>(1, {
+	amountControl = new FormControl<number | null>(1, {
 		validators: [Validators.required, Validators.min(1)],
 	});
 
@@ -62,12 +62,18 @@ export class BuildplateEditorComponent implements OnInit {
 			});
 			//copy the lists to avoid modifying the original
 			this.selectedMaterials =
-				this.plate.materials?.map((m) => ({ ...m })) || [];
+				this.plate.materials?.map((m) => ({
+					m: m,
+					f: new FormControl<number | null>(
+						m.buildplateMaterial?.amount || 1,
+						[Validators.required, Validators.min(1)]
+					),
+				})) || [];
 			this.buildplateMaterials =
 				this.plate.materials?.map((m) => ({ ...m })) || [];
 		}
 		this.selectableMaterials = this.allMaterials.filter(
-			(m) => !this.selectedMaterials.find((sm) => sm.id === m.id)
+			(m) => !this.selectedMaterials.find((sm) => sm.m.id === m.id)
 		);
 	}
 
@@ -85,24 +91,43 @@ export class BuildplateEditorComponent implements OnInit {
 			this.plate = await this.api.updatePlate(this.plate!);
 		}
 
-		// TODO: Color/Materials
+		// find all materials that are not in the buildplate yet
 		let newMaterials = this.selectedMaterials.filter(
-			(sm) => !this.buildplateMaterials.find((bm) => bm.id === sm.id)
+			(sm) => !this.buildplateMaterials.find((bm) => bm.id === sm.m.id)
 		);
 		for (const material of newMaterials) {
-			if (!material.buildplateMaterial) continue;
+			if (!material.m.buildplateMaterial) continue;
 			await this.api.assignMaterial(
 				this.plate!.id!,
-				material.id!,
-				material.buildplateMaterial.amount
+				material.m.id!,
+				material.f.value || 1
 			);
 		}
-		let removedMaterials = this.buildplateMaterials.filter(
-			(bm) => !this.selectedMaterials.find((sm) => sm.id === bm.id)
+
+		// find all materials that are not selected anymore => amount = 0
+		let removedMaterials = this.selectedMaterials.filter(
+			(sm) => sm.f.value == 0
 		);
 		for (const material of removedMaterials) {
-			if (!material.buildplateMaterial) continue;
-			await this.api.unassignMaterial(this.plate!.id!, material.id!);
+			if (!material.m.buildplateMaterial) continue;
+			await this.api.unassignMaterial(this.plate!.id!, material.m.id!);
+		}
+
+		// find all plates that have a different amount
+		let updatedMaterials = this.selectedMaterials.filter((sm) =>
+			this.buildplateMaterials.find(
+				(bm) =>
+					bm.id === sm.m.id &&
+					bm.buildplateMaterial?.amount !== sm.f.value
+			)
+		);
+		for (const material of updatedMaterials) {
+			if (!material.m.buildplateMaterial) continue;
+			await this.api.updateAssignment(
+				this.plate!.id!,
+				material.m.id!,
+				material.f.value || 1
+			);
 		}
 		this.onSaved.emit(this.plate);
 	}
@@ -121,16 +146,22 @@ export class BuildplateEditorComponent implements OnInit {
 			materialId: material.id || '',
 			amount: this.amountControl.value || 1,
 		};
-		this.selectedMaterials.push(material);
+		this.selectedMaterials.push({
+			m: material,
+			f: new FormControl<number | null>(
+				material.buildplateMaterial.amount
+			),
+		});
 		this.selectableMaterials = this.selectableMaterials.filter(
 			(m) => m.id !== material.id
 		);
 		this.materialControl.setValue('');
 		this.amountControl.setValue(1);
 	}
+
 	removeMaterial(mid: string) {
 		this.selectedMaterials = this.selectedMaterials.filter(
-			(m) => m.id !== mid
+			(m) => m.m.id !== mid
 		);
 		this.selectableMaterials.push(
 			this.allMaterials.find((m) => m.id === mid)!

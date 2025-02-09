@@ -51,14 +51,24 @@
 		<mat-icon (click)="addMaterial()" button>add</mat-icon>
 	</div>
 
-	<ul>
-		<li *ngFor="let material of selectedMaterials || []">
-			{{ material.vendor }} {{ material.type }} - {{ material.colorName }}
-			<mat-icon (click)="removeMaterial(material.id!)" button>
-				delete
-			</mat-icon>
-		</li>
-	</ul>
+	<div id="selectedMaterials">
+		<div class="material" *ngFor="let material of selectedMaterials">
+			<mat-icon [style.color]="'#' + material.m.colorHex"
+				>circle</mat-icon
+			>
+			<div class="mat-data">
+				<p class="name">{{ material.m.colorName }}</p>
+				<p class="ventor">
+					{{ material.m.type }} ({{ material.m.vendor }})
+				</p>
+			</div>
+			<input
+				type="number"
+				placeholder="amount"
+				[formControl]="material.f"
+			/>
+		</div>
+	</div>
 
 	<div class="flex-row">
 		<button class="cancel" type="reset" (click)="onCancel()">Cancel</button>

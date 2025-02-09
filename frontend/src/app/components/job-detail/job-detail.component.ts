@@ -26,7 +26,7 @@ export class JobDetailComponent implements OnInit {
 		let j = await this.api.getJob(id).catch((e) => console.log(e));
 		if (j) {
 			this.job = j;
-			this.editPlate(this.job!.buildplates![0]);
+			// this.editPlate(this.job!.buildplates![0]);
 		} else {
 			this.router.navigate(['not-found']);
 		}
