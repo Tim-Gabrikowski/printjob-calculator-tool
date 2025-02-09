@@ -13,14 +13,16 @@
 		</ul>
 		<div class="divider"></div>
 		<h3 class="platesHeading">
-			Buildplates ({{ job?.buildplates?.length }})
+			Buildplates ({{ job?.buildplates?.length }}):
 		</h3>
 		<ul class="plateList">
 			<li class="plateListEntry" *ngFor="let plate of job?.buildplates">
 				<div class="plateEntryTitle">
 					<p class="name">
 						<span>{{ plate.name }}</span>
-						<mat-icon button>edit</mat-icon>
+						<mat-icon button (click)="editPlate(plate)">
+							edit
+						</mat-icon>
 					</p>
 					<p class="description">{{ plate.description }}</p>
 				</div>
@@ -54,4 +56,8 @@
 		(onClose)="onCloseEditor()"
 		(onSaved)="onSavedEditor($event)"
 	></app-edit-job-popup>
+</div>
+
+<div id="buildplate-editor" *ngIf="plateEdit">
+	<app-buildplate-editor></app-buildplate-editor>
 </div>

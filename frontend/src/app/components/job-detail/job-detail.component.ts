@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IJob, IMaterial } from '@ctypes/interfaces';
+import { IBuildplate, IJob, IMaterial } from '@ctypes/interfaces';
 import { ApiService } from 'src/app/services/api/api.service';
 
 @Component({
@@ -17,7 +17,8 @@ export class JobDetailComponent implements OnInit {
 
 	job?: IJob;
 
-	editJob: boolean = true;
+	editJob: boolean = false;
+	plateEdit: IBuildplate | null = null;
 
 	async ngOnInit() {
 		let id = this.route.snapshot.paramMap.get('uuid') || '';
@@ -60,5 +61,8 @@ export class JobDetailComponent implements OnInit {
 		this.job!.recipient = nj.recipient;
 		this.job!.status = nj.status;
 		this.editJob = false;
+	}
+	editPlate(plate: IBuildplate) {
+		this.plateEdit = plate;
 	}
 }

@@ -90,7 +90,8 @@ ul.bulletList {
 	margin: 0;
 }
 
-#edit-job-menu {
+#edit-job-menu,
+#buildplate-editor {
 	position: fixed;
 
 	top: var(--app-header-bar-height);
