@@ -13,7 +13,8 @@
 		</ul>
 		<div class="divider"></div>
 		<h3 class="platesHeading">
-			Buildplates ({{ job?.buildplates?.length }}):
+			<span>Buildplates ({{ job?.buildplates?.length }}):</span>
+			<mat-icon button (click)="addPlate()">add</mat-icon>
 		</h3>
 		<ul class="plateList">
 			<li class="plateListEntry" *ngFor="let plate of job?.buildplates">

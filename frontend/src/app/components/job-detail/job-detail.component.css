@@ -23,6 +23,10 @@ p.jobName {
 }
 h3.platesHeading {
 	margin-bottom: 0.5rem;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
 }
 ul.plateList {
 	list-style-type: none;

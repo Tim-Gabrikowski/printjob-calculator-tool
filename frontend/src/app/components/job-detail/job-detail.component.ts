@@ -77,4 +77,7 @@ export class JobDetailComponent implements OnInit {
 		this.plateEdit = null;
 		this.job! = await this.api.getJob(this.job!.id!);
 	}
+	addPlate() {
+		this.editPlate(undefined);
+	}
 }
