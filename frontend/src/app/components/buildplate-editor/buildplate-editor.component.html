@@ -1,1 +1,74 @@
-<p>buildplate-editor works!</p>
+<form
+	action=""
+	[formGroup]="plateForm"
+	(ngSubmit)="onSubmit()"
+	(click)="$event.stopPropagation()"
+>
+	<h2>Edit Plate</h2>
+
+	<label for="name">Name</label>
+	<input type="text" id="name" formControlName="name" />
+
+	<label for="desc">Description</label>
+	<input type="text" id="desc" formControlName="description" />
+
+	<div id="countRow">
+		<div class="in-form">
+			<label for="printed">Printed</label>
+			<input type="text" id="printed" formControlName="printed" />
+		</div>
+		<p>of</p>
+		<div class="in-form">
+			<label for="count">Count</label>
+			<input type="text" id="count" formControlName="count" />
+		</div>
+	</div>
+
+	<label for="time">Time (minutes)</label>
+	<input type="text" id="time" formControlName="printTime" />
+
+	<label for="material">Material</label>
+	<div id="materialMenu">
+		<datalist id="materials">
+			<option
+				*ngFor="let material of selectableMaterials"
+				[value]="material.id"
+			>
+				{{ material.vendor }} {{ material.type }} -
+				{{ material.colorName }}
+			</option>
+		</datalist>
+		<input
+			type="text"
+			id="material"
+			[formControl]="materialControl"
+			list="materials"
+			placeholder="Type to search for material"
+		/>
+
+		<input type="number" id="amount" [formControl]="amountControl" />
+
+		<mat-icon (click)="addMaterial()" button>add</mat-icon>
+	</div>
+
+	<ul>
+		<li *ngFor="let material of selectedMaterials || []">
+			{{ material.vendor }} {{ material.type }} - {{ material.colorName }}
+			<mat-icon (click)="removeMaterial(material.id!)" button>
+				delete
+			</mat-icon>
+		</li>
+	</ul>
+
+	<div class="flex-row">
+		<button class="cancel" type="reset" (click)="onCancel()">Cancel</button>
+		<button
+			class="create"
+			type="submit"
+			[disabled]="!this.plateForm.valid"
+			primary
+		>
+			Save
+		</button>
+	</div>
+</form>

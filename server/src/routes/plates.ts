@@ -46,7 +46,7 @@ router.put('/', async (req: Request, res: Response) => {
 
 	plate.setAttributes(req.body);
 	await plate.save({
-		fields: ['name', 'description', 'count', 'printTime'],
+		fields: ['name', 'description', 'count', 'printed', 'printTime'],
 	});
 	res.send(plate);
 });

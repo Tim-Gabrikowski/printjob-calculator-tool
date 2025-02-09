@@ -19,6 +19,7 @@ export class JobDetailComponent implements OnInit {
 
 	editJob: boolean = false;
 	plateEdit: IBuildplate | null = null;
+	plateEditor: boolean = false;
 
 	async ngOnInit() {
 		let id = this.route.snapshot.paramMap.get('uuid') || '';
@@ -62,7 +63,17 @@ export class JobDetailComponent implements OnInit {
 		this.job!.status = nj.status;
 		this.editJob = false;
 	}
-	editPlate(plate: IBuildplate) {
-		this.plateEdit = plate;
+	editPlate(plate: IBuildplate | undefined) {
+		this.plateEdit = plate ? plate : null;
+		this.plateEditor = true;
+	}
+	closePlateEditor() {
+		this.plateEdit = null;
+		this.plateEditor = false;
+	}
+	async onPlateEditorSave(pl: IBuildplate) {
+		this.plateEditor = false;
+		this.plateEdit = null;
+		this.job! = await this.api.getJob(this.job!.id!);
 	}
 }

@@ -1,0 +1,55 @@
+form {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	row-gap: 0.5lh;
+
+	width: 400px;
+
+	background-color: var(--on-background);
+	border: 2px solid var(--text);
+	padding: 1lh;
+	border-radius: 1lh;
+}
+div.in-form {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+#countRow {
+	display: flex;
+	flex-direction: row;
+	row-gap: 0;
+	justify-content: space-between;
+	align-items: center;
+}
+
+label {
+	font-size: 1.25rem;
+	margin-top: 0.5lh;
+}
+input,
+select {
+	font-size: 1.5rem;
+	width: 75%;
+}
+.flex-row {
+	margin-top: 0.5lh;
+}
+
+button {
+	font-size: 1rem;
+	border: none;
+}
+#materialMenu {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+}
+#materialMenu > input {
+	max-width: 45%;
+}

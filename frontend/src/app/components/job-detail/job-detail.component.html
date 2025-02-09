@@ -58,6 +58,14 @@
 	></app-edit-job-popup>
 </div>
 
-<div id="buildplate-editor" *ngIf="plateEdit">
-	<app-buildplate-editor></app-buildplate-editor>
+<div
+	id="buildplate-editor"
+	*ngIf="job && plateEditor"
+	(click)="closePlateEditor()"
+>
+	<app-buildplate-editor
+		[plate]="this.plateEdit"
+		(onClose)="closePlateEditor()"
+		(onSaved)="onPlateEditorSave($event)"
+	></app-buildplate-editor>
 </div>

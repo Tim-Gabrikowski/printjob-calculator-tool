@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
-import { IJob } from '@ctypes/interfaces';
+import { IBuildplate, IJob, IMaterial } from '@ctypes/interfaces';
 import { lastValueFrom } from 'rxjs';
 
 @Injectable({
@@ -36,6 +36,45 @@ export class ApiService {
 				recipient: job.recipient,
 				status: job.status,
 			})
+		);
+	}
+	updatePlate(plate: IBuildplate): Promise<IBuildplate> {
+		return lastValueFrom(
+			this.http.put<IBuildplate>(this.apiUrl + '/plates', {
+				id: plate.id,
+				name: plate.name,
+				description: plate.description,
+				count: plate.count,
+				printed: plate.printed,
+				printTime: plate.printTime,
+			})
+		);
+	}
+	getMaterials(): Promise<IMaterial[]> {
+		return lastValueFrom(
+			this.http.get<IMaterial[]>(this.apiUrl + '/materials')
+		);
+	}
+	assignMaterial(plateId: string, materialId: string, amount: number) {
+		return lastValueFrom(
+			this.http.post(
+				this.apiUrl +
+					'/plates/' +
+					plateId +
+					'/material/' +
+					materialId +
+					'?amount=' +
+					amount,
+				{}
+			)
+		);
+	}
+	unassignMaterial(plateId: string, materialId: string) {
+		return lastValueFrom(
+			this.http.delete(
+				this.apiUrl + '/plates/' + plateId + '/material/' + materialId,
+				{}
+			)
 		);
 	}
 }
