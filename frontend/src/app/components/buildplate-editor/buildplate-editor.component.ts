@@ -14,6 +14,9 @@ export class BuildplateEditorComponent implements OnInit {
 		new EventEmitter<IBuildplate>();
 
 	@Input() plate: IBuildplate | null = null;
+	@Input() jobId: string = '';
+
+	newPlate: boolean = true;
 
 	allMaterials: IMaterial[] = [];
 	selectableMaterials: IMaterial[] = [];
@@ -48,19 +51,21 @@ export class BuildplateEditorComponent implements OnInit {
 	async ngOnInit() {
 		this.allMaterials = await this.api.getMaterials();
 
-		if (!this.plate) return;
-		this.plateForm.setValue({
-			name: this.plate?.name,
-			description: this.plate?.description,
-			count: this.plate?.count,
-			printed: this.plate?.printed,
-			printTime: this.plate?.printTime,
-		});
-		//copy the lists to avoid modifying the original
-		this.selectedMaterials =
-			this.plate.materials?.map((m) => ({ ...m })) || [];
-		this.buildplateMaterials =
-			this.plate.materials?.map((m) => ({ ...m })) || [];
+		if (this.plate) {
+			this.newPlate = false;
+			this.plateForm.setValue({
+				name: this.plate?.name,
+				description: this.plate?.description,
+				count: this.plate?.count,
+				printed: this.plate?.printed,
+				printTime: this.plate?.printTime,
+			});
+			//copy the lists to avoid modifying the original
+			this.selectedMaterials =
+				this.plate.materials?.map((m) => ({ ...m })) || [];
+			this.buildplateMaterials =
+				this.plate.materials?.map((m) => ({ ...m })) || [];
+		}
 		this.selectableMaterials = this.allMaterials.filter(
 			(m) => !this.selectedMaterials.find((sm) => sm.id === m.id)
 		);
@@ -68,12 +73,17 @@ export class BuildplateEditorComponent implements OnInit {
 
 	async onSubmit() {
 		if (!this.plateForm.valid) return;
+		let newPlate = this.plate === null;
 
-		this.plate!.name = this.plateForm.value.name;
-		this.plate!.description = this.plateForm.value.recipient;
-		this.plate!.count = this.plateForm.value.count;
-		this.plate!.printed = this.plateForm.value.printed;
-		this.plate!.printTime = this.plateForm.value.printTime;
+		this.plate = {
+			...this.plate,
+			...this.plateForm.value,
+		};
+		if (newPlate) {
+			this.plate = await this.api.createPlate(this.jobId, this.plate!);
+		} else {
+			this.plate = await this.api.updatePlate(this.plate!);
+		}
 
 		// TODO: Color/Materials
 		let newMaterials = this.selectedMaterials.filter(
@@ -94,7 +104,6 @@ export class BuildplateEditorComponent implements OnInit {
 			if (!material.buildplateMaterial) continue;
 			await this.api.unassignMaterial(this.plate!.id!, material.id!);
 		}
-		this.plate = await this.api.updatePlate(this.plate!);
 		this.onSaved.emit(this.plate);
 	}
 	onCancel() {

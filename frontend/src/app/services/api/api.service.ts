@@ -38,6 +38,18 @@ export class ApiService {
 			})
 		);
 	}
+	createPlate(jobId: string, plate: IBuildplate): Promise<IBuildplate> {
+		return lastValueFrom(
+			this.http.post<IBuildplate>(this.apiUrl + '/plates', {
+				name: plate.name,
+				description: plate.description,
+				count: plate.count,
+				printed: plate.printed,
+				printTime: plate.printTime,
+				jobId: jobId,
+			})
+		);
+	}
 	updatePlate(plate: IBuildplate): Promise<IBuildplate> {
 		return lastValueFrom(
 			this.http.put<IBuildplate>(this.apiUrl + '/plates', {

@@ -65,6 +65,7 @@
 >
 	<app-buildplate-editor
 		[plate]="this.plateEdit"
+		[jobId]="this.job!.id!"
 		(onClose)="closePlateEditor()"
 		(onSaved)="onPlateEditorSave($event)"
 	></app-buildplate-editor>
