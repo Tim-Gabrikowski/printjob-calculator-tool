@@ -1,7 +1,7 @@
 form {
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
+	justify-content: start;
 	align-items: center;
 	row-gap: 0.5lh;
 
@@ -11,6 +11,9 @@ form {
 	border: 2px solid var(--text);
 	padding: 1lh;
 	border-radius: 1lh;
+
+	overflow-y: auto;
+	max-height: 90vh;
 }
 div.in-form {
 	display: flex;
