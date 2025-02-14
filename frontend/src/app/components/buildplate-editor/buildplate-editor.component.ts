@@ -144,7 +144,7 @@ export class BuildplateEditorComponent implements OnInit {
 		material.buildplateMaterial = {
 			buildplateId: this.plate?.id || '',
 			materialId: material.id || '',
-			amount: this.amountControl.value || 1,
+			amount: 1,
 		};
 		this.selectedMaterials.push({
 			m: material,
@@ -156,7 +156,6 @@ export class BuildplateEditorComponent implements OnInit {
 			(m) => m.id !== material.id
 		);
 		this.materialControl.setValue('');
-		this.amountControl.setValue(1);
 	}
 
 	removeMaterial(mid: string) {

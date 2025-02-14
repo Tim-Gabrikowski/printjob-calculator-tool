@@ -34,8 +34,8 @@
 				*ngFor="let material of selectableMaterials"
 				[value]="material.id"
 			>
-				{{ material.vendor }} {{ material.type }} -
-				{{ material.colorName }}
+				{{ material.colorName }} - {{ material.vendor }}
+				{{ material.type }}
 			</option>
 		</datalist>
 		<input
@@ -45,8 +45,6 @@
 			list="materials"
 			placeholder="Type to search for material"
 		/>
-
-		<input type="number" id="amount" [formControl]="amountControl" />
 
 		<mat-icon (click)="addMaterial()" button>add</mat-icon>
 	</div>
