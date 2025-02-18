@@ -5,7 +5,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class PriceStringPipe implements PipeTransform {
 	transform(
-		value: number,
+		value: number = 0,
 		cents: boolean = true,
 		euroSign: boolean = true,
 		...args: unknown[]

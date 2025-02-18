@@ -113,3 +113,57 @@ ul.bulletList {
 
 	background-color: rgba(from var(--background) r g b / 50%);
 }
+div.costRow {
+	display: flex;
+	flex-direction: row;
+	justify-content: start;
+	align-items: center;
+	height: 1.5lh;
+	column-gap: 0.5rem;
+	text-align: center;
+}
+div.costRow:not(:last-child) {
+	border-bottom: 1px solid var(--text);
+}
+
+div.costRow .label {
+	font-weight: bold;
+	text-align: start;
+	flex: 1 1 auto;
+}
+div.costRow .units {
+	font-weight: 200;
+	text-align: end;
+}
+div.costRow .total {
+	font-weight: normal;
+	text-align: end;
+	min-width: 10%;
+}
+div.costTotal {
+	font-size: large;
+	font-weight: bold;
+	text-align: end;
+	justify-content: end;
+	margin-bottom: 1lh;
+	border-bottom: none !important;
+}
+div.costTotal:has(+ div.costRow) {
+	margin-bottom: unset;
+}
+div.costRow:has(+ h3) {
+	border-bottom: 0;
+	margin-bottom: 1lh;
+}
+div.costTotal .label {
+	flex: 0 0 auto;
+}
+div.costTotal .total {
+	width: unset;
+}
+div.costTotal.last {
+	font-size: larger;
+}
+div.costTotal.last .total {
+	font-weight: bold;
+}
