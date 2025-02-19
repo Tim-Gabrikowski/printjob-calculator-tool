@@ -40,7 +40,7 @@ export class BuildplateEditorComponent implements OnInit {
 		count: new FormControl<number>(1, {
 			validators: [Validators.required, Validators.min(1)],
 		}),
-		printed: new FormControl<number>(1, {
+		printed: new FormControl<number>(0, {
 			validators: [Validators.required, Validators.min(0)],
 		}),
 		printTime: new FormControl<number>(1, {
