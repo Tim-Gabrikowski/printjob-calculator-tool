@@ -21,6 +21,8 @@ import { NewJobPopupComponent } from './components/new-job-popup/new-job-popup.c
 import { ReactiveFormsModule } from '@angular/forms';
 import { EditJobPopupComponent } from './components/edit-job-popup/edit-job-popup.component';
 import { BuildplateEditorComponent } from './components/buildplate-editor/buildplate-editor.component';
+import { MaterialListComponent } from './components/material-list/material-list.component';
+import { MaterialListItemComponent } from './components/material-list/material-list-item/material-list-item.component';
 
 @NgModule({
 	declarations: [
@@ -37,6 +39,8 @@ import { BuildplateEditorComponent } from './components/buildplate-editor/buildp
 		NewJobPopupComponent,
 		EditJobPopupComponent,
   BuildplateEditorComponent,
+  MaterialListComponent,
+  MaterialListItemComponent,
 	],
 	imports: [
 		BrowserModule,
