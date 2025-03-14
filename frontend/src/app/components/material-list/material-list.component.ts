@@ -14,18 +14,33 @@ export class MaterialListComponent {
 	materials: IMaterial[] = [];
 
 	newMaterial: boolean = false;
+	editMaterial: IMaterial | null = null;
 
 	async ngOnInit(): Promise<void> {
-		this.materials = await this.api.getMaterials();
+		await this.loadMaterials();
 	}
 
 	onListEvent(mat: IMaterial) {
 		this.router.navigate(['material/' + mat.id]);
 	}
+	async loadMaterials() {
+		this.materials = await this.api.getMaterials();
+	}
 	onNewButton() {
 		this.newMaterial = true;
 	}
-	onCloseEditor() {
+	onEditMaterial(mat: IMaterial) {
+		this.editMaterial = mat;
+	}
+	onCloseEditPopup() {
+		this.editMaterial = null;
+	}
+	onCloseNewPopup() {
 		this.newMaterial = false;
+	}
+	onSaved() {
+		this.editMaterial = null;
+		this.newMaterial = false;
+		this.loadMaterials();
 	}
 }

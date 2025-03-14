@@ -24,6 +24,7 @@ import { BuildplateEditorComponent } from './components/buildplate-editor/buildp
 import { MaterialListComponent } from './components/material-list/material-list.component';
 import { MaterialListItemComponent } from './components/material-list/material-list-item/material-list-item.component';
 import { NewMaterialPopupComponent } from './components/new-material-popup/new-material-popup.component';
+import { EditMaterialPopupComponent } from './components/edit-material-popup/edit-material-popup.component';
 
 @NgModule({
 	declarations: [
@@ -43,6 +44,7 @@ import { NewMaterialPopupComponent } from './components/new-material-popup/new-m
   MaterialListComponent,
   MaterialListItemComponent,
   NewMaterialPopupComponent,
+  EditMaterialPopupComponent,
 	],
 	imports: [
 		BrowserModule,

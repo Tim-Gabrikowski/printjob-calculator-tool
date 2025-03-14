@@ -4,3 +4,4 @@
 <td>{{material.colorName}}</td>
 <td id="color" [style.background-color]="'#' + material.colorHex">&nbsp;</td>
 <td>{{material.centsPerGram | priceString : true}}</td>
+<td><button (click)="onEditButton($event)" icon><mat-icon>edit</mat-icon></button></td>

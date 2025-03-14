@@ -25,7 +25,8 @@ td {
 	overflow: hidden;
 }
 
-#new-material-menu {
+#new-material-popup,
+#edit-material-popup {
 	position: fixed;
 
 	top: var(--app-header-bar-height);

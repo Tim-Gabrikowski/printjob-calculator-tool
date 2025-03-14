@@ -10,6 +10,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 })
 export class NewMaterialPopupComponent {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();
+	@Output() onSaved: EventEmitter<any> = new EventEmitter<any>();
 
 	constructor(private router: Router, private api: ApiService) {}
 
@@ -44,7 +45,7 @@ export class NewMaterialPopupComponent {
 			colorHex: this.materialForm.value.colorHex!,
 			centsPerGram: this.priceInCentsPerGram(),
 		});
-		this.router.navigate(['material/' + mat.id]);
+		this.onSaved.emit(mat);
 	}
 	onCancel() {
 		this.onClose.emit();

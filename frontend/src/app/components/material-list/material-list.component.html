@@ -12,6 +12,7 @@
 			<th>color</th>
 			<th></th>
 			<th>Price (€/g)</th>
+			<th></th>
 		</tr>
 	</thead>
 	<tbody>
@@ -19,11 +20,18 @@
 			*ngFor="let mat of materials"
 			material-list-item
 			[material]="mat"
-			(click)="onListEvent(mat)"
+			(onEdit)="onEditMaterial(mat)"
 		></tr>
 	</tbody>
 </table>
 
-<div id="new-material-menu" *ngIf="newMaterial" (click)="onCloseEditor()">
-	<app-new-material-popup (onClose)="onCloseEditor()"></app-new-material-popup>
+<div id="new-material-popup" *ngIf="newMaterial" (click)="onCloseNewPopup()">
+	<app-new-material-popup (onClose)="onCloseNewPopup()" (onSaved)="onSaved()"></app-new-material-popup>
+</div>
+<div id="edit-material-popup" *ngIf="editMaterial" (click)="onCloseEditPopup()">
+	<app-edit-material-popup
+		[material]="editMaterial"
+		(onClose)="onCloseEditPopup()"
+		(onSaved)="onSaved()"
+	></app-edit-material-popup>
 </div>

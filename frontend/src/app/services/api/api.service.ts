@@ -52,14 +52,7 @@ export class ApiService {
 	}
 	updatePlate(plate: IBuildplate): Promise<IBuildplate> {
 		return lastValueFrom(
-			this.http.put<IBuildplate>(this.apiUrl + '/plates', {
-				id: plate.id,
-				name: plate.name,
-				description: plate.description,
-				count: plate.count,
-				printed: plate.printed,
-				printTime: plate.printTime,
-			})
+			this.http.put<IBuildplate>(this.apiUrl + '/plates', plate)
 		);
 	}
 	getMaterials(): Promise<IMaterial[]> {
@@ -70,6 +63,11 @@ export class ApiService {
 	createMaterial(mat: IMaterial): Promise<IMaterial> {
 		return lastValueFrom(
 			this.http.post<IMaterial>(this.apiUrl + '/materials', mat)
+		);
+	}
+	updateMaterial(mat: IMaterial): Promise<IMaterial> {
+		return lastValueFrom(
+			this.http.put<IMaterial>(this.apiUrl + '/materials', mat)
 		);
 	}
 	assignMaterial(plateId: string, materialId: string, amount: number) {
