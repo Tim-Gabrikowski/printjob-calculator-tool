@@ -23,6 +23,7 @@
 	<p>Cost per Gram: {{ priceInCentsPerGram() }}</p>
 
 	<div class="flex-row">
+		<button class="delete" type="delete" (click)="onDelete()" warn>Delete</button>
 		<button class="cancel" type="reset" (click)="onCancel()">Cancel</button>
 		<button
 			class="create"

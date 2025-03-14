@@ -69,4 +69,8 @@ export class EditMaterialPopupComponent implements OnInit {
 		return Math.ceil((this.materialForm.value.costPerKilo / 1000) * 100);
 	}
 	onReset() {}
+	async onDelete() {
+		await this.api.deleteMaterial(this.material.id!);
+		this.onSaved.emit();
+	}
 }

@@ -70,6 +70,11 @@ export class ApiService {
 			this.http.put<IMaterial>(this.apiUrl + '/materials', mat)
 		);
 	}
+	deleteMaterial(uuid: string) {
+		return lastValueFrom(
+			this.http.delete(this.apiUrl + '/materials/' + uuid)
+		);
+	}
 	assignMaterial(plateId: string, materialId: string, amount: number) {
 		return lastValueFrom(
 			this.http.post(

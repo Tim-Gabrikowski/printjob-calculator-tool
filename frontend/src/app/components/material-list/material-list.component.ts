@@ -38,9 +38,9 @@ export class MaterialListComponent {
 	onCloseNewPopup() {
 		this.newMaterial = false;
 	}
-	onSaved() {
+	async onSaved() {
 		this.editMaterial = null;
 		this.newMaterial = false;
-		this.loadMaterials();
+		await this.loadMaterials();
 	}
 }
