@@ -4,9 +4,9 @@ export const config = new Conf({
 	configName: 'settings',
 	defaults: {
 		costFactors: {
-			jobSetupCost: 500,
-			plateFixCost: 100,
-			colorFixCost: 100,
+			jobSetupCost: 250,
+			plateFixCost: 50,
+			colorFixCost: 50,
 			minutePrintCost: 2,
 		},
 	},

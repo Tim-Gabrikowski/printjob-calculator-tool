@@ -1,1 +1,30 @@
-<p>material-list works!</p>
+<div class="flex-row sbtw actr lh2">
+	<h2>Materials</h2>
+	<button (click)="onNewButton()">Create new</button>
+</div>
+
+<table id="materials">
+	<thead>
+		<tr>
+			<th>id</th>
+			<th>vendor</th>
+			<th>type</th>
+			<th>color</th>
+			<th></th>
+			<th>Price (€/g)</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr
+			*ngFor="let mat of materials"
+			material-list-item
+			[material]="mat"
+			(click)="onListEvent(mat)"
+		></tr>
+	</tbody>
+</table>
+
+<div id="new-material-menu" *ngIf="newMaterial" (click)="onCloseEditor()">
+	<!-- <app-new-material-popup (onClose)="onCloseEditor()"></app-new-job-popup> -->
+	 <app-new-material-popup></app-new-material-popup>
+</div>

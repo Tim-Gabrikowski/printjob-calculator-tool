@@ -1,0 +1,36 @@
+<form
+	action=""
+	[formGroup]="materialForm"
+	(ngSubmit)="onSubmit()"
+	(click)="$event.stopPropagation()"
+>
+	<h2>New Material</h2>
+
+	<label for="name">Vendor</label>
+	<input type="text" id="vendor" formControlName="vendor" />
+
+	<label for="rec">Type</label>
+	<input type="text" id="type" formControlName="type" />
+
+	<label for="rec">Color Name</label>
+	<input type="text" id="colorname" formControlName="color" />
+
+	<label for="rec">Color HEX</label>
+	<input type="text" id="colorhex" formControlName="colorHex" />
+
+	<label for="rec">Cost per Kilo (€/Kg)</label>
+	<input type="number" id="type" formControlName="costPerKilo" />
+	<p>Cost per Gram: {{ priceInCentsPerGram() }}</p>
+
+	<div class="flex-row">
+		<button class="cancel" type="reset" (click)="onCancel()">Cancel</button>
+		<button
+			class="create"
+			type="submit"
+			[disabled]="!this.materialForm.valid"
+			primary
+		>
+			Create
+		</button>
+	</div>
+</form>

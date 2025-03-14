@@ -1,0 +1,42 @@
+table#materials {
+	border: 2px solid var(--text);
+	border-collapse: collapse;
+	background-color: var(--on-background);
+	width: 100%;
+}
+
+tbody tr:last-child {
+	border: none;
+}
+thead tr {
+	height: 2lh;
+	border-bottom: 2px solid var(--text);
+	text-transform: uppercase;
+	cursor: auto;
+}
+thead tr:hover {
+	background-color: rgba(255, 255, 255, 0);
+}
+td {
+	text-align: center;
+
+	text-wrap: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+#new-material-menu {
+	position: fixed;
+
+	top: var(--app-header-bar-height);
+	bottom: 0;
+	left: 0;
+	right: var(--app-detail-bar-width);
+
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+
+	background-color: rgba(from var(--background) r g b / 50%);
+}

@@ -23,6 +23,7 @@ import { EditJobPopupComponent } from './components/edit-job-popup/edit-job-popu
 import { BuildplateEditorComponent } from './components/buildplate-editor/buildplate-editor.component';
 import { MaterialListComponent } from './components/material-list/material-list.component';
 import { MaterialListItemComponent } from './components/material-list/material-list-item/material-list-item.component';
+import { NewMaterialPopupComponent } from './components/new-material-popup/new-material-popup.component';
 
 @NgModule({
 	declarations: [
@@ -41,6 +42,7 @@ import { MaterialListItemComponent } from './components/material-list/material-l
   BuildplateEditorComponent,
   MaterialListComponent,
   MaterialListItemComponent,
+  NewMaterialPopupComponent,
 	],
 	imports: [
 		BrowserModule,

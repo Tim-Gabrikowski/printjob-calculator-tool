@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { IMaterial } from '@ctypes/interfaces';
 
 @Component({
-  selector: 'app-material-list-item',
-  templateUrl: './material-list-item.component.html',
-  styleUrls: ['./material-list-item.component.css']
+	selector: '[material-list-item]',
+	templateUrl: './material-list-item.component.html',
+	styleUrls: ['./material-list-item.component.css'],
 })
 export class MaterialListItemComponent {
-
+	@Input() material!: IMaterial;
 }

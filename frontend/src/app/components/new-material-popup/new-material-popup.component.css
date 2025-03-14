@@ -1,0 +1,29 @@
+form {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	row-gap: 0.5lh;
+
+	width: 400px;
+
+	background-color: var(--on-background);
+	border: 2px solid var(--text);
+	padding: 1lh;
+	border-radius: 1lh;
+}
+label {
+	font-size: 1.25rem;
+	margin-top: 0.5lh;
+}
+input {
+	font-size: 1.5rem;
+}
+.flex-row {
+	margin-top: 0.5lh;
+}
+
+button {
+	font-size: 1rem;
+	border: none;
+}

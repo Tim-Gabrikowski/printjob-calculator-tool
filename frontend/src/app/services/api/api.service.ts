@@ -67,6 +67,11 @@ export class ApiService {
 			this.http.get<IMaterial[]>(this.apiUrl + '/materials')
 		);
 	}
+	createMaterial(mat: IMaterial): Promise<IMaterial> {
+		return lastValueFrom(
+			this.http.post<IMaterial>(this.apiUrl + '/materials', mat)
+		);
+	}
 	assignMaterial(plateId: string, materialId: string, amount: number) {
 		return lastValueFrom(
 			this.http.post(
