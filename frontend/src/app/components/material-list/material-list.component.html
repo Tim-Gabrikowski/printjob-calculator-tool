@@ -25,6 +25,5 @@
 </table>
 
 <div id="new-material-menu" *ngIf="newMaterial" (click)="onCloseEditor()">
-	<!-- <app-new-material-popup (onClose)="onCloseEditor()"></app-new-job-popup> -->
-	 <app-new-material-popup></app-new-material-popup>
+	<app-new-material-popup (onClose)="onCloseEditor()"></app-new-material-popup>
 </div>
