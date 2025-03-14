@@ -4,7 +4,7 @@
 	(ngSubmit)="onSubmit()"
 	(click)="$event.stopPropagation()"
 >
-	<h2>Edit Plate</h2>
+	<h2>{{newPlate ? "New Plate" : "Edit Plate"}}</h2>
 
 	<label for="name">Name</label>
 	<input type="text" id="name" formControlName="name" />
