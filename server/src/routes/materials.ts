@@ -12,7 +12,10 @@ router.get('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let material = await Material.findByPk(id);
 
-	if (!material) return res.status(404).send();
+	if (!material) {
+		res.status(404).send();
+		return;
+	}
 
 	res.send(material);
 });
@@ -34,7 +37,10 @@ router.put('/', async (req: Request, res: Response) => {
 	let id = req.body.id;
 	let material = await Material.findByPk(id);
 
-	if (!material) return res.status(404).send();
+	if (!material) {
+		res.status(404).send();
+		return;
+	}
 
 	material.setAttributes(req.body);
 	await material.save({
@@ -46,7 +52,10 @@ router.put('/', async (req: Request, res: Response) => {
 router.delete('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let material = await Material.findByPk(id);
-	if (!material) return res.status(404).send();
+	if (!material) {
+		res.status(404).send();
+		return;
+	}
 	await material.destroy();
 	res.status(200).send();
 });

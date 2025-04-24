@@ -7,12 +7,13 @@ import { calculateBuildplatePrice } from '@/services/priceCalculator';
 
 export class Buildplate extends Model implements IBuildplate {
 	public id?: string;
+	public name!: string;
 	public description!: string | null;
 	public count!: number;
 	public printed!: number;
 	public printTime!: number;
 	public materials?: Material[];
-	public job?: Job;
+	public job?: IJob;
 	public costCalculation?: IPlateCostCalculation;
 
 	public async calculateCost(): Promise<IPlateCostCalculation> {

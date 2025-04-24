@@ -15,7 +15,10 @@ router.get('/:id', async (req: Request, res: Response) => {
 		include: [{ model: Buildplate, as: 'buildplates' }],
 	});
 
-	if (!job) return res.status(404).send();
+	if (!job) {
+		res.status(404).send();
+		return;
+	}
 
 	await job.calculateCost();
 
@@ -37,7 +40,10 @@ router.put('/', async (req: Request, res: Response) => {
 	let id = req.body.id;
 	let job = await Job.findByPk(id);
 
-	if (!job) return res.status(404).send();
+	if (!job) {
+		res.status(404).send();
+		return;
+	}
 
 	job.setAttributes(req.body);
 	await job.save({ fields: ['name', 'recipient', 'status', 'fileId'] });
@@ -47,7 +53,10 @@ router.put('/', async (req: Request, res: Response) => {
 router.delete('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
 	let job = await Job.findByPk(id);
-	if (!job) return res.status(404).send();
+	if (!job) {
+		res.status(404).send();
+		return;
+	}
 	await job.destroy();
 	res.status(200).send();
 });

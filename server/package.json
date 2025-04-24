@@ -21,7 +21,7 @@
 		"tsconfig-paths": "^4.2.0"
 	},
 	"devDependencies": {
-		"@types/conf": "^3.0.3",
+		"@types/conf": "^2.1.0",
 		"@types/cors": "^2.8.17",
 		"@types/express": "^5.0.0",
 		"@types/node": "^22.8.4",
