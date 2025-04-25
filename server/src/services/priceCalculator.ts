@@ -19,9 +19,9 @@ export async function calculateBuildplatePrice(
 		}
 	}
 
-	let timeCost = plate.printTime * config.get('costFactors.minutePrintCost');
+	let timeCost = plate.printTime * config.get('costFactors').minutePrintCost;
 
-	let plateFixCost = config.get('costFactors.plateFixCost');
+	let plateFixCost = config.get('costFactors.plateFixCost').plateFixCost;
 
 	let totalPlateCost = matCost + timeCost + plateFixCost;
 
@@ -49,8 +49,8 @@ export async function calculateJobPrice(
 			},
 		],
 	});
-	let jobSetupCost = config.get('costFactors.jobSetupCost');
-	let costPerColor = config.get('costFactors.colorFixCost');
+	let jobSetupCost = config.get('costFactors').jobSetupCost;
+	let costPerColor = config.get('costFactors').colorFixCost;
 
 	let colors = new Set();
 	let totalPrintCost = 0;
