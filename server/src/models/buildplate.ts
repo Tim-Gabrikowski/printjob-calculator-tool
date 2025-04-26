@@ -1,7 +1,6 @@
 import { Model, DataTypes } from 'sequelize';
 import type { Sequelize } from 'sequelize';
 import { Material } from './material';
-import { Job } from './job';
 import { IBuildplate, IJob, IPlateCostCalculation } from '@ctypes/interfaces';
 import { calculateBuildplatePrice } from '@/services/priceCalculator';
 

@@ -5,7 +5,7 @@ const router: Router = Router();
 
 // list all jobs
 router.get('/', async (req: Request, res: Response) => {
-	let jobs = await Job.findAll();
+	let jobs = await Job.findAll({});
 	res.send(jobs);
 });
 // get detail of job by id

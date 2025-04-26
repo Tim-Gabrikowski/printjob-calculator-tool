@@ -21,7 +21,7 @@ export async function calculateBuildplatePrice(
 
 	let timeCost = plate.printTime * config.get('costFactors').minutePrintCost;
 
-	let plateFixCost = config.get('costFactors.plateFixCost').plateFixCost;
+	let plateFixCost = config.get('costFactors').plateFixCost;
 
 	let totalPlateCost = matCost + timeCost + plateFixCost;
 
