@@ -3,7 +3,7 @@
 <td>{{ material.type }}</td>
 <td>{{ material.colorName }}</td>
 <td id="color" [style.background-color]="'#' + material.colorHex">&nbsp;</td>
-<td>{{ material.centsPerGram | centsConverter | currency : "EUR" }}</td>
+<td>{{ material.centsPerKilo | centsConverter | currency : "EUR" }}</td>
 <td>
 	<button (click)="onEditButton($event)" icon>
 		<mat-icon>edit</mat-icon>

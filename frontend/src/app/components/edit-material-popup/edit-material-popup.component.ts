@@ -46,7 +46,7 @@ export class EditMaterialPopupComponent implements OnInit {
 				type: this.material.type,
 				color: this.material.colorName,
 				colorHex: this.material.colorHex,
-				costPerKilo: (this.material.centsPerGram * 1000) / 100,
+				costPerKilo: this.material.centsPerKilo,
 			});
 		}
 	}
@@ -58,15 +58,15 @@ export class EditMaterialPopupComponent implements OnInit {
 			type: this.materialForm.value.type!,
 			colorName: this.materialForm.value.color!,
 			colorHex: this.materialForm.value.colorHex!,
-			centsPerGram: this.priceInCentsPerGram(),
+			centsPerKilo: this.priceInCentsPerKilo(),
 		});
 		this.onSaved.emit();
 	}
 	onCancel() {
 		this.onClose.emit();
 	}
-	priceInCentsPerGram() {
-		return Math.ceil((this.materialForm.value.costPerKilo / 1000) * 100);
+	priceInCentsPerKilo() {
+		return Math.ceil(this.materialForm.value.costPerKilo);
 	}
 	onReset() {}
 	async onDelete() {

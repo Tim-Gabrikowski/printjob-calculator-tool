@@ -27,7 +27,7 @@ export interface IMaterial {
 	type: string;
 	colorName: string;
 	colorHex: string;
-	centsPerGram: number;
+	centsPerKilo: number;
 	buildplateMaterial?: IBuildplateMaterial;
 }
 export interface IBuildplateMaterial {

@@ -43,15 +43,15 @@ export class NewMaterialPopupComponent {
 			type: this.materialForm.value.type!,
 			colorName: this.materialForm.value.color!,
 			colorHex: this.materialForm.value.colorHex!,
-			centsPerGram: this.priceInCentsPerGram(),
+			centsPerKilo: this.priceInCentsPerKilo(),
 		});
 		this.onSaved.emit(mat);
 	}
 	onCancel() {
 		this.onClose.emit();
 	}
-	priceInCentsPerGram() {
-		return Math.ceil((this.materialForm.value.costPerKilo / 1000) * 100);
+	priceInCentsPerKilo() {
+		return Math.ceil(this.materialForm.value.costPerKilo);
 	}
 	onReset() {}
 }

@@ -9,7 +9,7 @@ export class Material extends Model implements IMaterial {
 	public type!: string;
 	public colorName!: string;
 	public colorHex!: string;
-	public centsPerGram!: number;
+	public centsPerKilo!: number;
 	public buildplateMaterial?: BuildplateMaterial;
 
 	static initModel(sequelize: Sequelize) {
@@ -40,7 +40,7 @@ export class Material extends Model implements IMaterial {
 					allowNull: false,
 					defaultValue: '000000',
 				},
-				centsPerGram: {
+				centsPerKilo: {
 					type: DataTypes.INTEGER,
 					allowNull: false,
 				},

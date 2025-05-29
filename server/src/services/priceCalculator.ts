@@ -15,7 +15,8 @@ export async function calculateBuildplatePrice(
 	if (plate.materials) {
 		for (let i = 0; i < plate.materials!.length; i++) {
 			const mat = plate.materials![i];
-			matCost += mat.centsPerGram * mat.buildplateMaterial!.amount;
+			matCost +=
+				(mat.centsPerKilo / 1000) * mat.buildplateMaterial!.amount;
 		}
 	}
 
