@@ -34,8 +34,8 @@ export class EditMaterialPopupComponent implements OnInit {
 				Validators.pattern(/^[0-9a-fA-F]+$/),
 			],
 		}),
-		costPerKilo: new FormControl<number>(10, {
-			validators: [Validators.required],
+		costPerKilo: new FormControl<number>(20, {
+			validators: [Validators.required, Validators.min(0.01)],
 		}),
 	});
 
@@ -46,7 +46,7 @@ export class EditMaterialPopupComponent implements OnInit {
 				type: this.material.type,
 				color: this.material.colorName,
 				colorHex: this.material.colorHex,
-				costPerKilo: this.material.centsPerKilo,
+				costPerKilo: this.material.centsPerKilo / 100,
 			});
 		}
 	}
@@ -66,7 +66,7 @@ export class EditMaterialPopupComponent implements OnInit {
 		this.onClose.emit();
 	}
 	priceInCentsPerKilo() {
-		return Math.ceil(this.materialForm.value.costPerKilo);
+		return Math.ceil(this.materialForm.value.costPerKilo * 100);
 	}
 	onReset() {}
 	async onDelete() {

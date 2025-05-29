@@ -26,7 +26,7 @@ router.post('/', async (req: Request, res: Response) => {
 		type: req.body.type,
 		colorName: req.body.colorName,
 		colorHex: req.body.colorHex,
-		centsPerGram: req.body.centsPerGram,
+		centsPerKilo: req.body.centsPerKilo,
 	});
 	await material.save();
 
@@ -44,7 +44,7 @@ router.put('/', async (req: Request, res: Response) => {
 
 	material.setAttributes(req.body);
 	await material.save({
-		fields: ['vendor', 'type', 'colorName', 'colorHex', 'centsPerGram'],
+		fields: ['vendor', 'type', 'colorName', 'colorHex', 'centsPerKilo'],
 	});
 	res.send(material);
 });

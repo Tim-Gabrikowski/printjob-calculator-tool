@@ -32,8 +32,8 @@ export class NewMaterialPopupComponent {
 				Validators.pattern(/^[0-9a-fA-F]+$/),
 			],
 		}),
-		costPerKilo: new FormControl<number>(10, {
-			validators: [Validators.required],
+		costPerKilo: new FormControl<number>(10.0, {
+			validators: [Validators.required, Validators.min(0.01)],
 		}),
 	});
 
@@ -51,7 +51,7 @@ export class NewMaterialPopupComponent {
 		this.onClose.emit();
 	}
 	priceInCentsPerKilo() {
-		return Math.ceil(this.materialForm.value.costPerKilo);
+		return Math.ceil(this.materialForm.value.costPerKilo * 100);
 	}
 	onReset() {}
 }
