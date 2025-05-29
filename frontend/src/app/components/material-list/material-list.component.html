@@ -1,17 +1,17 @@
 <div class="flex-row sbtw actr lh2">
-	<h2>Materials</h2>
-	<button (click)="onNewButton()">Create new</button>
+	<h2 i18n>Materials</h2>
+	<button (click)="onNewButton()" i18n>Create new</button>
 </div>
 
 <table id="materials">
 	<thead>
 		<tr>
-			<th>id</th>
-			<th>vendor</th>
-			<th>type</th>
-			<th>color</th>
+			<th i18n>id</th>
+			<th i18n>vendor</th>
+			<th i18n>type</th>
+			<th i18n>color</th>
 			<th></th>
-			<th>Price (€/g)</th>
+			<th i18n>Price (€/g)</th>
 			<th></th>
 		</tr>
 	</thead>
@@ -26,7 +26,10 @@
 </table>
 
 <div id="new-material-popup" *ngIf="newMaterial" (click)="onCloseNewPopup()">
-	<app-new-material-popup (onClose)="onCloseNewPopup()" (onSaved)="onSaved()"></app-new-material-popup>
+	<app-new-material-popup
+		(onClose)="onCloseNewPopup()"
+		(onSaved)="onSaved()"
+	></app-new-material-popup>
 </div>
 <div id="edit-material-popup" *ngIf="editMaterial" (click)="onCloseEditPopup()">
 	<app-edit-material-popup

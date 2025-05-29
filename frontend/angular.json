@@ -99,7 +99,8 @@
 						"buildTarget": "frontend:build",
 						"format": "xlf",
 						"outputPath": "src/locale",
-						"targetFiles": ["messages.de.xlf"]
+						"targetFiles": ["messages.de.xlf"],
+						"includeContext": true
 					}
 				},
 				"test": {

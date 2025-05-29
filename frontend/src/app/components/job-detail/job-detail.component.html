@@ -1,6 +1,6 @@
 <div class="flex-row sbtw actr lh2">
-	<h2>Job details</h2>
-	<button (click)="onEditButton()">Edit</button>
+	<h2 i18n>Job details</h2>
+	<button (click)="onEditButton()" i18n>Edit</button>
 </div>
 
 <div class="flex-row">
@@ -13,7 +13,7 @@
 		</ul>
 		<div class="divider"></div>
 		<h3 class="platesHeading">
-			<span>Buildplates ({{ job?.buildplates?.length }}):</span>
+			<span i18n>Buildplates ({{ job?.buildplates?.length }}):</span>
 			<mat-icon button (click)="addPlate()">add</mat-icon>
 		</h3>
 		<ul class="plateList">
@@ -21,7 +21,7 @@
 				<div class="plateEntryTitle">
 					<p class="name">
 						<span>{{ plate.name }}</span>
-						<mat-icon button (click)="editPlate(plate)">
+						<mat-icon button (click)="editPlate(plate)" i18n>
 							edit
 						</mat-icon>
 					</p>
@@ -49,10 +49,10 @@
 		</ul>
 	</div>
 	<div class="container half-wdt">
-		<h3>Cost per Plate</h3>
+		<h3 i18n>Cost per Plate</h3>
 		<div class="costRow" *ngFor="let plate of job?.buildplates">
 			<p class="label">{{ plate.name }}</p>
-			<p class="units">
+			<p class="units" i18n>
 				{{
 					plate.costCalculation?.plateFixCost
 						| centsConverter
@@ -81,9 +81,9 @@
 			</p>
 		</div>
 
-		<h3>Base cost</h3>
+		<h3 i18n>Base cost</h3>
 		<div class="costRow">
-			<p class="label">Setup</p>
+			<p class="label" i18n>Setup</p>
 			<p class="units">
 				1 x
 				{{
@@ -101,7 +101,7 @@
 			</p>
 		</div>
 		<div class="costRow">
-			<p class="label">Color supply</p>
+			<p class="label" i18n>Color supply</p>
 			<p class="units">
 				{{ job?.costCalculation?.colorsCount }} x
 				{{
@@ -119,7 +119,7 @@
 			</p>
 		</div>
 		<div class="costTotal costRow">
-			<p class="label">Total Setup Cost:</p>
+			<p class="label" i18n>Total Setup Cost:</p>
 			<p class="total">
 				{{
 					job?.costCalculation?.setupCostTotal
@@ -129,7 +129,7 @@
 			</p>
 		</div>
 
-		<h3>Print cost</h3>
+		<h3 i18n>Print cost</h3>
 		<div class="costRow" *ngFor="let plate of job?.buildplates">
 			<p class="label">{{ plate.name }}</p>
 			<p class="units">
@@ -149,7 +149,7 @@
 			</p>
 		</div>
 		<div class="costTotal costRow">
-			<p class="label">Total Print Cost:</p>
+			<p class="label" i18n>Total Print Cost:</p>
 			<p class="total">
 				{{
 					job?.costCalculation?.printCostTotal
@@ -159,7 +159,7 @@
 			</p>
 		</div>
 		<div class="costTotal costRow last">
-			<p class="label">Total Job Cost:</p>
+			<p class="label" i18n>Total Job Cost:</p>
 			<p class="total">
 				{{
 					job?.costCalculation?.totalJobCost

@@ -4,30 +4,30 @@
 	(ngSubmit)="onSubmit()"
 	(click)="$event.stopPropagation()"
 >
-	<h2>{{newPlate ? "New Plate" : "Edit Plate"}}</h2>
+	<h2>{{ heading }}</h2>
 
-	<label for="name">Name</label>
+	<label for="name" i18n>Name</label>
 	<input type="text" id="name" formControlName="name" />
 
-	<label for="desc">Description</label>
+	<label for="desc" i18n>Description</label>
 	<input type="text" id="desc" formControlName="description" />
 
 	<div id="countRow">
 		<div class="in-form">
-			<label for="printed">Printed</label>
+			<label for="printed" i18n>Printed</label>
 			<input type="text" id="printed" formControlName="printed" />
 		</div>
 		<p>of</p>
 		<div class="in-form">
-			<label for="count">Count</label>
+			<label for="count" i18n>Count</label>
 			<input type="text" id="count" formControlName="count" />
 		</div>
 	</div>
 
-	<label for="time">Time (minutes)</label>
+	<label for="time" i18n>Time (minutes)</label>
 	<input type="text" id="time" formControlName="printTime" />
 
-	<label for="material">Material</label>
+	<label for="material" i18n>Material</label>
 	<div id="materialMenu">
 		<datalist id="materials">
 			<option
@@ -46,7 +46,7 @@
 			placeholder="Type to search for material"
 		/>
 
-		<mat-icon (click)="addMaterial()" button>add</mat-icon>
+		<mat-icon (click)="addMaterial()" button i18n>add</mat-icon>
 	</div>
 
 	<div id="selectedMaterials">
@@ -69,12 +69,15 @@
 	</div>
 
 	<div class="flex-row">
-		<button class="cancel" type="reset" (click)="onCancel()">Cancel</button>
+		<button class="cancel" type="reset" (click)="onCancel()" i18n>
+			Cancel
+		</button>
 		<button
 			class="create"
 			type="submit"
 			[disabled]="!this.plateForm.valid"
 			primary
+			i18n
 		>
 			Save
 		</button>

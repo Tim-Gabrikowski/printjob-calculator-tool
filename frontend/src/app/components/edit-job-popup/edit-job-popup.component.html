@@ -4,15 +4,15 @@
 	(ngSubmit)="onSubmit()"
 	(click)="$event.stopPropagation()"
 >
-	<h2>Edit Job</h2>
+	<h2 i18n>Edit Job</h2>
 
-	<label for="name">Name</label>
+	<label for="name" i18n>Name</label>
 	<input type="text" id="name" formControlName="name" />
 
-	<label for="rec">Recipient</label>
+	<label for="rec" i18n>Recipient</label>
 	<input type="text" id="rec" formControlName="recipient" />
 
-	<label for="status">Status</label>
+	<label for="status" i18n>Status</label>
 	<select type="text" id="status" formControlName="status">
 		<option *ngFor="let state of stateOptions" [value]="state">
 			{{ state }}
@@ -20,12 +20,15 @@
 	</select>
 
 	<div class="flex-row">
-		<button class="cancel" type="reset" (click)="onCancel()">Cancel</button>
+		<button class="cancel" type="reset" (click)="onCancel()" i18n>
+			Cancel
+		</button>
 		<button
 			class="create"
 			type="submit"
 			[disabled]="!this.jobForm.valid"
 			primary
+			i18n
 		>
 			Save
 		</button>

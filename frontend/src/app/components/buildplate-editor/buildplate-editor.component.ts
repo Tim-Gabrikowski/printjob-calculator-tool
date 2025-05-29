@@ -28,6 +28,8 @@ export class BuildplateEditorComponent implements OnInit {
 		validators: [Validators.required, Validators.min(1)],
 	});
 
+	heading: string = '';
+
 	constructor(private api: ApiService) {}
 
 	plateForm: FormGroup = new FormGroup({
@@ -75,6 +77,13 @@ export class BuildplateEditorComponent implements OnInit {
 		this.selectableMaterials = this.allMaterials.filter(
 			(m) => !this.selectedMaterials.find((sm) => sm.m.id === m.id)
 		);
+		this.setHeading();
+	}
+
+	setHeading() {
+		this.heading = this.newPlate
+			? $localize`New Plate`
+			: $localize`Edit Plate`;
 	}
 
 	async onSubmit() {

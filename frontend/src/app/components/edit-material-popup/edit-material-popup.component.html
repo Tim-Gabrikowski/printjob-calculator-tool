@@ -4,32 +4,37 @@
 	(ngSubmit)="onSubmit()"
 	(click)="$event.stopPropagation()"
 >
-	<h2>Edit Material</h2>
+	<h2 i18n>Edit Material</h2>
 
-	<label for="name">Vendor</label>
+	<label for="name" i18n>Vendor</label>
 	<input type="text" id="vendor" formControlName="vendor" />
 
-	<label for="rec">Type</label>
+	<label for="rec" i18n>Type</label>
 	<input type="text" id="type" formControlName="type" />
 
-	<label for="rec">Color Name</label>
+	<label for="rec" i18n>Color Name</label>
 	<input type="text" id="colorname" formControlName="color" />
 
-	<label for="rec">Color HEX</label>
+	<label for="rec" i18n>Color HEX</label>
 	<input type="text" id="colorhex" formControlName="colorHex" />
 
-	<label for="rec">Cost per Kilo (€/Kg)</label>
+	<label for="rec" i18n>Cost per Kilo (€/Kg)</label>
 	<input type="number" id="type" formControlName="costPerKilo" />
-	<p>Cost per Gram: {{ priceInCentsPerGram() }}</p>
+	<p i18n>Cost per Gram: {{ priceInCentsPerGram() }}</p>
 
 	<div class="flex-row">
-		<button class="delete" type="delete" (click)="onDelete()" warn>Delete</button>
-		<button class="cancel" type="reset" (click)="onCancel()">Cancel</button>
+		<button class="delete" type="delete" (click)="onDelete()" warn i18n>
+			Delete
+		</button>
+		<button class="cancel" type="reset" (click)="onCancel()" i18n>
+			Cancel
+		</button>
 		<button
 			class="create"
 			type="submit"
 			[disabled]="!this.materialForm.valid"
 			primary
+			i18n
 		>
 			Save
 		</button>
