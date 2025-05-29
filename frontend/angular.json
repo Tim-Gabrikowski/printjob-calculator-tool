@@ -100,7 +100,8 @@
 						"format": "xlf",
 						"outputPath": "src/locale",
 						"targetFiles": ["messages.de.xlf"],
-						"includeContext": true
+						"includeContext": true,
+						"newTranslationTargetsBlank": true
 					}
 				},
 				"test": {
