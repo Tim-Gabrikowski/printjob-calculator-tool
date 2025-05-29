@@ -16,7 +16,7 @@ import { ErrorPageComponent } from './components/error-page/error-page.component
 import { JobListItemComponent } from './components/job-list/job-list-item/job-list-item.component';
 import { UuidPipe } from './pipes/uuid/uuid.pipe';
 import { JobDetailComponent } from './components/job-detail/job-detail.component';
-import { PriceStringPipe } from './pipes/priceString/price-string.pipe';
+import { CentsConverter } from './pipes/CentsConverter/centsConverter.pipe';
 import { NewJobPopupComponent } from './components/new-job-popup/new-job-popup.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { EditJobPopupComponent } from './components/edit-job-popup/edit-job-popup.component';
@@ -37,14 +37,14 @@ import { EditMaterialPopupComponent } from './components/edit-material-popup/edi
 		JobListItemComponent,
 		UuidPipe,
 		JobDetailComponent,
-		PriceStringPipe,
+		CentsConverter,
 		NewJobPopupComponent,
 		EditJobPopupComponent,
-  BuildplateEditorComponent,
-  MaterialListComponent,
-  MaterialListItemComponent,
-  NewMaterialPopupComponent,
-  EditMaterialPopupComponent,
+		BuildplateEditorComponent,
+		MaterialListComponent,
+		MaterialListItemComponent,
+		NewMaterialPopupComponent,
+		EditMaterialPopupComponent,
 	],
 	imports: [
 		BrowserModule,

@@ -1,7 +1,11 @@
 <td>{{ material.id | uuid : "last" }}</td>
-<td>{{material.vendor}}</td>
-<td>{{material.type}}</td>
-<td>{{material.colorName}}</td>
+<td>{{ material.vendor }}</td>
+<td>{{ material.type }}</td>
+<td>{{ material.colorName }}</td>
 <td id="color" [style.background-color]="'#' + material.colorHex">&nbsp;</td>
-<td>{{material.centsPerGram | priceString : true}}</td>
-<td><button (click)="onEditButton($event)" icon><mat-icon>edit</mat-icon></button></td>
+<td>{{ material.centsPerGram | centsConverter | currency : "EUR" }}</td>
+<td>
+	<button (click)="onEditButton($event)" icon>
+		<mat-icon>edit</mat-icon>
+	</button>
+</td>

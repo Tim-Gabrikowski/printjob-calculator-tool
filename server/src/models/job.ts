@@ -13,10 +13,13 @@ export class Job extends Model implements IJob {
 	public fileId?: string;
 	public buildplates?: Buildplate[];
 	public costCalculation?: IJobCostCalculation;
+	public estimatedCost?: number;
 
 	public async calculateCost(): Promise<IJobCostCalculation> {
 		let cost = await calculateJobPrice(this);
 		this.costCalculation = cost;
+		this.estimatedCost = cost.totalJobCost;
+		await this.save({ fields: ['costCalculation', 'estimatedCost'] });
 		return cost;
 	}
 
@@ -43,6 +46,11 @@ export class Job extends Model implements IJob {
 				fileId: {
 					type: DataTypes.UUID,
 					allowNull: true,
+				},
+				estimatedCost: {
+					type: DataTypes.INTEGER,
+					defaultValue: 0,
+					allowNull: false,
 				},
 				costCalculation: {
 					type: DataTypes.VIRTUAL,

@@ -5,7 +5,9 @@ const router: Router = Router();
 
 // list all jobs
 router.get('/', async (req: Request, res: Response) => {
-	let jobs = await Job.findAll({});
+	let jobs = await Job.findAll({
+		include: [{ model: Buildplate, as: 'buildplates' }],
+	});
 	res.send(jobs);
 });
 // get detail of job by id
@@ -46,7 +48,10 @@ router.put('/', async (req: Request, res: Response) => {
 	}
 
 	job.setAttributes(req.body);
-	await job.save({ fields: ['name', 'recipient', 'status', 'fileId'] });
+	await job.calculateCost();
+	await job.save({
+		fields: ['name', 'recipient', 'status', 'fileId', 'estimatedCost'],
+	});
 	res.send(job);
 });
 // delete job

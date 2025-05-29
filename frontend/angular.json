@@ -47,7 +47,7 @@
 						},
 						"development": {
 							"buildOptimizer": false,
-							"localize": false,
+							"localize": ["en"],
 							"optimization": false,
 							"vendorChunk": true,
 							"extractLicenses": false,
