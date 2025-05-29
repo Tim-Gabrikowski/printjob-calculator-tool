@@ -3,10 +3,12 @@
 	"version": "0.0.0",
 	"scripts": {
 		"ng": "ng",
-		"start": "ng serve --configuration development --host 0.0.0.0 --disable-host-check",
-		"build": "ng build",
-		"watch": "ng build --watch --configuration development",
-		"test": "ng test"
+		"start": "ng serve --configuration dev --host 0.0.0.0 --disable-host-check",
+		"start-de": "ng serve --configuration dev-de --host 0.0.0.0 --disable-host-check",
+		"build": "ng build --localize",
+		"watch": "ng build --watch --configuration dev",
+		"test": "ng test",
+		"localize": "ng extract-i18n"
 	},
 	"private": true,
 	"dependencies": {
@@ -28,6 +30,7 @@
 		"@angular-devkit/build-angular": "^16.0.5",
 		"@angular/cli": "~16.0.5",
 		"@angular/compiler-cli": "^16.0.0",
+		"@angular/localize": "^16.2.12",
 		"@types/jasmine": "~4.3.0",
 		"jasmine-core": "~4.6.0",
 		"karma": "~6.4.0",
@@ -35,6 +38,7 @@
 		"karma-coverage": "~2.2.0",
 		"karma-jasmine": "~5.1.0",
 		"karma-jasmine-html-reporter": "~2.0.0",
+		"ng-extract-i18n-merge": "^2.15.0",
 		"typescript": "~5.0.2"
 	}
 }

@@ -1,0 +1,46 @@
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-DE" target-language="de" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="8202823632549406810" datatype="html">
+        <source>Materials</source>
+        <target state="new">Materialien</target>
+      </trans-unit>
+      <trans-unit id="6152254006736167834" datatype="html">
+        <source>Print Jobs</source>
+        <target state="new">Druckaufträge</target>
+      </trans-unit>
+      <trans-unit id="8065541156110468746" datatype="html">
+        <source>Create new</source>
+        <target state="new">Neu erstellen</target>
+      </trans-unit>
+      <trans-unit id="3625859417927520024" datatype="html">
+        <source>id</source>
+        <target state="new">ID</target>
+      </trans-unit>
+      <trans-unit id="3325180562659478330" datatype="html">
+        <source>name</source>
+        <target state="new">Name</target>
+      </trans-unit>
+      <trans-unit id="1438388385491299350" datatype="html">
+        <source>recipient</source>
+        <target state="new">Empränger</target>
+      </trans-unit>
+      <trans-unit id="3336682057311020015" datatype="html">
+        <source>status</source>
+        <target state="new">Status</target>
+      </trans-unit>
+      <trans-unit id="8094979963789115172" datatype="html">
+        <source>plates</source>
+        <target state="new">Platten</target>
+      </trans-unit>
+      <trans-unit id="8339688406057804495" datatype="html">
+        <source>price</source>
+        <target state="new">Preis</target>
+      </trans-unit>
+      <trans-unit id="3229595422546554334" datatype="html">
+        <source>Jobs</source>
+        <target state="new">Aufträge</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
