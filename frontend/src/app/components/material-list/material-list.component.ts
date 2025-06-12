@@ -32,6 +32,10 @@ export class MaterialListComponent {
 	onEditMaterial(mat: IMaterial) {
 		this.editMaterial = mat;
 	}
+	async onDeleteMaterial(mat: IMaterial) {
+		await this.api.deleteMaterial(mat.id!);
+		this.materials = this.materials.filter((m) => m.id !== mat.id);
+	}
 	onCloseEditPopup() {
 		this.editMaterial = null;
 	}

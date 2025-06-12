@@ -5,7 +5,12 @@
 <td id="color" [style.background-color]="'#' + material.colorHex">&nbsp;</td>
 <td>{{ material.centsPerKilo | centsConverter | currency : "EUR" }}</td>
 <td>
-	<button (click)="onEditButton($event)" icon>
-		<mat-icon>edit</mat-icon>
-	</button>
+	<div class="actions">
+		<button (click)="onDeleteButton($event)" icon>
+			<mat-icon>delete</mat-icon>
+		</button>
+		<button (click)="onEditButton($event)" icon>
+			<mat-icon>edit</mat-icon>
+		</button>
+	</div>
 </td>

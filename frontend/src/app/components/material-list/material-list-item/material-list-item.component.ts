@@ -9,9 +9,14 @@ import { IMaterial } from '@ctypes/interfaces';
 export class MaterialListItemComponent {
 	@Input() material!: IMaterial;
 	@Output() onEdit: EventEmitter<IMaterial> = new EventEmitter<IMaterial>();
+	@Output() onDelete: EventEmitter<IMaterial> = new EventEmitter<IMaterial>();
 
 	onEditButton(event: any) {
 		event.stopPropagation();
 		this.onEdit.emit(this.material);
+	}
+	onDeleteButton(event: any) {
+		event.stopPropagation();
+		this.onDelete.emit(this.material);
 	}
 }

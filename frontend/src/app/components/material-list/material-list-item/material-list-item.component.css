@@ -21,3 +21,10 @@ td {
 	border-radius: 50%;
 	background-clip: padding-box;
 }
+.actions {
+	display: flex;
+	flex-direction: row;
+	justify-content: end;
+	gap: 0.1lh;
+	padding: 0.1lh;
+}
