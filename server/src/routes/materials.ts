@@ -4,7 +4,12 @@ const router: Router = Router();
 
 // list all materials
 router.get('/', async (req: Request, res: Response) => {
-	let materials = await Material.findAll();
+	let materials = await Material.findAll({
+		order: [
+			['type', 'ASC'],
+			['vendor', 'ASC'],
+		],
+	});
 	res.send(materials);
 });
 // get single material by ID
