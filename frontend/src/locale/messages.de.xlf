@@ -1,9 +1,9 @@
-<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+<?xml version="1.0"?><xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" target-language="de" datatype="plaintext" original="ng2.template">
     <body>
       <trans-unit id="8953033926734869941" datatype="html">
         <source>Name</source>
-        <target state="new">Name</target>
+        <target state="translated">Name</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
           <context context-type="linenumber">9</context>
@@ -15,7 +15,7 @@
       </trans-unit>
       <trans-unit id="4902817035128594900" datatype="html">
         <source>Description</source>
-        <target state="new">Beschreibung</target>
+        <target state="translated">Beschreibung</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
           <context context-type="linenumber">12</context>
@@ -23,7 +23,7 @@
       </trans-unit>
       <trans-unit id="1169959012255975041" datatype="html">
         <source>Printed</source>
-        <target state="new">Gedruckt</target>
+        <target state="translated">Gedruckt</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
           <context context-type="linenumber">17</context>
@@ -31,7 +31,7 @@
       </trans-unit>
       <trans-unit id="8177873832400820695" datatype="html">
         <source>Count</source>
-        <target state="new">Anzahl</target>
+        <target state="translated">Anzahl</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
           <context context-type="linenumber">22</context>
@@ -39,7 +39,7 @@
       </trans-unit>
       <trans-unit id="3409291462785510888" datatype="html">
         <source>Time (minutes)</source>
-        <target state="new">Zeit (Minuten)</target>
+        <target state="translated">Zeit (Minuten)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
           <context context-type="linenumber">27</context>
@@ -47,7 +47,7 @@
       </trans-unit>
       <trans-unit id="4158424023747658445" datatype="html">
         <source>Material</source>
-        <target state="new">Material</target>
+        <target state="translated">Material</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
           <context context-type="linenumber">30</context>
@@ -55,7 +55,7 @@
       </trans-unit>
       <trans-unit id="1059784693423848532" datatype="html">
         <source>add</source>
-        <target state="new">Hinzufügen</target>
+        <target state="translated">hinzufügen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
           <context context-type="linenumber">49</context>
@@ -63,7 +63,7 @@
       </trans-unit>
       <trans-unit id="2330577642930707695" datatype="html">
         <source> Cancel </source>
-        <target state="new"> Abbrechen</target>
+        <target state="translated"> abbrechen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
           <context context-type="linenumber">72</context>
@@ -87,7 +87,7 @@
       </trans-unit>
       <trans-unit id="3620188369327429839" datatype="html">
         <source> Save </source>
-        <target state="new"> Speichern </target>
+        <target state="translated"> speichern </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
           <context context-type="linenumber">81</context>
@@ -103,7 +103,7 @@
       </trans-unit>
       <trans-unit id="5395181210570146653" datatype="html">
         <source>New Plate</source>
-        <target state="new">Neue Platte</target>
+        <target state="translated">Neue Platte</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.ts</context>
           <context context-type="linenumber">85</context>
@@ -111,7 +111,7 @@
       </trans-unit>
       <trans-unit id="6129042537393533213" datatype="html">
         <source>Edit Plate</source>
-        <target state="new">Platte bearbeiten</target>
+        <target state="translated">Platte bearbeiten</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.ts</context>
           <context context-type="linenumber">86</context>
@@ -119,7 +119,7 @@
       </trans-unit>
       <trans-unit id="782334016309261646" datatype="html">
         <source>Detail Bar</source>
-        <target state="new">Detailleiste</target>
+        <target state="translated">Detailleiste</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/detail-bar/detail-bar.component.html</context>
           <context context-type="linenumber">1</context>
@@ -127,7 +127,7 @@
       </trans-unit>
       <trans-unit id="5233371516393714022" datatype="html">
         <source>Edit Job</source>
-        <target state="new">Job bearbeiten</target>
+        <target state="translated">Auftrag bearbeiten</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-job-popup/edit-job-popup.component.html</context>
           <context context-type="linenumber">7</context>
@@ -135,7 +135,7 @@
       </trans-unit>
       <trans-unit id="8443568478896860043" datatype="html">
         <source>Recipient</source>
-        <target state="new">Empfänger</target>
+        <target state="translated">Empfänger</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-job-popup/edit-job-popup.component.html</context>
           <context context-type="linenumber">12</context>
@@ -147,7 +147,7 @@
       </trans-unit>
       <trans-unit id="5611592591303869712" datatype="html">
         <source>Status</source>
-        <target state="new">Status</target>
+        <target state="translated">Status</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-job-popup/edit-job-popup.component.html</context>
           <context context-type="linenumber">15</context>
@@ -155,7 +155,7 @@
       </trans-unit>
       <trans-unit id="4531647578109337510" datatype="html">
         <source>Edit Material</source>
-        <target state="new">Material bearbeiten</target>
+        <target state="translated">Material bearbeiten</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
           <context context-type="linenumber">7</context>
@@ -163,7 +163,7 @@
       </trans-unit>
       <trans-unit id="158816374076721379" datatype="html">
         <source>Vendor</source>
-        <target state="new">Hersteller</target>
+        <target state="translated">Hersteller</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
           <context context-type="linenumber">9</context>
@@ -175,7 +175,7 @@
       </trans-unit>
       <trans-unit id="8650499415827640724" datatype="html">
         <source>Type</source>
-        <target state="new">Typ</target>
+        <target state="translated">Typ</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
           <context context-type="linenumber">12</context>
@@ -187,7 +187,7 @@
       </trans-unit>
       <trans-unit id="4725644845595363169" datatype="html">
         <source>Color Name</source>
-        <target state="new">Farbname</target>
+        <target state="translated">Farbname</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
           <context context-type="linenumber">15</context>
@@ -199,7 +199,7 @@
       </trans-unit>
       <trans-unit id="5735373766443442650" datatype="html">
         <source>Color HEX</source>
-        <target state="new">Farbe Hex</target>
+        <target state="translated">Farbe Hex</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
           <context context-type="linenumber">18</context>
@@ -211,7 +211,7 @@
       </trans-unit>
       <trans-unit id="4389252663356665623" datatype="html">
         <source>Cost per Kilo (€/Kg)</source>
-        <target state="new">Kosten pro Kilo (€/kg)</target>
+        <target state="translated">Kosten pro Kilo (€/Kg)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
           <context context-type="linenumber">21</context>
@@ -223,15 +223,15 @@
       </trans-unit>
       <trans-unit id="1097389982787111158" datatype="html">
         <source>An unknown error occured</source>
-        <target state="new">Ein unbekannter Fehler trat auf</target>
+        <target state="translated">Ein unbekannter Fehler ist aufgetreten</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/error-page/error-page.component.html</context>
           <context context-type="linenumber">2</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2896437442362960153" datatype="html">
-        <source>Don&apos;t panic</source>
-        <target state="new">Keine Panik</target>
+        <source>Don't panic</source>
+        <target state="translated">Keine Panik</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/error-page/error-page.component.html</context>
           <context context-type="linenumber">3</context>
@@ -239,7 +239,7 @@
       </trans-unit>
       <trans-unit id="3229595422546554334" datatype="html">
         <source>Jobs</source>
-        <target state="new">Aufträge</target>
+        <target state="translated">Aufträge</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/header-bar/header-bar.component.html</context>
           <context context-type="linenumber">2</context>
@@ -247,7 +247,7 @@
       </trans-unit>
       <trans-unit id="8202823632549406810" datatype="html">
         <source>Materials</source>
-        <target state="new">Materialien</target>
+        <target state="translated">Materialien</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/header-bar/header-bar.component.html</context>
           <context context-type="linenumber">3</context>
@@ -259,7 +259,7 @@
       </trans-unit>
       <trans-unit id="7931200234920848800" datatype="html">
         <source>Job details</source>
-        <target state="new">Auftragsdetails</target>
+        <target state="translated">Auftragsdetails</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">2</context>
@@ -267,7 +267,7 @@
       </trans-unit>
       <trans-unit id="7585826646011739428" datatype="html">
         <source>Edit</source>
-        <target state="new">Bearbeiten</target>
+        <target state="translated">bearbeiten</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">3</context>
@@ -275,7 +275,7 @@
       </trans-unit>
       <trans-unit id="4344198134988613231" datatype="html">
         <source>Buildplates (<x id="INTERPOLATION" equiv-text="{{ job?.buildplates?.length }}"/>):</source>
-        <target state="new">Druckplatten (</target>
+        <target state="translated">Druckplatten (<x id="INTERPOLATION" equiv-text="{{ job?.buildplates?.length }}"/>):</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">16</context>
@@ -283,7 +283,7 @@
       </trans-unit>
       <trans-unit id="4118605762421602340" datatype="html">
         <source> edit </source>
-        <target state="new"> bearbeiten </target>
+        <target state="translated"> bearbeiten </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">24</context>
@@ -291,7 +291,7 @@
       </trans-unit>
       <trans-unit id="3843563375774360598" datatype="html">
         <source>Cost per Plate</source>
-        <target state="new">Kosten pro Platte</target>
+        <target state="translated">Kosten pro Platte</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">52</context>
@@ -299,7 +299,7 @@
       </trans-unit>
       <trans-unit id="9034311893377010753" datatype="html">
         <source> <x id="INTERPOLATION" equiv-text="{{ plate.costCalculation?.plateFixCost | centsConverter | currency : &quot;EUR&quot; }}"/> (fix) + <x id="INTERPOLATION_1" equiv-text="{{ plate.costCalculation?.materialCost | centsConverter | currency : &quot;EUR&quot; }}"/> (material) + <x id="INTERPOLATION_2" equiv-text="{{ plate.costCalculation?.timeCost | centsConverter | currency : &quot;EUR&quot; }}"/> (time) </source>
-        <target state="new"></target>
+        <target state="translated"> <x id="INTERPOLATION" equiv-text="{{ plate.costCalculation?.plateFixCost | centsConverter | currency : &quot;EUR&quot; }}"/> (fix) + <x id="INTERPOLATION_1" equiv-text="{{ plate.costCalculation?.materialCost | centsConverter | currency : &quot;EUR&quot; }}"/> (Material) + <x id="INTERPOLATION_2" equiv-text="{{ plate.costCalculation?.timeCost | centsConverter | currency : &quot;EUR&quot; }}"/> (Zeit) </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">55</context>
@@ -307,7 +307,7 @@
       </trans-unit>
       <trans-unit id="2711327727378610975" datatype="html">
         <source>Base cost</source>
-        <target state="new">Einrichtungskosten</target>
+        <target state="translated">Einrichtungskosten</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">84</context>
@@ -315,7 +315,7 @@
       </trans-unit>
       <trans-unit id="6492831808763156510" datatype="html">
         <source>Setup</source>
-        <target state="new">Einrichtung</target>
+        <target state="translated">Einrichtung</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">86</context>
@@ -323,7 +323,7 @@
       </trans-unit>
       <trans-unit id="7260321776053111481" datatype="html">
         <source>Color supply</source>
-        <target state="new">Bereitstellung der Farben</target>
+        <target state="translated">Bereitstellung der Farben</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">104</context>
@@ -331,7 +331,7 @@
       </trans-unit>
       <trans-unit id="9057039757364797976" datatype="html">
         <source>Total Setup Cost:</source>
-        <target state="new">Einrichtungskosten:</target>
+        <target state="translated">Einrichtungskosten:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">122</context>
@@ -339,7 +339,7 @@
       </trans-unit>
       <trans-unit id="647655278357340549" datatype="html">
         <source>Print cost</source>
-        <target state="new">Druckkosten</target>
+        <target state="translated">Druckkosten</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">132</context>
@@ -347,7 +347,7 @@
       </trans-unit>
       <trans-unit id="9200564459096443114" datatype="html">
         <source>Total Print Cost:</source>
-        <target state="new">Druckkosten:</target>
+        <target state="translated">Gesamtdruckkosten:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">152</context>
@@ -355,7 +355,7 @@
       </trans-unit>
       <trans-unit id="894478617140317644" datatype="html">
         <source>Total Job Cost:</source>
-        <target state="new">Auftragskosten:</target>
+        <target state="translated">Auftragskosten:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">162</context>
@@ -363,7 +363,7 @@
       </trans-unit>
       <trans-unit id="6152254006736167834" datatype="html">
         <source>Print Jobs</source>
-        <target state="new">Druckaufträge</target>
+        <target state="translated">Druckaufträge</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
           <context context-type="linenumber">2</context>
@@ -371,7 +371,7 @@
       </trans-unit>
       <trans-unit id="8065541156110468746" datatype="html">
         <source>Create new</source>
-        <target state="new">Neu erstellen</target>
+        <target state="translated">Neu erstellen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
           <context context-type="linenumber">3</context>
@@ -383,7 +383,7 @@
       </trans-unit>
       <trans-unit id="3625859417927520024" datatype="html">
         <source>id</source>
-        <target state="new">ID</target>
+        <target state="translated">ID</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
           <context context-type="linenumber">8</context>
@@ -395,7 +395,7 @@
       </trans-unit>
       <trans-unit id="3325180562659478330" datatype="html">
         <source>name</source>
-        <target state="new">Name</target>
+        <target state="translated">Name</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
           <context context-type="linenumber">9</context>
@@ -403,7 +403,7 @@
       </trans-unit>
       <trans-unit id="1438388385491299350" datatype="html">
         <source>recipient</source>
-        <target state="new">Empfänger</target>
+        <target state="translated">Empfänger</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
           <context context-type="linenumber">10</context>
@@ -411,7 +411,7 @@
       </trans-unit>
       <trans-unit id="3336682057311020015" datatype="html">
         <source>status</source>
-        <target state="new">Status</target>
+        <target state="translated">Status</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
           <context context-type="linenumber">11</context>
@@ -419,7 +419,7 @@
       </trans-unit>
       <trans-unit id="8094979963789115172" datatype="html">
         <source>plates</source>
-        <target state="new">Platten</target>
+        <target state="translated">Platten</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
           <context context-type="linenumber">12</context>
@@ -427,7 +427,7 @@
       </trans-unit>
       <trans-unit id="8339688406057804495" datatype="html">
         <source>price</source>
-        <target state="new">Preis</target>
+        <target state="translated">Preis</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
           <context context-type="linenumber">13</context>
@@ -435,7 +435,7 @@
       </trans-unit>
       <trans-unit id="7652014282800283826" datatype="html">
         <source>vendor</source>
-        <target state="new">Verkäufer</target>
+        <target state="translated">Verkäufer</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
           <context context-type="linenumber">10</context>
@@ -443,7 +443,7 @@
       </trans-unit>
       <trans-unit id="6537904131139019667" datatype="html">
         <source>type</source>
-        <target state="new">Typ</target>
+        <target state="translated">Typ</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
           <context context-type="linenumber">11</context>
@@ -451,15 +451,15 @@
       </trans-unit>
       <trans-unit id="8929794458901708112" datatype="html">
         <source>color</source>
-        <target state="new">Farbe</target>
+        <target state="translated">Farbe</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
           <context context-type="linenumber">12</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5261324327835921996" datatype="html">
-        <source>Price (€/g)</source>
-        <target state="new">Preis (€/g)</target>
+      <trans-unit id="1932297468412882848" datatype="html">
+        <source>Price (€/Kg)</source>
+        <target state="translated">Preis (€/Kg)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
           <context context-type="linenumber">14</context>
@@ -467,7 +467,7 @@
       </trans-unit>
       <trans-unit id="399086570980824831" datatype="html">
         <source>New Job</source>
-        <target state="new">Neuer Auftrag</target>
+        <target state="translated">Neuer Auftrag</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/new-job-popup/new-job-popup.component.html</context>
           <context context-type="linenumber">7</context>
@@ -475,7 +475,7 @@
       </trans-unit>
       <trans-unit id="5923354303687392819" datatype="html">
         <source> Name</source>
-        <target state="new"> Name</target>
+        <target state="translated"> Name</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/new-job-popup/new-job-popup.component.html</context>
           <context context-type="linenumber">9</context>
@@ -483,7 +483,7 @@
       </trans-unit>
       <trans-unit id="7941428823403788384" datatype="html">
         <source> Create </source>
-        <target state="new"> Erstellen </target>
+        <target state="translated"> erstellen </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/new-job-popup/new-job-popup.component.html</context>
           <context context-type="linenumber">25</context>
@@ -495,7 +495,7 @@
       </trans-unit>
       <trans-unit id="8982740179632811647" datatype="html">
         <source>New Material</source>
-        <target state="new">Neues Material</target>
+        <target state="translated">Neues Material</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/new-material-popup/new-material-popup.component.html</context>
           <context context-type="linenumber">7</context>
@@ -503,7 +503,7 @@
       </trans-unit>
       <trans-unit id="6578397717654172779" datatype="html">
         <source>Page Not Found</source>
-        <target state="new">Seite nicht gefunden</target>
+        <target state="translated">Seite nicht gefunden</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/not-found/not-found.component.html</context>
           <context context-type="linenumber">1</context>
@@ -511,7 +511,7 @@
       </trans-unit>
       <trans-unit id="2048499552991682377" datatype="html">
         <source>The requested page was not found</source>
-        <target state="new">Die angeforderte Seite wurde nicht gefunden</target>
+        <target state="translated">Die angeforderte Seite wurde nicht gefunden</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/not-found/not-found.component.html</context>
           <context context-type="linenumber">2</context>
@@ -519,7 +519,7 @@
       </trans-unit>
       <trans-unit id="46110919926798810" datatype="html">
         <source>Not even with x-ray vision.</source>
-        <target state="new">Nicht einmal mit Röntgenblick</target>
+        <target state="translated">Nicht einmal mit Röntgenblick.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/not-found/not-found.component.html</context>
           <context context-type="linenumber">3</context>
