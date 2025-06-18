@@ -27,27 +27,6 @@
 	<label for="time" i18n>Time (minutes)</label>
 	<input type="text" id="time" formControlName="printTime" />
 
-	<label for="material" i18n>Material</label>
-	<div id="materialMenu">
-		<datalist id="materials">
-			<option
-				*ngFor="let material of selectableMaterials"
-				[value]="material.id"
-			>
-				{{ material.colorName }} - {{ material.vendor }}
-				{{ material.type }}
-			</option>
-		</datalist>
-		<input
-			type="text"
-			id="material"
-			[formControl]="materialControl"
-			list="materials"
-			placeholder="Type to search for material"
-		/>
-
-		<mat-icon (click)="addMaterial()" button i18n>add</mat-icon>
-	</div>
 
 	<div id="selectedMaterials">
 		<div class="material" *ngFor="let material of selectedMaterials">
@@ -67,6 +46,17 @@
 			/>
 		</div>
 	</div>
+
+	<select type="text" id="material" (change)="addMaterial()" [formControl]="materialControl">
+		<option value="" disabled>Select Material to add</option>
+		<option
+				*ngFor="let material of selectableMaterials"
+				[value]="material.id"
+			>
+				{{ material.colorName }} - {{ material.vendor }}
+				{{ material.type }}
+			</option>
+	</select>
 
 	<div class="flex-row">
 		<button class="cancel" type="reset" (click)="onCancel()" i18n>
