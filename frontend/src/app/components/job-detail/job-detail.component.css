@@ -116,11 +116,23 @@ ul.bulletList {
 div.costRow {
 	display: flex;
 	flex-direction: row;
-	justify-content: start;
+	justify-content: flex-start;
 	align-items: center;
 	height: 1.5lh;
 	column-gap: 0.5rem;
 	text-align: center;
+}
+div.costRow.multi {
+	flex-direction: column;
+	justify-content: center;
+	align-items: start;
+	height: 2lh;
+}
+div.multi > div.costRow {
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
 }
 div.costRow:not(:last-child) {
 	border-bottom: 1px solid var(--text);

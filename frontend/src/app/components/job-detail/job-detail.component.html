@@ -50,35 +50,37 @@
 	</div>
 	<div class="container half-wdt">
 		<h3 i18n>Cost per Plate</h3>
-		<div class="costRow" *ngFor="let plate of job?.buildplates">
+		<div class="costRow multi" *ngFor="let plate of job?.buildplates">
 			<p class="label">{{ plate.name }}</p>
-			<p class="units" i18n>
-				{{
-					plate.costCalculation?.plateFixCost
-						| centsConverter
-						| currency : "EUR"
-				}}
-				(fix) +
-				{{
-					plate.costCalculation?.materialCost
-						| centsConverter
-						| currency : "EUR"
-				}}
-				(material) +
-				{{
-					plate.costCalculation?.timeCost
-						| centsConverter
-						| currency : "EUR"
-				}}
-				(time)
-			</p>
-			<p class="total">
-				{{
-					plate.costCalculation?.totalPlateCost
-						| centsConverter
-						| currency : "EUR"
-				}}
-			</p>
+			<div class="costRow">
+				<p class="units" i18n>
+					{{
+						plate.costCalculation?.plateFixCost
+							| centsConverter
+							| currency : "EUR"
+					}}
+					(fix) +
+					{{
+						plate.costCalculation?.materialCost
+							| centsConverter
+							| currency : "EUR"
+					}}
+					(material) +
+					{{
+						plate.costCalculation?.timeCost
+							| centsConverter
+							| currency : "EUR"
+					}}
+					(time)
+				</p>
+				<p class="total">
+					{{
+						plate.costCalculation?.totalPlateCost
+							| centsConverter
+							| currency : "EUR"
+					}}
+				</p>
+			</div>
 		</div>
 
 		<h3 i18n>Base cost</h3>
