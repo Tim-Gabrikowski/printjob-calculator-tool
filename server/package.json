@@ -1,12 +1,12 @@
 {
-	"name": "ts-node-example",
+	"name": "printjob-calculator-server",
 	"version": "1.0.0",
 	"description": "",
 	"main": "dist/index.js",
 	"scripts": {
 		"build": "tsc --project tsconfig.json && tsc-alias -p tsconfig.json",
 		"watch": "tsc --project tsconfig.json --watch",
-		"start": "node dist/index.js",
+		"start": "node dist/server/src/index.js",
 		"dev": "tsx watch -r tsconfig-paths/register src"
 	},
 	"keywords": [],
