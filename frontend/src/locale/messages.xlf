@@ -41,25 +41,11 @@
           <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="4158424023747658445" datatype="html">
-        <source>Material</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">30</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="1059784693423848532" datatype="html">
-        <source>add</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">49</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="2330577642930707695" datatype="html">
         <source> Cancel </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">72</context>
+          <context context-type="linenumber">62</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-job-popup/edit-job-popup.component.html</context>
@@ -82,7 +68,7 @@
         <source> Save </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">81</context>
+          <context context-type="linenumber">71</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-job-popup/edit-job-popup.component.html</context>
@@ -272,56 +258,56 @@
         <source> <x id="INTERPOLATION" equiv-text="{{ plate.costCalculation?.plateFixCost | centsConverter | currency : &quot;EUR&quot; }}"/> (fix) + <x id="INTERPOLATION_1" equiv-text="{{ plate.costCalculation?.materialCost | centsConverter | currency : &quot;EUR&quot; }}"/> (material) + <x id="INTERPOLATION_2" equiv-text="{{ plate.costCalculation?.timeCost | centsConverter | currency : &quot;EUR&quot; }}"/> (time) </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">56</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2711327727378610975" datatype="html">
         <source>Base cost</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">84</context>
+          <context context-type="linenumber">86</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6492831808763156510" datatype="html">
         <source>Setup</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">86</context>
+          <context context-type="linenumber">88</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7260321776053111481" datatype="html">
         <source>Color supply</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">104</context>
+          <context context-type="linenumber">106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9057039757364797976" datatype="html">
         <source>Total Setup Cost:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">122</context>
+          <context context-type="linenumber">124</context>
         </context-group>
       </trans-unit>
       <trans-unit id="647655278357340549" datatype="html">
         <source>Print cost</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">132</context>
+          <context context-type="linenumber">134</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9200564459096443114" datatype="html">
         <source>Total Print Cost:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">152</context>
+          <context context-type="linenumber">154</context>
         </context-group>
       </trans-unit>
       <trans-unit id="894478617140317644" datatype="html">
         <source>Total Job Cost:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">162</context>
+          <context context-type="linenumber">164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6152254006736167834" datatype="html">
