@@ -1,5 +1,6 @@
 import { Router, Request, Response } from 'express';
 import { Material } from '@models';
+import { Spool } from '@models/spool';
 const router: Router = Router();
 
 // list all materials
@@ -9,13 +10,16 @@ router.get('/', async (req: Request, res: Response) => {
 			['type', 'ASC'],
 			['vendor', 'ASC'],
 		],
+		include: [{ model: Spool, as: 'spools' }],
 	});
 	res.send(materials);
 });
 // get single material by ID
 router.get('/:id', async (req: Request, res: Response) => {
 	let id = req.params.id;
-	let material = await Material.findByPk(id);
+	let material = await Material.findByPk(id, {
+		include: [{ model: Spool, as: 'spools' }],
+	});
 
 	if (!material) {
 		res.status(404).send();
