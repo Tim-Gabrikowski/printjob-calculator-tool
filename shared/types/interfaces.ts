@@ -29,10 +29,11 @@ export interface IMaterial {
 	colorHex: string;
 	centsPerKilo: number;
 	buildplateMaterial?: IBuildplateMaterial;
+	spools?: ISpool[];
 }
 export interface ISpool {
 	id?: number;
-	material: IMaterial;
+	material?: IMaterial;
 	fullWeight: number;
 	emptyWeight: number;
 	currentWeight: number;
