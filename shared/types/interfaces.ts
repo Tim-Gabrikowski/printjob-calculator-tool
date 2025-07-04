@@ -30,6 +30,13 @@ export interface IMaterial {
 	centsPerKilo: number;
 	buildplateMaterial?: IBuildplateMaterial;
 }
+export interface ISpool {
+	id?: number;
+	material: IMaterial;
+	fullWeight: number;
+	emptyWeight: number;
+	currentWeight: number;
+}
 export interface IBuildplateMaterial {
 	id?: string;
 	buildplateId: string;
