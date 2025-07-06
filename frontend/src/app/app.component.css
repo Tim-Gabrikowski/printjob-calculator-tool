@@ -1,5 +1,5 @@
 :host {
-	--app-detail-bar-width: 300px;
+	--app-detail-bar-width: 0px; /* 300px */
 	--app-header-bar-height: 3lh;
 }
 app-header-bar {
