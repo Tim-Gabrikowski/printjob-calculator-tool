@@ -20,15 +20,27 @@ export class SpoolItemComponent implements OnInit {
 
 	emptyWeightControl: FormControl<number> = new FormControl<number>(0, {
 		nonNullable: true,
-		validators: [Validators.required, Validators.pattern('^[0-9]*$')],
+		validators: [
+			Validators.required,
+			Validators.pattern('^[0-9]*$'),
+			Validators.min(1),
+		],
 	});
 	fullWeightControl: FormControl<number> = new FormControl<number>(0, {
 		nonNullable: true,
-		validators: [Validators.required, Validators.pattern('^[0-9]*$')],
+		validators: [
+			Validators.required,
+			Validators.pattern('^[0-9]*$'),
+			Validators.min(1),
+		],
 	});
 	currentWeightControl: FormControl<number> = new FormControl<number>(0, {
 		nonNullable: true,
-		validators: [Validators.required, Validators.pattern('^[0-9]*$')],
+		validators: [
+			Validators.required,
+			Validators.pattern('^[0-9]*$'),
+			Validators.min(1),
+		],
 	});
 
 	ngOnInit(): void {
