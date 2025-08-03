@@ -10,6 +10,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 })
 export class SpoolItemComponent implements OnInit {
 	@Input() spool!: ISpool;
+	@Input() isNewSpool: boolean = false;
 	@Output() deleteSpool: EventEmitter<any> = new EventEmitter<any>();
 	@Output() saveSpool: EventEmitter<ISpool> = new EventEmitter<ISpool>();
 
@@ -54,7 +55,16 @@ export class SpoolItemComponent implements OnInit {
 
 		this.percentage = this.calculatePercentage();
 
-		this.spool = await this.apiService.updateSpool(this.spool);
+		if (this.isNewSpool) {
+			this.spool = await this.apiService.createSpool(
+				this.spool.materialId,
+				this.spool.fullWeight,
+				this.spool.emptyWeight,
+				this.spool.currentWeight
+			);
+		} else {
+			this.spool = await this.apiService.updateSpool(this.spool);
+		}
 
 		this.saveSpool.emit(this.spool);
 	}

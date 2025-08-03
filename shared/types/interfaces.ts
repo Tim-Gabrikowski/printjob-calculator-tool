@@ -37,6 +37,7 @@ export interface ISpool {
 	fullWeight: number;
 	emptyWeight: number;
 	currentWeight: number;
+	materialId: string;
 }
 export interface IBuildplateMaterial {
 	id?: string;

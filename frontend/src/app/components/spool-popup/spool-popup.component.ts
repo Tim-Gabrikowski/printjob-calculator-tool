@@ -1,16 +1,25 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { IMaterial } from '@ctypes/interfaces';
-import { ApiService } from 'src/app/services/api/api.service';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { IMaterial, ISpool } from '@ctypes/interfaces';
 
 @Component({
 	selector: 'app-spool-popup',
 	templateUrl: './spool-popup.component.html',
 	styleUrls: ['./spool-popup.component.css'],
 })
-export class SpoolPopupComponent {
+export class SpoolPopupComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();
 	@Output() onSaved: EventEmitter<any> = new EventEmitter<any>();
 	@Input() material!: IMaterial;
+
+	emptySpool: ISpool = {
+		materialId: '',
+		emptyWeight: 0,
+		fullWeight: 0,
+		currentWeight: 0,
+	};
+	ngOnInit(): void {
+		this.emptySpool.materialId = this.material!.id!;
+	}
 
 	onCancel() {
 		this.onClose.emit();
@@ -25,5 +34,8 @@ export class SpoolPopupComponent {
 		if (index !== -1) {
 			this.material.spools![index] = spool;
 		}
+	}
+	onNewSpool(spool: any) {
+		this.material.spools!.push(spool);
 	}
 }
