@@ -48,10 +48,12 @@ router.put('/', async (req: Request, res: Response) => {
 	}
 
 	job.setAttributes(req.body);
-	await job.calculateCost();
+
 	await job.save({
 		fields: ['name', 'recipient', 'status', 'fileId', 'estimatedCost'],
 	});
+	await job.calculateCost();
+
 	res.send(job);
 });
 // delete job
