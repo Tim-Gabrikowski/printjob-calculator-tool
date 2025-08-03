@@ -33,4 +33,4 @@ Spool.belongsTo(Material, { foreignKey: 'materialId', as: 'material' });
 Material.hasMany(Spool, { foreignKey: 'materialId', as: 'spools' });
 
 // Export initialized models and sequelize instance
-export { sequelize, Job, Buildplate, Material, BuildplateMaterial };
+export { sequelize, Job, Buildplate, Material, BuildplateMaterial, Spool };

@@ -1,6 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { Material } from '@models';
-import { Spool } from '@models/spool';
+import { Material, Spool } from '@models';
 const router: Router = Router();
 
 // list all materials
@@ -67,25 +66,6 @@ router.delete('/:id', async (req: Request, res: Response) => {
 	}
 	await material.destroy();
 	res.status(200).send();
-});
-
-router.post('/:id/spools', async (req: Request, res: Response) => {
-	let id = req.params.id;
-	let material = await Material.findByPk(id);
-	if (!material) {
-		res.status(404).send();
-		return;
-	}
-
-	let spool = new Spool({
-		materialId: id,
-		fullWeight: req.body.fullWeight || 0,
-		emptyWeight: req.body.emptyWeight || 0,
-		currentWeight: req.body.currentWeight || 0,
-	});
-	await spool.save();
-
-	res.send(spool);
 });
 
 export default router;

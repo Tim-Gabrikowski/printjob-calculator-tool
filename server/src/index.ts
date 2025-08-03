@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const app: Express = express();
-const port = process.env.PORT || '3000';
+const PORT = process.env.PORT || '3000';
 
 import cors from 'cors';
 
@@ -17,8 +17,8 @@ app.use('/', routes);
 
 const main = async () => {
 	await sequelize.sync({ alter: true });
-	app.listen(Number(port), () => {
-		console.log(`[server]: Server is running! http://localhost:${port}`);
+	app.listen(Number(PORT), () => {
+		console.log(`[server]: Server is running! http://localhost:${PORT}`);
 	});
 };
 main();

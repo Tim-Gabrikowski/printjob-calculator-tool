@@ -55,6 +55,7 @@ export async function calculateJobPrice(
 
 	let colors = new Set();
 	let totalPrintCost = 0;
+
 	for (let i = 0; i < job.buildplates!.length; i++) {
 		const plate = job.buildplates![i];
 		for (let p = 0; p < plate.materials!.length; p++) {
@@ -64,6 +65,7 @@ export async function calculateJobPrice(
 		let plateCost = await plate.calculateCost();
 		totalPrintCost += plateCost.totalPrintCost;
 	}
+
 	let colorsCount = colors.size;
 	let totalSetupCost = jobSetupCost + colorsCount * costPerColor;
 
