@@ -15,6 +15,7 @@ export class MaterialListComponent {
 
 	newMaterial: boolean = false;
 	editMaterial: IMaterial | null = null;
+	spoolMaterial: IMaterial | null = null;
 
 	async ngOnInit(): Promise<void> {
 		await this.loadMaterials();
@@ -32,6 +33,9 @@ export class MaterialListComponent {
 	onEditMaterial(mat: IMaterial) {
 		this.editMaterial = mat;
 	}
+	onSpoolMaterial(mat: IMaterial) {
+		this.spoolMaterial = mat;
+	}
 	async onDeleteMaterial(mat: IMaterial) {
 		await this.api.deleteMaterial(mat.id!);
 		this.materials = this.materials.filter((m) => m.id !== mat.id);
@@ -42,9 +46,13 @@ export class MaterialListComponent {
 	onCloseNewPopup() {
 		this.newMaterial = false;
 	}
+	onCloseSpoolPopup() {
+		this.spoolMaterial = null;
+	}
 	async onSaved() {
 		this.editMaterial = null;
 		this.newMaterial = false;
+		this.spoolMaterial = null;
 		await this.loadMaterials();
 	}
 }

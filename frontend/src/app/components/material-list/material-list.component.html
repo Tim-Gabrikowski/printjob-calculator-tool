@@ -23,6 +23,7 @@
 			[material]="mat"
 			(onEdit)="onEditMaterial(mat)"
 			(onDelete)="onDeleteMaterial(mat)"
+			(onSpool)="onSpoolMaterial(mat)"
 		></tr>
 	</tbody>
 </table>
@@ -39,4 +40,11 @@
 		(onClose)="onCloseEditPopup()"
 		(onSaved)="onSaved()"
 	></app-edit-material-popup>
+</div>
+<div id="spool-popup" *ngIf="spoolMaterial" (click)="onCloseSpoolPopup()">
+	<app-spool-popup
+		[material]="spoolMaterial"
+		(onClose)="onCloseSpoolPopup()"
+		(onSaved)="onSaved()"
+	></app-spool-popup>
 </div>

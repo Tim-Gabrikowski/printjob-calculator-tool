@@ -14,7 +14,7 @@ export class EditMaterialPopupComponent implements OnInit {
 	@Output() onSaved: EventEmitter<any> = new EventEmitter<any>();
 	@Input() material!: IMaterial;
 
-	constructor(private router: Router, private api: ApiService) {}
+	constructor(private api: ApiService) {}
 
 	materialForm: FormGroup = new FormGroup({
 		vendor: new FormControl<string>('', {

@@ -10,6 +10,7 @@ export class MaterialListItemComponent {
 	@Input() material!: IMaterial;
 	@Output() onEdit: EventEmitter<IMaterial> = new EventEmitter<IMaterial>();
 	@Output() onDelete: EventEmitter<IMaterial> = new EventEmitter<IMaterial>();
+	@Output() onSpool: EventEmitter<IMaterial> = new EventEmitter<IMaterial>();
 
 	onEditButton(event: any) {
 		event.stopPropagation();
@@ -18,5 +19,9 @@ export class MaterialListItemComponent {
 	onDeleteButton(event: any) {
 		event.stopPropagation();
 		this.onDelete.emit(this.material);
+	}
+	onSpoolButton(event: any) {
+		event.stopPropagation();
+		this.onSpool.emit(this.material);
 	}
 }

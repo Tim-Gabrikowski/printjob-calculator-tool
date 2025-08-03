@@ -26,7 +26,8 @@ td {
 }
 
 #new-material-popup,
-#edit-material-popup {
+#edit-material-popup,
+#spool-popup {
 	position: fixed;
 
 	top: var(--app-header-bar-height);
