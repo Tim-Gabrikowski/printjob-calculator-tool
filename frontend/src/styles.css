@@ -9,8 +9,8 @@ body {
 	--text: #040316;
 	--background: #dce0e5;
 	--on-background: #c6c8cd;
-	--primary: #f39039;
-	--secondary: #906b5a;
+	--primary: #a3be8c;
+	--secondary: #74355c;
 	--accent: #a8b6bd;
 	--warn: #ff0000;
 	--hover-highlight: rgba(0, 0, 0, 0.35);
@@ -19,8 +19,8 @@ body.dark-theme {
 	--text: #eae9fc;
 	--background: #1a1e23;
 	--on-background: #33353a;
-	--primary: #c6620c;
-	--secondary: #a5806f;
+	--primary: #a3be8c;
+	--secondary: #74355c;
 	--accent: #425057;
 	--warn: #ff0000;
 	--hover-highlight: rgba(255, 255, 255, 0.35);

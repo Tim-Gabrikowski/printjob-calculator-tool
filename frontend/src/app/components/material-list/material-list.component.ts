@@ -19,6 +19,7 @@ export class MaterialListComponent {
 
 	async ngOnInit(): Promise<void> {
 		await this.loadMaterials();
+		this.onSpoolMaterial(this.materials[0]);
 	}
 
 	onListEvent(mat: IMaterial) {

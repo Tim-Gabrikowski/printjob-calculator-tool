@@ -1,0 +1,52 @@
+#spool{
+	height: auto;
+	width: 200px;
+	padding: 5px;
+	/* background-color: var(--background); */
+	border-radius: 5px;
+	border: 1px solid var(--text);
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	align-items: center;
+}
+label{
+	display: block;
+	margin-top: 5px;
+	font-weight: lighter;
+}
+input{
+	display: block;
+	font-size: 1.2rem;
+	width: 5rem;
+	border: none;
+	border-bottom: 1px solid var(--text);
+	text-align: center;
+}
+input:focus{
+	outline: none;
+	border-bottom: 1px solid var(--primary);
+	color: var(--primary);
+}
+input:hover{
+	border-bottom: 1px solid var(--primary);
+	color: var(--primary);
+}
+
+#btn-row {
+	display: flex;
+	justify-content: center;
+	flex-direction: row;
+	column-gap: 1lh;
+}
+
+#percentage {
+	font-size: xx-large;
+}
+
+.diff {
+	color: var(--primary);
+	height: 1px;
+	width: 90%;
+	background-color: var(--text);
+}

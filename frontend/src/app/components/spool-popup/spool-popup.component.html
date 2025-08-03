@@ -1,6 +1,7 @@
-<div id="main">
-	<h3>Edit Spools for {{material.colorName}}</h3>
+<div id="main" (click)="$event.stopPropagation()">
+	<h3 i18n>Edit Spools for {{material.colorName}}</h3>
 	<div id="spool-list">
-		<spool-item *ngFor="let spool of material.spools" [spool]="spool"></spool-item>
+		<spool-item *ngFor="let spool of material.spools" [spool]="spool" (deleteSpool)="onDeleteSpool($event)" (saveSpool)="onUpdateSpool($event)"></spool-item>
 	</div>
+	<button (click)="onCancel()" i18n>Close</button>
 </div>

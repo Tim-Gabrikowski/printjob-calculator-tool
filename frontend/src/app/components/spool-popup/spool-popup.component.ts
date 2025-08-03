@@ -12,5 +12,18 @@ export class SpoolPopupComponent {
 	@Output() onSaved: EventEmitter<any> = new EventEmitter<any>();
 	@Input() material!: IMaterial;
 
-	constructor(private api: ApiService) {}
+	onCancel() {
+		this.onClose.emit();
+	}
+	onDeleteSpool(id: number) {
+		this.material.spools = this.material!.spools!.filter(
+			(spool) => spool.id !== id
+		);
+	}
+	onUpdateSpool(spool: any) {
+		const index = this.material.spools!.findIndex((s) => s.id === spool.id);
+		if (index !== -1) {
+			this.material.spools![index] = spool;
+		}
+	}
 }

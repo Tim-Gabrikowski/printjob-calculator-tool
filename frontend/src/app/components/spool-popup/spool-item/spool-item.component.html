@@ -1,1 +1,19 @@
-<p>spool: {{ spool.id }}</p>
+<div id="spool">
+	<h4 id="spoolId">{{spool.id}}</h4>
+	<p id="percentage">{{percentage}}%</p>
+	<p>({{spool.currentWeight - spool.emptyWeight}}g)</p>
+	<span class="diff">&nbsp;</span>
+	<label i18n>Empty Weight (g):</label>
+	<input [formControl]="emptyWeightControl" />
+
+	<label i18n>Full Weight (g):</label>
+	<input [formControl]="fullWeightControl" />
+
+	<label i18n>Current Weight (g):</label>
+	<input [formControl]="currentWeightControl" value="10" />
+
+	<div id="btn-row">
+		<button icon primary [disabled]="!isValid()" (click)="onSave()"><mat-icon>save</mat-icon></button>
+		<button icon warn (click)="onDelete()"><mat-icon>delete</mat-icon></button>
+	</div>
+</div>
