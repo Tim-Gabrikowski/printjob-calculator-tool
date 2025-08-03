@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
-import { IBuildplate, IJob, IMaterial } from '@ctypes/interfaces';
+import { IBuildplate, IJob, IMaterial, ISpool } from '@ctypes/interfaces';
 import { lastValueFrom } from 'rxjs';
 
 @Injectable({
@@ -109,6 +109,39 @@ export class ApiService {
 					amount,
 				{}
 			)
+		);
+	}
+	getSpools(): Promise<ISpool[]> {
+		return lastValueFrom(this.http.get<ISpool[]>(this.apiUrl + '/spools'));
+	}
+	getSpool(id: number): Promise<ISpool> {
+		return lastValueFrom(
+			this.http.get<ISpool>(this.apiUrl + '/spools/' + id)
+		);
+	}
+	createSpool(
+		materialId: string,
+		fullWeight: number,
+		emptyWeight: number,
+		currentWeight: number
+	): Promise<ISpool> {
+		return lastValueFrom(
+			this.http.post<ISpool>(this.apiUrl + '/spools', {
+				materialId,
+				fullWeight,
+				emptyWeight,
+				currentWeight,
+			})
+		);
+	}
+	updateSpool(spool: ISpool): Promise<ISpool> {
+		return lastValueFrom(
+			this.http.put<ISpool>(this.apiUrl + '/spools', spool)
+		);
+	}
+	deleteSpool(id: number): Promise<void> {
+		return lastValueFrom(
+			this.http.delete<void>(this.apiUrl + '/spools/' + id)
 		);
 	}
 }
