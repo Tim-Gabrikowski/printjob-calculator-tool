@@ -1,5 +1,4 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Router } from '@angular/router';
 import { IMaterial } from '@ctypes/interfaces';
 import { ApiService } from 'src/app/services/api/api.service';
 

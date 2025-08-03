@@ -1,1 +1,6 @@
-<p>spool-popup works!</p>
+<div id="main">
+	<h3>Edit Spools for {{material.colorName}}</h3>
+	<div id="spool-list">
+		<spool-item *ngFor="let spool of material.spools" [spool]="spool"></spool-item>
+	</div>
+</div>

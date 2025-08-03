@@ -26,6 +26,7 @@ import { MaterialListItemComponent } from './components/material-list/material-l
 import { NewMaterialPopupComponent } from './components/new-material-popup/new-material-popup.component';
 import { EditMaterialPopupComponent } from './components/edit-material-popup/edit-material-popup.component';
 import { SpoolPopupComponent } from './components/spool-popup/spool-popup.component';
+import { SpoolItemComponent } from './components/spool-popup/spool-item/spool-item.component';
 
 @NgModule({
 	declarations: [
@@ -47,6 +48,7 @@ import { SpoolPopupComponent } from './components/spool-popup/spool-popup.compon
 		NewMaterialPopupComponent,
 		EditMaterialPopupComponent,
   SpoolPopupComponent,
+  SpoolItemComponent,
 	],
 	imports: [
 		BrowserModule,
