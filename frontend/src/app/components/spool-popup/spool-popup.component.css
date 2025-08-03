@@ -1,11 +1,13 @@
 #main {
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
 	align-items: center;
 	row-gap: 0.5lh;
 
 	max-width: 80vw;
+	max-height: 70vh;
+
+	overflow-y: auto;
 
 	background-color: var(--on-background);
 	border: 2px solid var(--text);
