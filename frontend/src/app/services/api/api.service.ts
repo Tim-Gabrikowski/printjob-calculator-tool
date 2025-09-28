@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { IBuildplate, IJob, IMaterial, ISpool } from '@ctypes/interfaces';
-import { lastValueFrom } from 'rxjs';
+import { last, lastValueFrom } from 'rxjs';
 
 @Injectable({
 	providedIn: 'root',
@@ -54,6 +54,10 @@ export class ApiService {
 		return lastValueFrom(
 			this.http.put<IBuildplate>(this.apiUrl + '/plates', plate)
 		);
+	}
+	deletePlate(plate: IBuildplate): Promise<any> {
+		return lastValueFrom(this.http.delete(this.apiUrl + '/plates/' + plate!.id!));
+
 	}
 	getMaterials(): Promise<IMaterial[]> {
 		return lastValueFrom(

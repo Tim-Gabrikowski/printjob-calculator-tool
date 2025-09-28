@@ -68,6 +68,10 @@ export class JobDetailComponent implements OnInit {
 		this.plateEdit = plate ? plate : null;
 		this.plateEditor = true;
 	}
+	async deletePlate(plate: IBuildplate) {
+		await this.api.deletePlate(plate);
+		this.job = await this.api.getJob(this.job!.id!);
+	}
 	closePlateEditor() {
 		this.plateEdit = null;
 		this.plateEditor = false;
