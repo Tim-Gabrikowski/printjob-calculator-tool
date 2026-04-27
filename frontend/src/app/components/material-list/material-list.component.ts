@@ -9,7 +9,10 @@ import { ApiService } from 'src/app/services/api/api.service';
 	styleUrls: ['./material-list.component.css'],
 })
 export class MaterialListComponent {
-	constructor(private api: ApiService, private router: Router) {}
+	constructor(
+		private api: ApiService,
+		private router: Router,
+	) {}
 
 	materials: IMaterial[] = [];
 
@@ -19,7 +22,6 @@ export class MaterialListComponent {
 
 	async ngOnInit(): Promise<void> {
 		await this.loadMaterials();
-		this.onSpoolMaterial(this.materials[0]);
 	}
 
 	onListEvent(mat: IMaterial) {

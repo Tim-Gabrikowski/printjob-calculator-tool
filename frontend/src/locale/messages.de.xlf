@@ -557,30 +557,6 @@
           <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5674286808255988565" datatype="html">
-        <source>Create</source>
-        <target state="translated">Erstellen</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-item/spool-item.component.html</context>
-          <context context-type="linenumber">6</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="5280218112746407598" datatype="html">
-        <source>New</source>
-        <target state="translated">Neu</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-item/spool-item.component.html</context>
-          <context context-type="linenumber">7</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="41225979143676993" datatype="html">
-        <source>Spool</source>
-        <target state="translated">Spule</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-item/spool-item.component.html</context>
-          <context context-type="linenumber">8</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="221812201021765326" datatype="html">
         <source>Empty Weight (g):</source>
         <target state="translated">Leergewicht (g)</target>
@@ -605,20 +581,28 @@
           <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7649711242561297044" datatype="html">
-        <source>Edit Spools for <x id="INTERPOLATION" equiv-text="{{material.colorName}}"/></source>
-        <target state="translated">Spulen für <x id="INTERPOLATION" equiv-text="{{material.colorName}}"/> bearbeiten</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-popup.component.html</context>
-          <context context-type="linenumber">2</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="7819314041543176992" datatype="html">
         <source>Close</source>
         <target state="translated">Schließen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-popup/spool-popup.component.html</context>
+          <context context-type="linenumber">16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2627449849115918651" datatype="html">
+        <source>New Spool</source>
+        <target state="translated">Neue Spule</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-popup/spool-item/spool-item.component.html</context>
           <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6391827977679098782" datatype="html">
+        <source>Edit Spools for <x id="INTERPOLATION" equiv-text="{{ material.type }}"/> (<x id="INTERPOLATION_1" equiv-text="{{ material.colorName }}"/>)</source>
+        <target state="translated">Spulen von <x id="INTERPOLATION" equiv-text="{{ material.type }}"/> (<x id="INTERPOLATION_1" equiv-text="{{ material.colorName }}"/>) bearbeiten</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-popup/spool-popup.component.html</context>
+          <context context-type="linenumber">2</context>
         </context-group>
       </trans-unit>
     </body>

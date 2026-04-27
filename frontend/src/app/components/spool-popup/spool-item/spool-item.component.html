@@ -1,11 +1,11 @@
 <div id="spool">
-	<h4 id="spoolId" *ngIf="!isNewSpool">{{spool.id}}</h4>
-	<p id="percentage" *ngIf="!isNewSpool">{{percentage}}%</p>
-	<p *ngIf="!isNewSpool">({{spool.currentWeight - spool.emptyWeight}}g)</p>
+	<h4 id="spoolId" *ngIf="!isNewSpool">{{ spool.id }}</h4>
+	<p id="percentage" *ngIf="!isNewSpool">{{ percentage }}%</p>
+	<p *ngIf="!isNewSpool">({{ spool.currentWeight - spool.emptyWeight }}g)</p>
 
-	<h4 id="spoolId" *ngIf="isNewSpool" i18n>Create</h4>
-	<p id="percentage" *ngIf="isNewSpool" i18n>New</p>
-	<p *ngIf="isNewSpool" i18n>Spool</p>
+	<h4 id="spoolId" *ngIf="isNewSpool">---</h4>
+	<p id="percentage" *ngIf="isNewSpool" i18n>New Spool</p>
+	<p *ngIf="isNewSpool">---</p>
 
 	<span class="diff">&nbsp;</span>
 	<label i18n>Empty Weight (g):</label>
@@ -18,7 +18,11 @@
 	<input [formControl]="currentWeightControl" />
 
 	<div id="btn-row">
-		<button icon primary [disabled]="!isValid()" (click)="onSave()"><mat-icon>save</mat-icon></button>
-		<button icon warn (click)="onDelete()" *ngIf="!isNewSpool"><mat-icon>delete</mat-icon></button>
+		<button icon primary [disabled]="!isValid()" (click)="onSave()">
+			<mat-icon>save</mat-icon>
+		</button>
+		<button icon warn (click)="onDelete()" *ngIf="!isNewSpool">
+			<mat-icon>delete</mat-icon>
+		</button>
 	</div>
 </div>

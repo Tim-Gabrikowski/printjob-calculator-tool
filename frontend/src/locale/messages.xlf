@@ -469,13 +469,6 @@
           <context context-type="linenumber">30</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="41225979143676993" datatype="html">
-        <source>Spool</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-item/spool-item.component.html</context>
-          <context context-type="linenumber">8</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="494998423239142742" datatype="html">
         <source>Start by adding a new material</source>
         <context-group purpose="location">
@@ -490,20 +483,6 @@
           <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5280218112746407598" datatype="html">
-        <source>New</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-item/spool-item.component.html</context>
-          <context context-type="linenumber">7</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="5674286808255988565" datatype="html">
-        <source>Create</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-item/spool-item.component.html</context>
-          <context context-type="linenumber">6</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="6452798900262644958" datatype="html">
         <source>The list seems to be empty</source>
         <context-group purpose="location">
@@ -513,13 +492,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
           <context context-type="linenumber">34</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="7649711242561297044" datatype="html">
-        <source>Edit Spools for <x id="INTERPOLATION" equiv-text="{{material.colorName}}"/></source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-popup.component.html</context>
-          <context context-type="linenumber">2</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7682312582629186512" datatype="html">
@@ -533,7 +505,7 @@
         <source>Close</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-popup/spool-popup.component.html</context>
-          <context context-type="linenumber">7</context>
+          <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8938580170884282425" datatype="html">
@@ -552,6 +524,20 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
           <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2627449849115918651" datatype="html">
+        <source>New Spool</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-popup/spool-item/spool-item.component.html</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6391827977679098782" datatype="html">
+        <source>Edit Spools for <x id="INTERPOLATION" equiv-text="{{ material.type }}"/> (<x id="INTERPOLATION_1" equiv-text="{{ material.colorName }}"/>)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-popup/spool-popup.component.html</context>
+          <context context-type="linenumber">2</context>
         </context-group>
       </trans-unit>
     </body>
