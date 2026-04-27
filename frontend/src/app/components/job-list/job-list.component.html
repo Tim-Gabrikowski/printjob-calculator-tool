@@ -1,8 +1,10 @@
 <div class="flex-row sbtw actr lh2">
 	<h2 i18n>Print Jobs</h2>
-	<button (click)="onNewButton()" i18n>Create new</button>
+	<button (click)="onNewButton()" *ngIf="jobs.length != 0" i18n>
+		Create new
+	</button>
 </div>
-<table id="jobs">
+<table id="jobs" *ngIf="jobs.length != 0">
 	<thead>
 		<tr>
 			<th i18n>id</th>
@@ -22,6 +24,12 @@
 		></tr>
 	</tbody>
 </table>
+
+<div *ngIf="jobs.length == 0" id="no-jobs">
+	<h1 i18n>The list seems to be empty</h1>
+	<p i18n>Start by adding a new job</p>
+	<button (click)="onNewButton()" i18n>Create new</button>
+</div>
 
 <div id="new-job-menu" *ngIf="newJob" (click)="onCloseEditor()">
 	<app-new-job-popup (onClose)="onCloseEditor()"></app-new-job-popup>
