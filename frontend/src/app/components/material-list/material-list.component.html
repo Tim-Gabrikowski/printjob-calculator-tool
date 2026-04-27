@@ -1,9 +1,11 @@
 <div class="flex-row sbtw actr lh2">
 	<h2 i18n>Materials</h2>
-	<button (click)="onNewButton()" i18n>Create new</button>
+	<button (click)="onNewButton()" *ngIf="materials.length != 0" i18n>
+		Create new
+	</button>
 </div>
 
-<table id="materials">
+<table id="materials" *ngIf="materials.length != 0">
 	<thead>
 		<tr>
 			<th i18n>id</th>
@@ -27,6 +29,12 @@
 		></tr>
 	</tbody>
 </table>
+
+<div *ngIf="materials.length == 0" id="no-material">
+	<h1 i18n>The list seems to be empty</h1>
+	<p i18n>Start by adding a new material</p>
+	<button (click)="onNewButton()" i18n>Create new</button>
+</div>
 
 <div id="new-material-popup" *ngIf="newMaterial" (click)="onCloseNewPopup()">
 	<app-new-material-popup
