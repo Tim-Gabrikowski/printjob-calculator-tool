@@ -301,6 +301,37 @@ app-color-select .mat-mdc-select-trigger {
 	font-weight: 400;
 }
 
+/* job states: --status picks the color of a badge or dot */
+.status-queued {
+	--status: var(--status-queued);
+}
+.status-printing {
+	--status: var(--status-printing);
+}
+.status-done {
+	--status: var(--status-done);
+}
+.status-paid {
+	--status: var(--status-paid);
+}
+.badge {
+	display: inline-block;
+	padding: 0.15rem 0.7rem;
+	border: 1px solid color-mix(in srgb, var(--status) 70%, transparent);
+	border-radius: 1rem;
+	background-color: color-mix(in srgb, var(--status) 22%, transparent);
+	font-size: 0.85rem;
+	font-weight: 500;
+	white-space: nowrap;
+}
+.dot {
+	flex: none;
+	width: 0.8rem;
+	height: 0.8rem;
+	border-radius: 50%;
+	background-color: var(--status);
+}
+
 /* "value / size" above a bar */
 .amount {
 	font-size: 1.1rem;

@@ -1,15 +1,11 @@
+/* the rest of the row is styled in ui.css */
 :host {
-	height: 2lh;
-	border-bottom: 1px solid var(--text);
 	cursor: pointer;
-	transition: 100ms;
 }
-:host:hover {
-	background-color: var(--hover-highlight);
+a {
+	color: var(--text);
+	text-decoration: none;
 }
-td {
-	text-align: center;
-	text-wrap: nowrap;
-	text-overflow: ellipsis;
-	overflow: hidden;
+a:hover {
+	text-decoration: underline;
 }

@@ -1,9 +1,27 @@
-<td>{{ job.id | uuid : "last" }}</td>
-<td>{{ job.name }}</td>
-<td>{{ job.recipient }}</td>
-<td>{{ job.status }}</td>
-<td>{{ job.buildplates.length || "-" }}</td>
-<td>
-	{{ job.estimatedCost | centsConverter | currency : "EUR" }}
+<td class="info">
+	<div class="title">
+		<a class="name" [routerLink]="['/job', job.id]" (click)="$event.stopPropagation()">{{ job.name }}</a>
+		<span class="tag">#{{ job.id | uuid: 'last' }}</span>
+	</div>
+	<div class="details">
+		<span>{{ job.recipient }}</span>
+		<span i18n>{job.buildplates.length, plural, =1 {1 plate} other {{{ job.buildplates.length }} plates}}</span>
+		<span>{{ job.createdAt | date: 'mediumDate' }}</span>
+	</div>
 </td>
-<td></td>
+<td class="progress-cell">
+	<div>
+		<span class="amount">{{ progress.printed }}</span>
+		<span class="size">/ {{ progress.total }}</span>
+		<span class="percent">{{ progress.percent }} %</span>
+	</div>
+	<div class="bar" aria-hidden="true">
+		<div [style.width.%]="progress.percent"></div>
+	</div>
+</td>
+<td class="aside">
+	<span [class]="'badge status-' + job.status">{{ statusLabel(job.status) }}</span>
+</td>
+<td class="price">
+	{{ job.estimatedCost | centsConverter | currency: 'EUR' }}
+</td>

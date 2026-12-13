@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { JobListItemComponent } from './job-list-item.component';
 
@@ -8,7 +9,8 @@ describe('JobListItemComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-	imports: [JobListItemComponent]
+	imports: [JobListItemComponent],
+	providers: [provideRouter([])]
 });
     fixture = TestBed.createComponent(JobListItemComponent);
     component = fixture.componentInstance;
