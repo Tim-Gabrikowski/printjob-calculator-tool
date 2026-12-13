@@ -3,6 +3,7 @@ import {
 	groupSpools,
 	remainingGrams,
 	remainingPercent,
+	spoolSize,
 	type SpoolFilter,
 } from './spool-groups';
 
@@ -57,6 +58,7 @@ describe('spool groups', () => {
 	it('computes the filament left on a spool', () => {
 		expect(remainingGrams(spools[0])).toBe(500);
 		expect(remainingPercent(spools[0])).toBe(50);
+		expect(spoolSize(spools[0])).toBe(1000);
 		expect(remainingGrams({ ...spools[0], currentWeight: 100 })).toBe(0);
 		expect(remainingPercent({ ...spools[0], fullWeight: 250 })).toBe(0);
 	});

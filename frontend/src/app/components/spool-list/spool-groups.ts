@@ -32,8 +32,13 @@ export function remainingGrams(spool: SpoolDetail): number {
 	return Math.max(0, spool.currentWeight - spool.emptyWeight);
 }
 
+/** Filament on the spool when it was new, in grams. */
+export function spoolSize(spool: SpoolDetail): number {
+	return spool.fullWeight - spool.emptyWeight;
+}
+
 export function remainingPercent(spool: SpoolDetail): number {
-	const size = spool.fullWeight - spool.emptyWeight;
+	const size = spoolSize(spool);
 	if (size <= 0) return 0;
 	return Math.min(100, Math.round((remainingGrams(spool) / size) * 100));
 }
