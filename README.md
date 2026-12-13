@@ -34,5 +34,9 @@ npm audit               # known vulnerabilities
 npm audit signatures    # registry signatures / provenance of installed packages
 ```
 
+`min-release-age` also applies to `npm audit signatures`, which fails with
+`ETARGET` while a locked version is younger than 7 days. In that case run
+`npm audit signatures --min-release-age=0` (it only checks what is installed).
+
 Requires Node `^22.22.3 || ^24.15.0 || >=26` and npm >= 11.16 (for
 `allowScripts` / `strict-allow-scripts`).
