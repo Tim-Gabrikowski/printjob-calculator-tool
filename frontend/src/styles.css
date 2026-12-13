@@ -1,7 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap");
-/* You can add global styles to this file, and also import other style files */
-
-/* the colors are in theme.css */
+/* Base rules for plain elements. The colors are in theme.css, the shared
+   building blocks (buttons, fields, lists, popups) in ui.css. */
 html {
 	font-size: 18px;
 }
@@ -33,202 +32,14 @@ h1 {
 	font-weight: 500;
 }
 
-span.flex-spacer {
-	flex: 1 1 auto;
-}
-
-button {
-	border: 2px solid var(--text);
-	background-color: var(--background);
-	color: var(--text);
-	border-radius: 5px;
-	transition: 100ms;
-	padding: 0.25lh 0.5lh;
-	font-weight: bold;
-	text-align: center;
-}
-button:hover {
-	background-color: var(--hover-highlight);
-}
-
-button[primary] {
-	background-color: var(--primary);
-}
-button[primary]:hover {
-	background-color: color-mix(in srgb, var(--primary) 100%, var(--text) 35%);
-}
-
-button[secondary] {
-	background-color: var(--secondary);
-}
-button[secondary]:hover {
-	background-color: color-mix(
-		in srgb,
-		var(--secondary) 100%,
-		var(--text) 35%
-	);
-}
-
-button[accent] {
-	background-color: var(--accent);
-}
-button[accent]:hover {
-	background-color: color-mix(in srgb, var(--accent) 100%, var(--text) 35%);
-}
-
-button[warn] {
-	background-color: var(--warn);
-}
-button[warn]:hover {
-	background-color: color-mix(in srgb, var(--warn) 100%, var(--text) 35%);
-}
-
-button[disabled] {
-	cursor: not-allowed;
-	background-color: unset;
-}
-button[disabled]:hover {
-	background-color: unset;
-}
-
-button[icon] {
-	border: none;
-	width: 2rem;
-	height: 2rem;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	border-radius: 1rem;
-}
-mat-icon[button] {
-	border: none;
-	background-color: unset;
-}
-mat-icon[button]:hover {
-	border: none;
-	background-color: var(--hover-highlight);
-	border-radius: 50%;
-}
-button[icon] > * {
-	display: none;
-}
-button[icon] > *:first-child {
-	display: unset;
-}
-
 .flex-spacer {
 	flex: 1 1 auto;
-}
-.flex-row {
-	display: flex;
-	flex-direction: row;
-	column-gap: 1lh;
-}
-.flex-row.lh2 {
-	height: 2lh;
-}
-
-.flex-row.sbtw {
-	justify-content: space-between;
-}
-.flex-row.actr {
-	align-items: center;
-}
-.no-wrap {
-	text-wrap: nowrap;
-	text-overflow: ellipsis;
-	overflow: hidden;
-}
-.container {
-	border: 2px solid var(--text);
-	background-color: var(--background);
-	padding: 1lh;
-}
-.half-wdt {
-	width: 50%;
-}
-.full-wdt {
-	width: 100%;
-}
-.lh2 {
-	height: 2lh;
-}
-
-.container .property {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: center;
-	height: 1.5lh;
-	text-align: center;
-	border-bottom: 1px solid var(--text);
-}
-.container .property:last-child {
-	border-bottom: none;
-}
-
-.property.lh3 {
-	height: 3lh;
-}
-.property.lh3 > input {
-	font-size: 1.5rem;
-}
-
-.property.ml {
-	flex-direction: column;
-}
-.container:has(.property.ml) {
-	justify-content: center;
-}
-
-.property .name,
-.property label {
-	font-weight: bold;
-}
-.no-border {
-	border: none !important;
-}
-
-input {
-	background: none;
-	border: 1px solid var(--text);
-	color: var(--text);
-}
-
-.property > input {
-	width: 70%;
-}
-.border-bottom {
-	border-bottom: 1px solid var(--text);
-}
-
-select {
-	background: none;
-	appearance: none;
-	color: var(--text);
-	border: 1px solid var(--text); /* Subtle border */
-	padding-left: 0.1rem;
-	font-size: 16px;
-	border-radius: 5px;
-	outline: none;
-
-	cursor: pointer;
-}
-.property > select {
-	width: 70%;
 }
 
 option {
 	background-color: var(--background);
 	color: var(--text);
-	padding: 1rem;
 	font-size: 16px;
-	appearance: none;
-}
-
-option:hover {
-	background-color: var(--on-background);
 }
 
 /* color sample of a filament */

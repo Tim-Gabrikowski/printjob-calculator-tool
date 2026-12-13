@@ -131,6 +131,8 @@
 	padding-left: 0.5rem;
 }
 .field.select select {
+	appearance: none;
+	cursor: pointer;
 	padding-right: 2.75rem;
 	text-overflow: ellipsis;
 }

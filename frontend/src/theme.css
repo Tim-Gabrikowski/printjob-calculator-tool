@@ -8,10 +8,7 @@ body {
 	--background: #dce0e5;
 	--on-background: #c6c8cd;
 	--primary: #a3be8c;
-	--secondary: #74355c;
-	--accent: #a8b6bd;
 	--warn: #ff0000;
-	--hover-highlight: rgba(0, 0, 0, 0.35);
 	/* text on a --primary background */
 	--on-primary: #14120f;
 	/* dims the page behind a popup */
@@ -28,10 +25,7 @@ body.dark-theme {
 	--background: #1a1e23;
 	--on-background: #33353a;
 	--primary: #a3be8c;
-	--secondary: #74355c;
-	--accent: #425057;
 	--warn: #ff0000;
-	--hover-highlight: rgba(255, 255, 255, 0.35);
 	--backdrop: rgba(0, 0, 0, 0.6);
 }
 
