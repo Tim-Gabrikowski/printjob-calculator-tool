@@ -12,7 +12,6 @@
 	},
 	"private": true,
 	"dependencies": {
-		"@angular/animations": "^22.3.3",
 		"@angular/cdk": "^22.3.3",
 		"@angular/common": "^22.3.3",
 		"@angular/compiler": "^22.3.3",
@@ -20,7 +19,6 @@
 		"@angular/forms": "^22.3.3",
 		"@angular/material": "^22.3.3",
 		"@angular/platform-browser": "^22.3.3",
-		"@angular/platform-browser-dynamic": "^22.3.3",
 		"@angular/router": "^22.3.3",
 		"rxjs": "~7.8.0",
 		"tslib": "^2.3.0",
