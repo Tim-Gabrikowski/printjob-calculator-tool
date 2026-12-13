@@ -36,6 +36,10 @@ server/src
   http/                   route() helper, error classes, error handler
   services/               priceCalculator.ts, catalogImporter.ts
 server/data/catalog.json  vendors, filament types and colors
+frontend/src
+  theme.css               all colors, light and dark
+  ui.css                  shared buttons, fields, lists, cards, popups
+  styles.css              base rules for plain elements
 frontend/src/app
   services/api/           api-client.service.ts, api.service.ts, api-errors.ts
   components/             UI
@@ -269,6 +273,12 @@ Missing one of these usually gives no compile error.
 - **Unique columns:** declare them as named `indexes` on the model. Column-level
   `unique: true` adds another index on every `sync({ alter: true })`.
 - **Never call `res.json()` in a handler**; return the data.
+- **Colors** only come from the variables in `theme.css`, or a theme stops
+  working. Derived ones are declared on `body`, not `:root`.
+- **`styles.css` sets `font-weight` on every element**, so a weight on a parent
+  is not inherited; set it on the element that holds the text.
+- **A change to `angular.json`** (such as its `styles` list) needs a restart of
+  the dev server.
 - **Text inputs give strings.** Convert with `Number()` before sending.
 - **zod:** in `shared/` write `import * as z from 'zod'` (a named import puts
   ~250 kB of locales into the frontend). In `server/` and `frontend/` import
