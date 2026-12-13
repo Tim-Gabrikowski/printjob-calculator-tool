@@ -1,0 +1,59 @@
+import { z } from 'zod';
+import { BuildplateSchema } from './buildplate.js';
+import { BuildplateMaterialSchema } from './buildplateMaterial.js';
+import {
+	JobCostCalculationSchema,
+	PlateCostCalculationSchema,
+} from './costCalculation.js';
+import { JobSchema } from './job.js';
+import { MaterialSchema } from './material.js';
+import { SpoolSchema } from './spool.js';
+
+// Entities together with the associations an endpoint includes. Each shape
+// is explicit, so there are no optional relation fields and no cycles.
+
+/** A material as included through a plate, with its join row. */
+export const PlateMaterialSchema = MaterialSchema.extend({
+	buildplateMaterial: BuildplateMaterialSchema,
+});
+
+export const MaterialWithSpoolsSchema = MaterialSchema.extend({
+	spools: z.array(SpoolSchema),
+});
+
+export const SpoolWithMaterialSchema = SpoolSchema.extend({
+	material: MaterialSchema.nullable(),
+});
+
+export const BuildplateWithMaterialsSchema = BuildplateSchema.extend({
+	materials: z.array(PlateMaterialSchema),
+});
+
+export const BuildplateDetailSchema = BuildplateWithMaterialsSchema.extend({
+	job: JobSchema.nullable(),
+	costCalculation: PlateCostCalculationSchema,
+});
+
+export const JobWithPlatesSchema = JobSchema.extend({
+	buildplates: z.array(BuildplateSchema),
+});
+
+export const JobDetailPlateSchema = BuildplateWithMaterialsSchema.extend({
+	costCalculation: PlateCostCalculationSchema,
+});
+
+export const JobDetailSchema = JobSchema.extend({
+	buildplates: z.array(JobDetailPlateSchema),
+	costCalculation: JobCostCalculationSchema,
+});
+
+export type PlateMaterial = z.output<typeof PlateMaterialSchema>;
+export type MaterialWithSpools = z.output<typeof MaterialWithSpoolsSchema>;
+export type SpoolWithMaterial = z.output<typeof SpoolWithMaterialSchema>;
+export type BuildplateWithMaterials = z.output<
+	typeof BuildplateWithMaterialsSchema
+>;
+export type BuildplateDetail = z.output<typeof BuildplateDetailSchema>;
+export type JobWithPlates = z.output<typeof JobWithPlatesSchema>;
+export type JobDetailPlate = z.output<typeof JobDetailPlateSchema>;
+export type JobDetail = z.output<typeof JobDetailSchema>;
