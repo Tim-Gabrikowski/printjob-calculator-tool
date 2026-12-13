@@ -1,19 +1,19 @@
 {
 	"compilerOptions": {
 		"target": "es2017" /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */,
-		"module": "commonjs" /* Specify what module code is generated. */,
-		"baseUrl": "./" /* Specify the base directory to resolve non-relative module names. */,
+		"module": "node20" /* CommonJS output; models Node's require(esm) for ESM-only deps. */,
+		"types": ["node"],
 		"paths": {
 			"@ctypes/*": ["../shared/types/*"],
-			"@routes": ["src/routes/index.ts"],
-			"@routes/*": ["src/routes/*"],
-			"@models": ["src/models/index.ts"],
-			"@models/*": ["src/models/*"],
-			//"@config/*": ["src/config/*"],
-			//"@middlewares/*": ["src/middlewares/*"],
-			"@db": ["src/db.js"],
-			"@/*": ["src/*"],
-			"@serices/*": ["src/services/*"]
+			"@routes": ["./src/routes/index.ts"],
+			"@routes/*": ["./src/routes/*"],
+			"@models": ["./src/models/index.ts"],
+			"@models/*": ["./src/models/*"],
+			//"@config/*": ["./src/config/*"],
+			//"@middlewares/*": ["./src/middlewares/*"],
+			"@db": ["./src/db.js"],
+			"@/*": ["./src/*"],
+			"@serices/*": ["./src/services/*"]
 		} /* Specify a set of entries that re-map imports to additional lookup locations. */,
 		"outDir": "./dist" /* Specify an output folder for all emitted files. */,
 		"rootDir": "../" /* Specify the root folder within your source files. */,
