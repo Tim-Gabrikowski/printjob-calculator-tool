@@ -1,0 +1,27 @@
+{
+	"vendors": [
+		{
+			"name": "Bambu Lab",
+			"weights": { "net": 1000, "spool": 250, "refill": 40 },
+			"types": [
+				{
+					"name": "PLA Basic",
+					"centsPerKilo": 2000,
+					"colors": [
+						{ "name": "Black (10101)", "hex": "000000" },
+						{ "name": "Jade White (10100)", "hex": "FFFFFF" },
+						{ "name": "Red (10200)", "hex": "C12E1F" }
+					]
+				},
+				{
+					"name": "PLA Matte",
+					"centsPerKilo": 2000,
+					"colors": [
+						{ "name": "Charcoal (11101)", "hex": "000000" },
+						{ "name": "Ivory White (11100)", "hex": "FFFFFF" }
+					]
+				}
+			]
+		}
+	]
+}

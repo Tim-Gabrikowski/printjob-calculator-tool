@@ -4,6 +4,10 @@ export * as z from 'zod';
 
 export * from './common.js';
 export * from './enums.js';
+export * from './entities/vendor.js';
+export * from './entities/filamentType.js';
+export * from './entities/filamentColor.js';
+export * from './entities/catalog.js';
 export * from './entities/material.js';
 export * from './entities/spool.js';
 export * from './entities/job.js';

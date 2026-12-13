@@ -9,6 +9,7 @@ import { MaterialAmountSchema } from '../entities/buildplateMaterial.js';
 import {
 	BuildplateDetailSchema,
 	BuildplateWithMaterialsSchema,
+	CatalogVendorSchema,
 	JobDetailSchema,
 	JobWithPlatesSchema,
 	MaterialWithSpoolsSchema,
@@ -43,6 +44,13 @@ export const PlateMaterialParamsSchema = z.object({
 
 /** All endpoints of the REST API, shared by server and frontend. */
 export const contracts = {
+	catalog: {
+		get: contract({
+			method: 'GET',
+			path: '/catalog',
+			response: z.array(CatalogVendorSchema),
+		}),
+	},
 	jobs: {
 		list: contract({
 			method: 'GET',

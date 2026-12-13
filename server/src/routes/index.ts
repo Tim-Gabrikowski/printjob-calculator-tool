@@ -6,7 +6,9 @@ import jobsRouter from './jobs';
 import platesRouter from './plates';
 import materialRouter from './materials';
 import spoolRouter from './spools';
+import catalogRouter from './catalog';
 
+router.use('/', catalogRouter);
 router.use('/', jobsRouter);
 router.use('/', platesRouter);
 router.use('/', materialRouter);

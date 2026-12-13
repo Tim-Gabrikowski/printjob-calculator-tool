@@ -5,9 +5,12 @@ import {
 	JobCostCalculationSchema,
 	PlateCostCalculationSchema,
 } from './costCalculation.js';
+import { FilamentColorSchema } from './filamentColor.js';
+import { FilamentTypeSchema } from './filamentType.js';
 import { JobSchema } from './job.js';
 import { MaterialSchema } from './material.js';
 import { SpoolSchema } from './spool.js';
+import { VendorSchema } from './vendor.js';
 
 // Entities together with the associations an endpoint includes. Each shape
 // is explicit, so there are no optional relation fields and no cycles.
@@ -47,6 +50,17 @@ export const JobDetailSchema = JobSchema.extend({
 	costCalculation: JobCostCalculationSchema,
 });
 
+/** A vendor with everything it offers, as used by the dropdowns. */
+export const CatalogVendorSchema = VendorSchema.extend({
+	types: z.array(
+		FilamentTypeSchema.extend({
+			colors: z.array(FilamentColorSchema),
+		})
+	),
+});
+
+export type CatalogVendor = z.output<typeof CatalogVendorSchema>;
+export type CatalogType = CatalogVendor['types'][number];
 export type PlateMaterial = z.output<typeof PlateMaterialSchema>;
 export type MaterialWithSpools = z.output<typeof MaterialWithSpoolsSchema>;
 export type SpoolWithMaterial = z.output<typeof SpoolWithMaterialSchema>;
