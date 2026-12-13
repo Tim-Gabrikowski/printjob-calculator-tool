@@ -117,7 +117,7 @@ start, so **restart after editing it**.
 ```json
 { "vendors": [ {
 	"name": "Bambu Lab",
-	"weights": { "net": 1000, "spool": 250, "refill": 40 },
+	"weights": { "net": 1000, "spool": 240, "refill": 30 },
 	"types": [ {
 		"name": "PLA Basic",
 		"prices": { "spool": 1999, "spoolBulk": 1499, "refill": 1699, "refillBulk": 1299 },

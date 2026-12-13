@@ -2,7 +2,7 @@
 	"vendors": [
 		{
 			"name": "Bambu Lab",
-			"weights": { "net": 1000, "spool": 250, "refill": 40 },
+			"weights": { "net": 1000, "spool": 240, "refill": 30 },
 			"types": [
 				{
 					"name": "PLA Basic",
@@ -219,7 +219,7 @@
 		},
 		{
 			"name": "Geeetech",
-			"weights": { "net": 1000, "spool": 250, "refill": 40 },
+			"weights": { "net": 1000, "spool": 240, "refill": 30 },
 			"types": [
 				{
 					"name": "PLA Basic",
