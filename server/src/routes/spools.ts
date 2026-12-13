@@ -1,78 +1,58 @@
-import { Router, Request, Response } from 'express';
-import { Material } from '@models';
-import { Spool } from '@models';
+import { Router } from 'express';
+import { contracts } from '@printjob/shared';
+import { Material, Spool } from '@models';
+import { route } from '@/http/route';
+import { NotFoundError } from '@/http/errors';
+
 const router: Router = Router();
+const api = contracts.spools;
+
+async function findSpool(id: number): Promise<Spool> {
+	const spool = await Spool.findByPk(id);
+	if (!spool) throw new NotFoundError('Spool');
+	return spool;
+}
 
 // list all spools
-router.get('/', async (req: Request, res: Response) => {
-	let spools = await Spool.findAll({
+route(router, api.list, async () =>
+	Spool.findAll({
 		include: [{ model: Material, as: 'material' }],
-	});
-	res.send(spools);
-});
+	})
+);
+
 // get single spool by ID
-router.get('/:id', async (req: Request, res: Response) => {
-	let id = req.params.id;
-	let spool = await Spool.findByPk(id, {
+route(router, api.get, async ({ params }) => {
+	const spool = await Spool.findByPk(params.id, {
 		include: [{ model: Material, as: 'material' }],
 	});
-
-	if (!spool) {
-		res.status(404).send();
-		return;
-	}
-
-	res.send(spool);
+	if (!spool) throw new NotFoundError('Spool');
+	return spool;
 });
 
 // delete spool
-router.delete('/:id', async (req: Request, res: Response) => {
-	let id = req.params.id;
-	let spool = await Spool.findByPk(id);
-	if (!spool) {
-		res.status(404).send();
-		return;
-	}
+route(router, api.remove, async ({ params }) => {
+	const spool = await findSpool(params.id);
 	await spool.destroy();
-	res.status(200).send();
 });
 
-// create new spool
-router.post('/', async (req: Request, res: Response) => {
-	let mid = req.body.materialId;
-	let material = await Material.findByPk(mid);
-	if (!material) {
-		res.status(404).send();
-		return;
-	}
+// create new spool (weights default to 0)
+route(router, api.create, async ({ body }) => {
+	const material = await Material.findByPk(body.materialId);
+	if (!material) throw new NotFoundError('Material');
 
-	let spool = new Spool({
-		materialId: mid,
-		fullWeight: req.body.fullWeight || 0,
-		emptyWeight: req.body.emptyWeight || 0,
-		currentWeight: req.body.currentWeight || 0,
-	});
-	await spool.save();
-
-	res.send(spool);
+	const spool = await Spool.create(body);
+	return spool.reload();
 });
 
 // update spool
-router.put('/', async (req: Request, res: Response) => {
-	let spoolId = req.body.id;
+route(router, api.update, async ({ params, body }) => {
+	const spool = await findSpool(params.id);
 
-	let spool = await Spool.findByPk(spoolId);
-	if (!spool) {
-		res.status(404).send();
-		return;
-	}
-
-	spool.setAttributes(req.body);
+	spool.set(body);
 	await spool.save({
 		fields: ['fullWeight', 'emptyWeight', 'currentWeight'],
 	});
-
-	res.send(spool);
+	return spool;
 });
 
 export default router;
