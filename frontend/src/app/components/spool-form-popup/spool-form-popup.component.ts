@@ -6,6 +6,7 @@ import {
 	OnInit,
 	Output,
 } from '@angular/core';
+import { CurrencyPipe } from '@angular/common';
 import {
 	FormControl,
 	FormGroup,
@@ -18,6 +19,7 @@ import {
 	type CatalogVendor,
 	type SpoolDetail,
 } from '@printjob/shared';
+import { CentsConverter } from 'src/app/pipes/CentsConverter/centsConverter.pipe';
 import { ApiService } from 'src/app/services/api/api.service';
 import { ColorSelectComponent } from '../color-select/color-select.component';
 
@@ -34,7 +36,12 @@ const toEuros = (cents: number | null) => (cents === null ? null : cents / 100);
 	templateUrl: './spool-form-popup.component.html',
 	styleUrls: ['./spool-form-popup.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	imports: [ReactiveFormsModule, ColorSelectComponent],
+	imports: [
+		ReactiveFormsModule,
+		ColorSelectComponent,
+		CurrencyPipe,
+		CentsConverter,
+	],
 })
 export class SpoolFormPopupComponent implements OnInit {
 	@Input() catalog: CatalogVendor[] = [];
@@ -123,6 +130,10 @@ export class SpoolFormPopupComponent implements OnInit {
 				(refill ? type?.refillBulkPriceCents : type?.spoolBulkPriceCents) ??
 				null,
 		};
+	}
+
+	usePrice(cents: number) {
+		this.spoolForm.controls.price.setValue(toEuros(cents));
 	}
 
 	get valid(): boolean {
