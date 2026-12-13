@@ -7,7 +7,7 @@
 		"build": "tsc --project tsconfig.json && tsc-alias -p tsconfig.json",
 		"watch": "tsc --project tsconfig.json --watch",
 		"start": "node dist/server/src/index.js",
-		"dev": "tsx watch -r tsconfig-paths/register src"
+		"dev": "tsx watch src"
 	},
 	"keywords": [],
 	"author": "",
@@ -18,17 +18,12 @@
 		"dotenv": "^16.4.5",
 		"express": "^4.21.1",
 		"mysql2": "^3.11.4",
-		"sequelize": "^6.37.5",
-		"tsconfig-paths": "^4.2.0"
+		"sequelize": "^6.37.5"
 	},
 	"devDependencies": {
-		"@types/conf": "^2.1.0",
 		"@types/cors": "^2.8.17",
 		"@types/express": "^5.0.0",
 		"@types/node": "^22.8.4",
-		"@types/sequelize": "^4.28.20",
-		"concurrently": "^9.0.1",
-		"nodemon": "^3.1.7",
 		"tsc-alias": "^1.8.10",
 		"tsx": "^4.19.2",
 		"typescript": "^5.6.3"
