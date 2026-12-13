@@ -270,6 +270,11 @@ body {
 	--mat-option-selected-state-label-text-color: var(--text);
 }
 
+app-color-select .mat-mdc-select-trigger {
+	box-sizing: border-box;
+	padding: 0.25lh 0.5lh;
+}
+
 /* color sample of a filament */
 .swatch {
 	display: inline-block;

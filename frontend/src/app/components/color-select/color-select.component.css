@@ -4,10 +4,11 @@
 	row-gap: 0.5lh;
 	width: 100%;
 }
+/* the padding is on the trigger (styles.css), the part that opens the list */
 mat-select {
 	border: 1px solid var(--text);
 	border-radius: 5px;
-	padding: 0.25lh 0.5lh;
+	box-sizing: border-box;
 }
 .color-row {
 	display: flex;
