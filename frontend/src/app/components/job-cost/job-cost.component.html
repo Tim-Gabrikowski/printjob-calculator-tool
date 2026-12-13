@@ -1,0 +1,70 @@
+<div class="card-head">
+	<h3 i18n>Cost calculation</h3>
+</div>
+
+<h4 i18n>Cost per Plate</h4>
+@for (plate of job.buildplates; track plate.id) {
+	<div class="line">
+		<div class="what">
+			<p>{{ plate.name }}</p>
+			<p class="details">
+				<span i18n>Fixed {{ plate.costCalculation.plateFixCost | centsConverter | currency: 'EUR' }}</span>
+				<span i18n>Material {{ plate.costCalculation.materialCost | centsConverter | currency: 'EUR' }}</span>
+				<span i18n>Time {{ plate.costCalculation.timeCost | centsConverter | currency: 'EUR' }}</span>
+			</p>
+		</div>
+		<span class="sum">{{ plate.costCalculation.totalPlateCost | centsConverter | currency: 'EUR' }}</span>
+	</div>
+}
+
+<h4 i18n>Base cost</h4>
+<div class="line">
+	<div class="what">
+		<p i18n>Setup</p>
+		<p class="details">
+			<span>1 × {{ job.costCalculation.jobSetupCost | centsConverter | currency: 'EUR' }}</span>
+		</p>
+	</div>
+	<span class="sum">{{ job.costCalculation.jobSetupCost | centsConverter | currency: 'EUR' }}</span>
+</div>
+<div class="line">
+	<div class="what">
+		<p i18n>Color supply</p>
+		<p class="details">
+			<span>
+				{{ job.costCalculation.colorsCount }} ×
+				{{ job.costCalculation.costPerColor | centsConverter | currency: 'EUR' }}
+			</span>
+		</p>
+	</div>
+	<span class="sum">{{ job.costCalculation.colorCostTotal | centsConverter | currency: 'EUR' }}</span>
+</div>
+<div class="line subtotal">
+	<p i18n>Total Setup Cost:</p>
+	<span class="sum">{{ job.costCalculation.setupCostTotal | centsConverter | currency: 'EUR' }}</span>
+</div>
+
+<h4 i18n>Print cost</h4>
+@for (plate of job.buildplates; track plate.id) {
+	<div class="line">
+		<div class="what">
+			<p>{{ plate.name }}</p>
+			<p class="details">
+				<span>
+					{{ plate.costCalculation.printAmount }} ×
+					{{ plate.costCalculation.totalPlateCost | centsConverter | currency: 'EUR' }}
+				</span>
+			</p>
+		</div>
+		<span class="sum">{{ plate.costCalculation.totalPrintCost | centsConverter | currency: 'EUR' }}</span>
+	</div>
+}
+<div class="line subtotal">
+	<p i18n>Total Print Cost:</p>
+	<span class="sum">{{ job.costCalculation.printCostTotal | centsConverter | currency: 'EUR' }}</span>
+</div>
+
+<div class="line total">
+	<p i18n>Total Job Cost:</p>
+	<span class="sum">{{ job.costCalculation.totalJobCost | centsConverter | currency: 'EUR' }}</span>
+</div>

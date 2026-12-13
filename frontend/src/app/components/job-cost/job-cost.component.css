@@ -1,0 +1,41 @@
+/* the card around it is in ui.css */
+:host {
+	display: block;
+}
+h4 {
+	padding: 0.4rem 1rem;
+	border-block: 1px solid var(--line);
+	background-color: color-mix(in srgb, var(--text) 9%, var(--surface));
+	font-weight: 600;
+}
+.line {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.5rem 1rem;
+}
+.line + .line {
+	border-top: 1px solid var(--line);
+}
+.what {
+	min-width: 0;
+}
+.sum {
+	white-space: nowrap;
+}
+.subtotal p,
+.subtotal .sum {
+	font-weight: 600;
+}
+.line.total {
+	padding-block: 1rem;
+	border-top: none;
+	background-color: var(--tint);
+	box-shadow: inset 5px 0 0 var(--strong);
+}
+.total p,
+.total .sum {
+	font-size: 1.35rem;
+	font-weight: 700;
+}

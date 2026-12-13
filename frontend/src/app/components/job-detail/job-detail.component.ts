@@ -15,6 +15,7 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 import { CentsConverter } from '../../pipes/CentsConverter/centsConverter.pipe';
 import { UuidPipe } from '../../pipes/uuid/uuid.pipe';
 import { jobStatusLabel } from '../job-status';
+import { JobCostComponent } from '../job-cost/job-cost.component';
 
 @Component({
 	selector: 'app-job-detail',
@@ -26,6 +27,7 @@ import { jobStatusLabel } from '../job-status';
 		RouterLink,
 		EditJobPopupComponent,
 		BuildplateEditorComponent,
+		JobCostComponent,
 		CurrencyPipe,
 		DatePipe,
 		UuidPipe,
