@@ -9,7 +9,7 @@ import spoolRouter from './spools';
 
 router.use('/', jobsRouter);
 router.use('/plates', platesRouter);
-router.use('/materials', materialRouter);
+router.use('/', materialRouter);
 router.use('/spools', spoolRouter);
 
 router.get('/', (req: Request, res: Response) => {

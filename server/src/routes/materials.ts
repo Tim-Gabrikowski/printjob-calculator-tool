@@ -1,71 +1,60 @@
-import { Router, Request, Response } from 'express';
+import { Router } from 'express';
+import { contracts } from '@printjob/shared';
 import { Material, Spool } from '@models';
+import { route } from '@/http/route';
+import { NotFoundError } from '@/http/errors';
+
 const router: Router = Router();
+const api = contracts.materials;
+
+async function findMaterial(id: string): Promise<Material> {
+	const material = await Material.findByPk(id);
+	if (!material) throw new NotFoundError('Material');
+	return material;
+}
 
 // list all materials
-router.get('/', async (req: Request, res: Response) => {
-	let materials = await Material.findAll({
+route(router, api.list, async () =>
+	Material.findAll({
 		order: [
 			['type', 'ASC'],
 			['vendor', 'ASC'],
 		],
 		include: [{ model: Spool, as: 'spools' }],
-	});
-	res.send(materials);
-});
+	})
+);
+
 // get single material by ID
-router.get('/:id', async (req: Request, res: Response) => {
-	let id = req.params.id;
-	let material = await Material.findByPk(id, {
+route(router, api.get, async ({ params }) => {
+	const material = await Material.findByPk(params.id, {
 		include: [{ model: Spool, as: 'spools' }],
 	});
-
-	if (!material) {
-		res.status(404).send();
-		return;
-	}
-
-	res.send(material);
+	if (!material) throw new NotFoundError('Material');
+	return material;
 });
-// create new Material
-router.post('/', async (req: Request, res: Response) => {
-	let material = new Material({
-		vendor: req.body.vendor,
-		type: req.body.type,
-		colorName: req.body.colorName,
-		colorHex: req.body.colorHex,
-		centsPerKilo: req.body.centsPerKilo,
-	});
-	await material.save();
 
-	res.send(material);
+// create new material
+route(router, api.create, async ({ body }) => {
+	const material = await Material.create(body);
+	// reload so database defaults are part of the response
+	return material.reload();
 });
+
 // update material
-router.put('/', async (req: Request, res: Response) => {
-	let id = req.body.id;
-	let material = await Material.findByPk(id);
+route(router, api.update, async ({ params, body }) => {
+	const material = await findMaterial(params.id);
 
-	if (!material) {
-		res.status(404).send();
-		return;
-	}
-
-	material.setAttributes(req.body);
+	material.set(body);
 	await material.save({
 		fields: ['vendor', 'type', 'colorName', 'colorHex', 'centsPerKilo'],
 	});
-	res.send(material);
+	return material;
 });
+
 // delete material
-router.delete('/:id', async (req: Request, res: Response) => {
-	let id = req.params.id;
-	let material = await Material.findByPk(id);
-	if (!material) {
-		res.status(404).send();
-		return;
-	}
+route(router, api.remove, async ({ params }) => {
+	const material = await findMaterial(params.id);
 	await material.destroy();
-	res.status(200).send();
 });
 
 export default router;
