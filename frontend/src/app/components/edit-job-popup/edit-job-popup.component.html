@@ -1,37 +1,58 @@
 <form
+	class="dialog"
 	action=""
 	[formGroup]="jobForm"
 	(ngSubmit)="onSubmit()"
 	(click)="$event.stopPropagation()"
-	>
-	<h2 i18n>Edit Job</h2>
+>
+	<div class="dialog-head">
+		<h2 i18n>Edit Job</h2>
+		<button type="button" class="icon-btn" aria-label="Close" i18n-aria-label (click)="onCancel()">
+			<mat-icon aria-hidden="true">close</mat-icon>
+		</button>
+	</div>
 
-	<label for="name" i18n>Name</label>
-	<input type="text" id="name" formControlName="name" />
+	<div class="dialog-body">
+		<label class="form-field">
+			<span class="label" i18n>Name</span>
+			<span class="field">
+				<input type="text" id="name" formControlName="name" />
+			</span>
+		</label>
 
-	<label for="rec" i18n>Recipient</label>
-	<input type="text" id="rec" formControlName="recipient" />
+		<label class="form-field">
+			<span class="label" i18n>Recipient</span>
+			<span class="field">
+				<input type="text" id="rec" formControlName="recipient" />
+			</span>
+		</label>
 
-	<label for="status" i18n>Status</label>
-	<select type="text" id="status" formControlName="status">
-		@for (state of stateOptions; track state) {
-			<option [value]="state">
-				{{ state }}
-			</option>
-		}
-	</select>
+		<label class="form-field">
+			<span class="label" i18n>Status</span>
+			<span class="field select">
+				<select id="status" formControlName="status">
+					@for (state of stateOptions; track state) {
+						<option [value]="state">
+							{{ state }}
+						</option>
+					}
+				</select>
+				<mat-icon aria-hidden="true">expand_more</mat-icon>
+			</span>
+		</label>
+	</div>
 
-	<div class="flex-row">
-		<button class="cancel" type="reset" (click)="onCancel()" i18n>
+	<div class="dialog-actions">
+		<button class="btn" type="reset" (click)="onCancel()" i18n>
 			Cancel
 		</button>
 		<button
-			class="create"
+			class="btn"
 			type="submit"
 			[disabled]="!this.jobForm.valid"
 			primary
 			i18n
-			>
+		>
 			Save
 		</button>
 	</div>

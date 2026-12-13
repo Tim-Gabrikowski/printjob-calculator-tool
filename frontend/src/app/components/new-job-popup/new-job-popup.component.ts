@@ -1,14 +1,14 @@
 import { Component, EventEmitter, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { MatIcon } from '@angular/material/icon';
 import { ApiService } from 'src/app/services/api/api.service';
 
 @Component({
 	selector: 'app-new-job-popup',
 	templateUrl: './new-job-popup.component.html',
-	styleUrls: ['./new-job-popup.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	imports: [ReactiveFormsModule]
+	imports: [ReactiveFormsModule, MatIcon]
 })
 export class NewJobPopupComponent {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();

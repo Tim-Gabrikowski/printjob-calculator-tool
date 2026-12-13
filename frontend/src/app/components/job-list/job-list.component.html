@@ -39,7 +39,7 @@
 }
 
 @if (newJob) {
-	<div id="new-job-menu" (click)="onCloseEditor()">
+	<div class="backdrop" (click)="onCloseEditor()">
 		<app-new-job-popup (onClose)="onCloseEditor()"></app-new-job-popup>
 	</div>
 }

@@ -14,6 +14,8 @@ body {
 	--hover-highlight: rgba(0, 0, 0, 0.35);
 	/* text on a --primary background */
 	--on-primary: #14120f;
+	/* dims the page behind a popup */
+	--backdrop: rgba(4, 3, 22, 0.45);
 	/* job states */
 	--status-queued: #7b8794;
 	--status-printing: #d08a12;
@@ -30,6 +32,7 @@ body.dark-theme {
 	--accent: #425057;
 	--warn: #ff0000;
 	--hover-highlight: rgba(255, 255, 255, 0.35);
+	--backdrop: rgba(0, 0, 0, 0.6);
 }
 
 /* Derived colors. They have to be declared on body, where the base colors are,
