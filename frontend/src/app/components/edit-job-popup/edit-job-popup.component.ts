@@ -9,6 +9,7 @@ import {
 	type JobDetail,
 } from '@printjob/shared';
 import { ApiService } from 'src/app/services/api/api.service';
+import { jobStatusLabel } from '../job-status';
 
 @Component({
 	selector: 'app-edit-job-popup',
@@ -22,6 +23,7 @@ export class EditJobPopupComponent implements OnInit {
 	@Input() job?: Job;
 
 	stateOptions: readonly JobStates[] = JobStateSchema.options;
+	readonly statusLabel = jobStatusLabel;
 
 	constructor(private api: ApiService) {}
 

@@ -33,7 +33,7 @@
 				<select id="status" formControlName="status">
 					@for (state of stateOptions; track state) {
 						<option [value]="state">
-							{{ state }}
+							{{ statusLabel(state) }}
 						</option>
 					}
 				</select>

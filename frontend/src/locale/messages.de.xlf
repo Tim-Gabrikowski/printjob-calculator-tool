@@ -257,6 +257,14 @@
           <context context-type="linenumber">3</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="8282940047848889809" datatype="html">
+        <source>Paid</source>
+        <target state="translated">Bezahlt</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/job-status.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7804187374681156048" datatype="html">
         <source>Delete spool <x id="PH" equiv-text="spool.id"/>?</source>
         <target state="translated">Spule <x id="PH" equiv-text="spool.id"/> löschen?</target>
@@ -303,6 +311,14 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
           <context context-type="linenumber">161</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7608250350544517433" datatype="html">
+        <source>Printing</source>
+        <target state="translated">Im Druck</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/job-status.ts</context>
+          <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4344198134988613231" datatype="html">
@@ -371,6 +387,14 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
           <context context-type="linenumber">116</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="383181061702648553" datatype="html">
+        <source>Queued</source>
+        <target state="translated">Wartet</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/job-status.ts</context>
+          <context context-type="linenumber">7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3843317712823412301" datatype="html">
@@ -571,6 +595,14 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
           <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="397098723873502323" datatype="html">
+        <source>Done</source>
+        <target state="translated">Fertig</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/job-status.ts</context>
+          <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="399086570980824831" datatype="html">
