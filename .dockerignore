@@ -1,0 +1,10 @@
+# The build context of both images is the repository root.
+**/node_modules
+**/dist
+**/.angular
+**/*.env
+**/*.log
+server/config
+catalog-sources
+frontend-test
+.git

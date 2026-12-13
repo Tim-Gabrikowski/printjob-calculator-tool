@@ -1,0 +1,42 @@
+# Filled in at container start by the nginx image; see the Dockerfile.
+
+# language for URLs without one
+map $http_accept_language $lang {
+	default en;
+	~*^de   de;
+}
+
+server {
+	listen 80;
+	root /usr/share/nginx/html;
+	# keep redirects relative, the published port is unknown here
+	absolute_redirect off;
+
+	gzip on;
+	gzip_types text/css application/javascript;
+
+	# replaces the development default that is part of the build
+	location = /config.js {
+		default_type application/javascript;
+		add_header Cache-Control no-store;
+		return 200 'window.__env = { apiUrl: "${API_URL}" };';
+	}
+
+	location ~ ^/(en|de)$ {
+		return 302 /$1/$is_args$args;
+	}
+
+	location /en/ {
+		add_header Cache-Control no-cache;
+		try_files $uri $uri/ /en/index.html;
+	}
+
+	location /de/ {
+		add_header Cache-Control no-cache;
+		try_files $uri $uri/ /de/index.html;
+	}
+
+	location / {
+		return 302 /$lang$request_uri;
+	}
+}

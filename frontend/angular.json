@@ -27,7 +27,7 @@
 						"index": "src/index.html",
 						"polyfills": ["zone.js"],
 						"tsConfig": "tsconfig.app.json",
-						"assets": ["src/favicon.ico", "src/assets"],
+						"assets": ["src/favicon.ico", "src/assets", "src/config.js"],
 						"styles": [
 							"src/custom-theme.scss",
 							"src/theme.css",

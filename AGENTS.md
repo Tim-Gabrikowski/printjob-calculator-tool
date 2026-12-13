@@ -76,6 +76,47 @@ The dev scripts build `shared` **once** at start. While editing it, keep
 `npm run watch` running there, and restart a dev server that does not pick up
 the change. There are no server tests.
 
+## Docker
+
+One image each for the server and the frontend, both built from the repository
+root. `./build.sh [tag]` builds both.
+
+`compose.yaml` runs them with a MariaDB server:
+
+```sh
+cp .env.dist .env   # set DB_PASSWORD
+./build.sh
+docker compose up -d   # UI on http://localhost:8080
+```
+
+The database is in the volume `db-data` (`printjob_db-data` in `docker volume
+ls`) and is not published;
+`docker compose down -v` deletes it. It starts empty, so data of a development
+database has to be imported. The schema rules under "Traps" apply to it too.
+
+The images also run on their own:
+
+```sh
+docker run -d -p 3055:3055 --env-file server/.env -e PORT=3055 \
+	-v printjob-config:/app/server/config printjob-server
+docker run -d -p 8080:80 -e API_URL=http://localhost:3055 printjob-frontend
+```
+
+- **Server**: takes the `DATABASE_*` variables of `server/.env.dist` and `PORT`
+  (default 3055). Inside a container `localhost` is the container itself, so for
+  a database on the host use `--add-host host.docker.internal:host-gateway` and
+  `DATABASE_HOST=host.docker.internal` (the database must accept connections
+  from there), or `--network host`. `--env-file` keeps quotes as part of a
+  value. The cost factors are in the volume `/app/server/config`. The catalog is
+  part of the image, so rebuild after editing it.
+- **Frontend**: nginx with the built files. `API_URL` (default
+  `http://localhost:3055`) is the server's URL **as the browser reaches it**,
+  not a Docker network name. It is read at container start: nginx serves it as
+  `/config.js` (`frontend/nginx.conf.template`), which `environment.ts` reads.
+  The development server ignores it and serves the empty `src/config.js`.
+- The languages are at `/en/` and `/de/`; other paths redirect according to the
+  browser's language.
+
 ## Data and units
 
 ```
@@ -304,7 +345,7 @@ step; do not add them on the side.
 
 ## Working conventions
 
-- Style: tabs, single quotes (`.editorconfig`). All files use LF line endings
+- Style: tabs (spaces in YAML), single quotes (`.editorconfig`). All files use LF line endings
   (`.editorconfig`, `.gitattributes`). Commit formatting changes separately.
 - Commits are small and cover one topic. Stay on the current branch. Commit or
   push only when asked.

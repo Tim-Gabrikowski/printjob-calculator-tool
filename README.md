@@ -5,6 +5,18 @@ Simple tool to manage PrintJobs and calculate their cost
 **Developing?** Read [AGENTS.md](AGENTS.md): structure, setup, how the API
 contracts work, how to add routes and fields, and known traps.
 
+## Docker
+
+Run the app with its own MariaDB:
+
+```sh
+cp .env.dist .env   # set DB_PASSWORD
+./build.sh
+docker compose up -d   # http://localhost:8080
+```
+
+Settings and running the images without Compose: [AGENTS.md](AGENTS.md#docker).
+
 ## Filament catalog
 
 Vendors, material types and colors (with prices and spool weights) are
