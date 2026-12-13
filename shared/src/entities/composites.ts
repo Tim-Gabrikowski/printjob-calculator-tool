@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { BuildplateSchema } from './buildplate.js';
 import { BuildplateMaterialSchema } from './buildplateMaterial.js';
 import {

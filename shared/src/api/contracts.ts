@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { SpoolIdSchema, UuidSchema } from '../common.js';
 import {
 	BuildplateCreateSchema,

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { generatedKeys, TimestampsSchema, UuidSchema } from '../common.js';
 
 /** One row of the `materials` table. */

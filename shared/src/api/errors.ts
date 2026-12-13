@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 
 export const ApiErrorCodeSchema = z.enum([
 	/** Malformed request, e.g. invalid JSON. */

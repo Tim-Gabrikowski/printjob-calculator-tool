@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 
 /** Primary/foreign key of all UUID-keyed tables (Sequelize UUIDV4). */
 export const UuidSchema = z.uuid();

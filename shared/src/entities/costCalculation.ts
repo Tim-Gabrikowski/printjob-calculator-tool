@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { UuidSchema } from '../common.js';
 
 /** Computed (not stored) cost breakdown of one plate. Amounts in cents. */
