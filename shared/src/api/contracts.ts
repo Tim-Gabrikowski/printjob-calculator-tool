@@ -20,11 +20,6 @@ import {
 	JobUpdateSchema,
 } from '../entities/job.js';
 import {
-	MaterialCreateSchema,
-	MaterialSchema,
-	MaterialUpdateSchema,
-} from '../entities/material.js';
-import {
 	SpoolCreateSchema,
 	SpoolMountSchema,
 	SpoolUpdateSchema,
@@ -131,38 +126,6 @@ export const contracts = {
 			method: 'DELETE',
 			path: '/plates/:id/colors/:colorId',
 			params: PlateColorParamsSchema,
-			response: null,
-		}),
-	},
-	materials: {
-		list: contract({
-			method: 'GET',
-			path: '/materials',
-			response: z.array(MaterialSchema),
-		}),
-		get: contract({
-			method: 'GET',
-			path: '/materials/:id',
-			params: IdParamsSchema,
-			response: MaterialSchema,
-		}),
-		create: contract({
-			method: 'POST',
-			path: '/materials',
-			body: MaterialCreateSchema,
-			response: MaterialSchema,
-		}),
-		update: contract({
-			method: 'PATCH',
-			path: '/materials/:id',
-			params: IdParamsSchema,
-			body: MaterialUpdateSchema,
-			response: MaterialSchema,
-		}),
-		remove: contract({
-			method: 'DELETE',
-			path: '/materials/:id',
-			params: IdParamsSchema,
 			response: null,
 		}),
 	},

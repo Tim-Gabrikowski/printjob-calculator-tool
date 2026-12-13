@@ -5,7 +5,7 @@ export type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
 /** Describes one HTTP endpoint: where it lives and what goes in and out. */
 export interface Contract {
 	readonly method: HttpMethod;
-	/** Express-style path, e.g. `/plates/:id/materials/:materialId`. */
+	/** Express-style path, e.g. `/plates/:id/colors/:colorId`. */
 	readonly path: string;
 	readonly params?: z.ZodType;
 	readonly query?: z.ZodType;

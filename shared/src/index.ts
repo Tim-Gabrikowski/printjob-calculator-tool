@@ -8,7 +8,6 @@ export * from './entities/vendor.js';
 export * from './entities/filamentType.js';
 export * from './entities/filamentColor.js';
 export * from './entities/catalog.js';
-export * from './entities/material.js';
 export * from './entities/spool.js';
 export * from './entities/job.js';
 export * from './entities/buildplate.js';

@@ -1,7 +1,6 @@
 import sequelize from "@db";
 import { Job } from "./job";
 import { Buildplate } from "./buildplate";
-import { Material } from "./material";
 import { BuildplateColor } from './buildplateColor';
 import { Spool } from './spool';
 import { Vendor } from './vendor';
@@ -14,7 +13,6 @@ FilamentType.initModel(sequelize);
 FilamentColor.initModel(sequelize);
 Job.initModel(sequelize);
 Buildplate.initModel(sequelize);
-Material.initModel(sequelize);
 BuildplateColor.initModel(sequelize);
 Spool.initModel(sequelize);
 
@@ -60,7 +58,6 @@ export {
 	sequelize,
 	Job,
 	Buildplate,
-	Material,
 	BuildplateColor,
 	Spool,
 	Vendor,

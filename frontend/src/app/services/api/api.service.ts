@@ -10,9 +10,6 @@ import {
 	type JobDetail,
 	type JobUpdate,
 	type JobWithPlates,
-	type Material,
-	type MaterialCreate,
-	type MaterialUpdate,
 	type CatalogVendor,
 	type SpoolCreate,
 	type SpoolDetail,
@@ -85,27 +82,6 @@ export class ApiService {
 	unassignColor(plateId: string, colorId: string): Promise<void> {
 		return this.client.request(contracts.plates.removeColor, {
 			params: { id: plateId, colorId },
-		});
-	}
-
-	// materials
-	getMaterials(): Promise<Material[]> {
-		return this.client.request(contracts.materials.list);
-	}
-	createMaterial(material: MaterialCreate): Promise<Material> {
-		return this.client.request(contracts.materials.create, {
-			body: material,
-		});
-	}
-	updateMaterial(id: string, patch: MaterialUpdate): Promise<Material> {
-		return this.client.request(contracts.materials.update, {
-			params: { id },
-			body: patch,
-		});
-	}
-	deleteMaterial(id: string): Promise<void> {
-		return this.client.request(contracts.materials.remove, {
-			params: { id },
 		});
 	}
 
