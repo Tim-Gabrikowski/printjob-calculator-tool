@@ -13,7 +13,6 @@
 	"author": "",
 	"license": "ISC",
 	"dependencies": {
-		"@polar3d/file-analyzer": "^1.0.1",
 		"conf": "^13.1.0",
 		"cors": "^2.8.5",
 		"dotenv": "^16.4.5",
