@@ -247,8 +247,8 @@ step; do not add them on the side.
 
 ## Working conventions
 
-- Style: tabs, single quotes (`.editorconfig`). Files use mixed CRLF and LF
-  line endings: keep what a file already has.
+- Style: tabs, single quotes (`.editorconfig`). All files use LF line endings
+  (`.editorconfig`, `.gitattributes`). Commit formatting changes separately.
 - Commits are small and cover one topic. Stay on the current branch. Commit or
   push only when asked.
 - Before calling a change done: build shared, type check the server, run the
