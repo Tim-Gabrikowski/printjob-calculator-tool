@@ -1,0 +1,259 @@
+# Project guide (for humans and coding agents)
+
+Read this before changing anything. It explains the parts, how they interlock,
+how to add or change things, and the traps that fail silently.
+
+## What this is
+
+A tool to manage 3D print jobs and calculate their cost. A **job** (for a
+recipient) has **buildplates**; each buildplate uses an amount of one or more
+**materials**; physical **spools** of a material are tracked with their weight.
+
+## Layout
+
+| Folder | What it is | Stack |
+|---|---|---|
+| `shared/` | `@printjob/shared`: schemas, types and API contracts used by both ends | TypeScript, zod 4, ESM |
+| `server/` | REST API | Express 5, Sequelize 6, MySQL, CommonJS |
+| `frontend/` | Web UI (English and German) | Angular 22, standalone components, Vitest |
+| `frontend-test/` | Static HTML mockups, not part of any build | |
+
+`server` and `frontend` link `shared` with `"file:../shared"` and import its
+**built output** (`shared/dist`).
+
+```
+shared/src
+  entities/<name>.ts      row, create and update schemas per table
+  entities/composites.ts  response shapes that include relations (JobDetail, ...)
+  api/contracts.ts        EVERY endpoint; the source of truth for the API
+  api/contract.ts         Contract type, helper types, buildPath()
+  api/errors.ts           error response format
+server/src
+  models/                 Sequelize models; associations in models/index.ts
+  routes/                 one router per resource, mounted in routes/index.ts
+  http/                   route() helper, error classes, error handler
+  services/               priceCalculator.ts
+frontend/src/app
+  services/api/           api-client.service.ts, api.service.ts, api-errors.ts
+  components/             UI
+  app.routes.ts           pages
+```
+
+## Setup and commands
+
+Needs Node `^22.22.3 || ^24.15.0 || >=26`, npm >= 11.16 and a MySQL database.
+
+```sh
+(cd shared && npm ci)       # first: the other two depend on it
+(cd server && npm ci)
+(cd frontend && npm ci)
+cp server/.env.dist server/.env   # fill in; set PORT=3055
+```
+
+**Set `PORT=3055`.** The frontend calls `http://localhost:3055`
+(`frontend/src/environments/`), but the server falls back to 3000. Because the
+URL says `localhost`, the UI only reaches the API from the same machine.
+
+| Where | Command | Does |
+|---|---|---|
+| `server/` | `npm run dev` | build shared, run with reload |
+| `server/` | `npm run build && npm start` | production build and run |
+| `server/` | `npx tsc --noEmit -p .` | type check (shared must be built) |
+| `frontend/` | `npm start` / `npm run start-de` | dev server, English / German |
+| `frontend/` | `npm test -- --watch=false` | unit tests |
+| `frontend/` | `npm run build` | production build, both languages |
+| `frontend/` | `npm run localize` | update `src/locale/*.xlf` |
+| `shared/` | `npm run watch` | rebuild on change |
+
+The dev scripts build `shared` **once** at start. While editing it, keep
+`npm run watch` running there, and restart a dev server that does not pick up
+the change. There are no server tests.
+
+## Data and units
+
+```
+Job 1──* Buildplate *──* Material 1──* Spool
+                    (join: buildplateMaterials, with `amount`)
+```
+
+- Money is in **cents** (`centsPerKilo`, `estimatedCost`, all cost fields).
+- `amount` and spool weights are in **grams**, `printTime` is in **minutes**.
+- Ids are UUIDs, except spool ids (integers starting at 1111).
+- Job status: `queued`, `printing`, `done`, `paid` (`shared/src/enums.ts`).
+
+Cost (`server/src/services/priceCalculator.ts`):
+
+```
+plate  = sum(centsPerKilo / 1000 * amount) + printTime * minutePrintCost + plateFixCost
+job    = sum(plate * count) + jobSetupCost + distinct materials * colorFixCost
+```
+
+The factors are stored in `server/config/settings.json` (not in git; defaults
+in `server/src/config.ts`). `job.estimatedCost` is the rounded total, saved
+when a job is opened or updated, so the job list can show an older value.
+Calculated costs can contain fractions of a cent.
+
+## The API contract system
+
+A **contract** describes one endpoint: `method`, `path`, `params`, `query`,
+`body` and `response` (zod schemas). `response: null` means `204 No Content`.
+Server and frontend import the same objects from `contracts`.
+
+```ts
+update: contract({
+	method: 'PATCH',
+	path: '/materials/:id',
+	params: IdParamsSchema,
+	body: MaterialUpdateSchema,
+	response: MaterialSchema,
+}),
+```
+
+```
+component → ApiService → ApiClient ──HTTP──> route() → handler → Sequelize
+```
+
+**Server, `route(router, contract, handler)`** (`server/src/http/route.ts`)
+
+- Parses `params`, `query` and `body`; a mismatch is a `400`.
+- The handler gets typed `{ params, query, body, req, res }`.
+- The handler **returns** plain data or Sequelize instances. They are converted
+  with `toJSON()` and parsed with `response`; a mismatch is a `500`, logged as
+  `... does not match its contract`.
+- Errors are thrown: `NotFoundError('Job')` or `HttpError(status, code, message)`.
+  Async errors reach the error handler by themselves; no `try/catch` needed.
+
+**Frontend, `ApiClient.request(contract, { params, query, body })`**
+
+- Validates the **body** before sending (not params or query).
+- Parses the response, so date strings become `Date` objects.
+- Throws `ApiRequestError` (error status or `NETWORK`),
+  `ApiRequestValidationError` or `ApiResponseValidationError`.
+- Components never use it or `HttpClient` directly; they call `ApiService`.
+- `applyServerErrors(form, error)` can put field errors on a form. No component
+  uses it yet.
+
+Error responses all look like this:
+
+```json
+{ "error": { "code": "VALIDATION_ERROR", "message": "...", "location": "body", "issues": [] } }
+```
+
+Conventions: ids go in the path, updates are `PATCH` with a partial body,
+deletes return `204`.
+
+## How to add an endpoint
+
+The example below (spools of one material) is **not** in the code; it shows
+the steps.
+
+1. Add the contract to its group in `shared/src/api/contracts.ts`:
+   ```ts
+   spools: contract({
+   	method: 'GET',
+   	path: '/materials/:id/spools',
+   	params: IdParamsSchema,
+   	response: z.array(SpoolSchema),
+   }),
+   ```
+2. Build shared (`npm run build` in `shared/`, or have `watch` running).
+3. Add the handler in `server/src/routes/materials.ts`:
+   ```ts
+   route(router, api.spools, async ({ params }) => {
+   	await findMaterial(params.id); // throws NotFoundError
+   	return Spool.findAll({ where: { materialId: params.id } });
+   });
+   ```
+4. Add a method to `frontend/src/app/services/api/api.service.ts`:
+   ```ts
+   getMaterialSpools(id: string): Promise<Spool[]> {
+   	return this.client.request(contracts.materials.spools, { params: { id } });
+   }
+   ```
+5. Call it from a component.
+
+## How to add or change a field
+
+Missing one of these usually gives no compile error.
+
+1. `shared/src/entities/<name>.ts`
+   - the row schema (`<Name>Schema`);
+   - `<Name>UpdateSchema`: add it to `.pick({...})`, or it cannot be changed;
+   - `<Name>CreateSchema`: with `.omit(...)` a new field is **required** unless
+     listed in `.partial()`; with `.pick(...)` (jobs) it is **ignored** unless
+     listed.
+2. Build shared.
+3. `server/src/models/<name>.ts`: the `declare` field, the `init()` entry and
+   the optional keys of the creation attributes. Give new columns a
+   `defaultValue` or `allowNull: true` so existing rows stay valid.
+4. `server/src/routes/<name>s.ts` (plates: `plates.ts`): add it to
+   `save({ fields: [...] })`. **Without this, the update answers 200 but the
+   value is not saved.**
+5. Frontend: form, component and template; then translations.
+
+## How to add a new resource
+
+1. `shared/src/entities/<name>.ts` with row, create and update schemas; export
+   it from `shared/src/index.ts`. Shapes with relations go in `composites.ts`.
+2. A group in `contracts.ts`.
+3. Model in `server/src/models/`; call `initModel` and define associations in
+   `models/index.ts`.
+4. Router in `server/src/routes/`; mount it with `router.use('/', xRouter)` in
+   `routes/index.ts` (contract paths are already complete).
+5. `ApiService` methods, component, and an entry in `app.routes.ts`.
+
+## Traps
+
+- **The database schema changes on every server start.**
+  `sequelize.sync({ alter: true })` adds, changes and **drops** columns to
+  match the models. Removing a model attribute deletes that column and its
+  data. **A rename is a drop plus an add, so the data is lost.** Back up the
+  database and migrate the data before renaming or removing anything.
+- **Unlisted fields vanish.** The response schema silently drops keys it does
+  not contain.
+- **Returned models are only checked at runtime.** Returning the wrong model
+  compiles.
+- **After `create()`, return `x.reload()`.** Otherwise columns without a
+  default are missing and the response check fails with a 500.
+- **Integers:** `z.int()` rejects fractions. Round computed values before
+  putting them in such a field.
+- **Path and query values are strings**; use `z.coerce` for numbers
+  (`SpoolIdParamsSchema`). No endpoint uses `query` yet, so it is untested.
+- **Route order:** all routers share `/`. Register `/materials/stats` before
+  `/materials/:id`.
+- **Never call `res.json()` in a handler**; return the data.
+- **Text inputs give strings.** Convert with `Number()` before sending.
+- **zod:** in `shared/` write `import * as z from 'zod'` (a named import puts
+  ~250 kB of locales into the frontend). In `server/` and `frontend/` import
+  `z` from `@printjob/shared`; do not install zod there.
+- **Relative imports in `shared/` need the `.js` extension.**
+- **Server import aliases:** `@models`, `@/...`, `@db`, `@routes`.
+
+## Dependencies
+
+`.npmrc` in each package blocks unreviewed install scripts
+(`strict-allow-scripts`), git dependencies (`allow-git=none`) and versions
+younger than 7 days (`min-release-age`). See "Dependency security" in
+[README.md](README.md). Check new packages carefully before adding them.
+
+3MF file parsing was removed on purpose and will be handled separately. Do not
+re-add `@polar3d/file-analyzer` without asking.
+
+## Scope notes
+
+Schemas check **structure only** (types, null, optional, enums, id format).
+Business rules (ranges, positive values, hex colors) are planned as a separate
+step; do not add them on the side.
+
+## Working conventions
+
+- Style: tabs, single quotes (`.editorconfig`). Files use mixed CRLF and LF
+  line endings: keep what a file already has.
+- Commits are small and cover one topic. Stay on the current branch. Commit or
+  push only when asked.
+- Before calling a change done: build shared, type check the server, run the
+  frontend tests and build, and exercise the changed endpoint against a
+  running server. Run the `npm` scripts themselves, not only the tools behind
+  them.
+
+Keep this file up to date when the structure or a rule changes.

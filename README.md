@@ -2,6 +2,9 @@
 
 Simple tool to manage PrintJobs and calculate their cost
 
+**Developing?** Read [AGENTS.md](AGENTS.md): structure, setup, how the API
+contracts work, how to add routes and fields, and known traps.
+
 ## Notes
 
 Simple notes for me

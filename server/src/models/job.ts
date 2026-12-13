@@ -37,7 +37,8 @@ export class Job
 	public async calculateCost(): Promise<JobCostCalculation> {
 		let cost = await calculateJobPrice(this);
 		this.costCalculation = cost;
-		this.estimatedCost = cost.totalJobCost;
+		// the column (and contract) hold whole cents; material cost can be fractional
+		this.estimatedCost = Math.round(cost.totalJobCost);
 		await this.save({ fields: ['costCalculation', 'estimatedCost'] });
 		return cost;
 	}

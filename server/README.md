@@ -1,3 +1,3 @@
-# ts-node-example
+# Server
 
-NodeJS express app template with typescript set up ready to go.
+REST API of the printjob calculator. See [../AGENTS.md](../AGENTS.md).
