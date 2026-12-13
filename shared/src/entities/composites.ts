@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import { BuildplateSchema } from './buildplate.js';
-import { BuildplateMaterialSchema } from './buildplateMaterial.js';
+import { BuildplateColorSchema } from './buildplateColor.js';
 import {
 	JobCostCalculationSchema,
 	PlateCostCalculationSchema,
@@ -8,17 +8,11 @@ import {
 import { FilamentColorSchema } from './filamentColor.js';
 import { FilamentTypeSchema } from './filamentType.js';
 import { JobSchema } from './job.js';
-import { MaterialSchema } from './material.js';
 import { SpoolSchema } from './spool.js';
 import { VendorSchema } from './vendor.js';
 
 // Entities together with the associations an endpoint includes. Each shape
 // is explicit, so there are no optional relation fields and no cycles.
-
-/** A material as included through a plate, with its join row. */
-export const PlateMaterialSchema = MaterialSchema.extend({
-	buildplateMaterial: BuildplateMaterialSchema,
-});
 
 /** A color together with what it is a color of. */
 export const FilamentColorDetailSchema = FilamentColorSchema.extend({
@@ -29,11 +23,16 @@ export const SpoolDetailSchema = SpoolSchema.extend({
 	color: FilamentColorDetailSchema,
 });
 
-export const BuildplateWithMaterialsSchema = BuildplateSchema.extend({
-	materials: z.array(PlateMaterialSchema),
+/** A color as included through a plate, with its join row. */
+export const PlateColorSchema = FilamentColorDetailSchema.extend({
+	buildplateColor: BuildplateColorSchema,
 });
 
-export const BuildplateDetailSchema = BuildplateWithMaterialsSchema.extend({
+export const BuildplateWithColorsSchema = BuildplateSchema.extend({
+	colors: z.array(PlateColorSchema),
+});
+
+export const BuildplateDetailSchema = BuildplateWithColorsSchema.extend({
 	job: JobSchema.nullable(),
 	costCalculation: PlateCostCalculationSchema,
 });
@@ -42,7 +41,7 @@ export const JobWithPlatesSchema = JobSchema.extend({
 	buildplates: z.array(BuildplateSchema),
 });
 
-export const JobDetailPlateSchema = BuildplateWithMaterialsSchema.extend({
+export const JobDetailPlateSchema = BuildplateWithColorsSchema.extend({
 	costCalculation: PlateCostCalculationSchema,
 });
 
@@ -62,12 +61,10 @@ export const CatalogVendorSchema = VendorSchema.extend({
 
 export type CatalogVendor = z.output<typeof CatalogVendorSchema>;
 export type CatalogType = CatalogVendor['types'][number];
-export type PlateMaterial = z.output<typeof PlateMaterialSchema>;
 export type FilamentColorDetail = z.output<typeof FilamentColorDetailSchema>;
 export type SpoolDetail = z.output<typeof SpoolDetailSchema>;
-export type BuildplateWithMaterials = z.output<
-	typeof BuildplateWithMaterialsSchema
->;
+export type PlateColor = z.output<typeof PlateColorSchema>;
+export type BuildplateWithColors = z.output<typeof BuildplateWithColorsSchema>;
 export type BuildplateDetail = z.output<typeof BuildplateDetailSchema>;
 export type JobWithPlates = z.output<typeof JobWithPlatesSchema>;
 export type JobDetailPlate = z.output<typeof JobDetailPlateSchema>;

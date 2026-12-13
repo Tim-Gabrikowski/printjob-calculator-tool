@@ -29,50 +29,36 @@
 
 
 	<div id="selectedMaterials">
-		@for (material of selectedMaterials; track material) {
+		@for (color of selectedColors; track color.id) {
 			<div class="material">
-				<mat-icon [style.color]="'#' + material.m.colorHex"
-					>circle</mat-icon
-					>
-					<div class="mat-data">
-						<p class="name">{{ material.m.colorName }}</p>
-						<p class="ventor">
-							{{ material.m.type }} ({{ material.m.vendor }})
-						</p>
-					</div>
-					<input
-						type="number"
-						placeholder="amount"
-						[formControl]="material.f"
-						/>
+				<span class="swatch" [style.background-color]="'#' + color.hex"></span>
+				<div class="mat-data">
+					<p class="name">{{ color.name }}</p>
+					<p class="vendor">{{ color.type }} ({{ color.vendor }})</p>
 				</div>
-			}
-		</div>
+				<input type="number" placeholder="amount" [formControl]="color.f" />
+			</div>
+		}
+	</div>
 
-		<select type="text" id="material" (change)="addMaterial()" [formControl]="materialControl">
-			<option value="" disabled>Select Material to add</option>
-			@for (material of selectableMaterials; track material) {
-				<option
-					[value]="material.id"
-					>
-					{{ material.colorName }} - {{ material.vendor }}
-					{{ material.type }}
-				</option>
-			}
-		</select>
+	<label i18n>Add material</label>
+	<app-color-select
+		#picker
+		[catalog]="catalog"
+		[excludedIds]="selectedIds"
+		(colorIdChange)="addColor($event); $event && picker.clear()"
+	></app-color-select>
 
-		<div class="flex-row">
-			<button class="cancel" type="reset" (click)="onCancel()" i18n>
-			Cancel
-		</button>
-			<button
-				class="create"
-				type="submit"
-				[disabled]="!this.plateForm.valid"
-				primary
-				i18n
-				>
+	<div class="flex-row">
+		<button class="cancel" type="reset" (click)="onCancel()" i18n>Cancel</button>
+		<button
+			class="create"
+			type="submit"
+			[disabled]="!this.plateForm.valid"
+			primary
+			i18n
+		>
 			Save
 		</button>
-		</div>
-	</form>
+	</div>
+</form>

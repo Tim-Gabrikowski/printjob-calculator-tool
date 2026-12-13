@@ -5,10 +5,10 @@ import {
 	BuildplateSchema,
 	BuildplateUpdateSchema,
 } from '../entities/buildplate.js';
-import { MaterialAmountSchema } from '../entities/buildplateMaterial.js';
+import { ColorAmountSchema } from '../entities/buildplateColor.js';
 import {
 	BuildplateDetailSchema,
-	BuildplateWithMaterialsSchema,
+	BuildplateWithColorsSchema,
 	CatalogVendorSchema,
 	JobDetailSchema,
 	JobWithPlatesSchema,
@@ -36,9 +36,9 @@ export const IdParamsSchema = z.object({ id: UuidSchema });
 export const SpoolIdParamsSchema = z.object({
 	id: z.coerce.number().pipe(SpoolIdSchema),
 });
-export const PlateMaterialParamsSchema = z.object({
+export const PlateColorParamsSchema = z.object({
 	id: UuidSchema,
-	materialId: UuidSchema,
+	colorId: UuidSchema,
 });
 
 /** All endpoints of the REST API, shared by server and frontend. */
@@ -113,24 +113,24 @@ export const contracts = {
 			params: IdParamsSchema,
 			response: null,
 		}),
-		addMaterial: contract({
+		addColor: contract({
 			method: 'POST',
-			path: '/plates/:id/materials/:materialId',
-			params: PlateMaterialParamsSchema,
-			body: MaterialAmountSchema,
-			response: BuildplateWithMaterialsSchema,
+			path: '/plates/:id/colors/:colorId',
+			params: PlateColorParamsSchema,
+			body: ColorAmountSchema,
+			response: BuildplateWithColorsSchema,
 		}),
-		updateMaterial: contract({
+		updateColor: contract({
 			method: 'PATCH',
-			path: '/plates/:id/materials/:materialId',
-			params: PlateMaterialParamsSchema,
-			body: MaterialAmountSchema,
-			response: BuildplateWithMaterialsSchema,
+			path: '/plates/:id/colors/:colorId',
+			params: PlateColorParamsSchema,
+			body: ColorAmountSchema,
+			response: BuildplateWithColorsSchema,
 		}),
-		removeMaterial: contract({
+		removeColor: contract({
 			method: 'DELETE',
-			path: '/plates/:id/materials/:materialId',
-			params: PlateMaterialParamsSchema,
+			path: '/plates/:id/colors/:colorId',
+			params: PlateColorParamsSchema,
 			response: null,
 		}),
 	},

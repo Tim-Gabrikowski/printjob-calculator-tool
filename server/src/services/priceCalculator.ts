@@ -2,25 +2,42 @@ import type {
 	JobCostCalculation,
 	PlateCostCalculation,
 } from '@printjob/shared';
-import { Buildplate, BuildplateMaterial, Job, Material } from '@models';
+import { Buildplate, FilamentColor, Job, Spool } from '@models';
+import { colorType } from '@models/includes';
 import { config } from '@/config';
+
+/**
+ * Price of one gram of a color in cents: the average over its spools that have
+ * a price, otherwise the list price of the catalog.
+ */
+function centsPerGram(color: FilamentColor): number {
+	let cents = 0;
+	let grams = 0;
+	for (const spool of color.spools ?? []) {
+		const net = spool.fullWeight - spool.emptyWeight;
+		if (spool.priceCents === null || net <= 0) continue;
+		cents += spool.priceCents;
+		grams += net;
+	}
+	return grams > 0 ? cents / grams : color.type!.centsPerKilo / 1000;
+}
 
 export async function calculateBuildplatePrice(
 	plate: Buildplate
 ): Promise<PlateCostCalculation> {
 	await plate.reload({
 		include: [
-			{ model: Material, as: 'materials' },
+			{
+				model: FilamentColor,
+				as: 'colors',
+				include: [colorType, { model: Spool, as: 'spools' }],
+			},
 			{ model: Job, as: 'job' },
 		],
 	});
 	let matCost = 0;
-	if (plate.materials) {
-		for (let i = 0; i < plate.materials!.length; i++) {
-			const mat = plate.materials![i];
-			matCost +=
-				(mat.centsPerKilo / 1000) * mat.buildplateMaterial!.amount;
-		}
+	for (const color of plate.colors ?? []) {
+		matCost += centsPerGram(color) * color.buildplateColor!.amount;
 	}
 
 	let timeCost = plate.printTime * config.get('costFactors').minutePrintCost;
@@ -45,13 +62,7 @@ export async function calculateJobPrice(
 	job: Job
 ): Promise<JobCostCalculation> {
 	await job.reload({
-		include: [
-			{
-				model: Buildplate,
-				as: 'buildplates',
-				include: [{ model: Material, as: 'materials' }],
-			},
-		],
+		include: [{ model: Buildplate, as: 'buildplates' }],
 	});
 	let jobSetupCost = config.get('costFactors').jobSetupCost;
 	let costPerColor = config.get('costFactors').colorFixCost;
@@ -61,12 +72,12 @@ export async function calculateJobPrice(
 
 	for (let i = 0; i < job.buildplates!.length; i++) {
 		const plate = job.buildplates![i];
-		for (let p = 0; p < plate.materials!.length; p++) {
-			const mat = plate.materials![p];
-			colors.add(mat.id);
-		}
+		// loads the colors of the plate as well
 		let plateCost = await plate.calculateCost();
 		totalPrintCost += plateCost.totalPrintCost;
+		for (const color of plate.colors!) {
+			colors.add(color.id);
+		}
 	}
 
 	let colorsCount = colors.size;

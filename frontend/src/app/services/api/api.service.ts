@@ -4,7 +4,7 @@ import {
 	type Buildplate,
 	type BuildplateCreate,
 	type BuildplateUpdate,
-	type BuildplateWithMaterials,
+	type BuildplateWithColors,
 	type Job,
 	type JobCreate,
 	type JobDetail,
@@ -62,29 +62,29 @@ export class ApiService {
 	deletePlate(id: string): Promise<void> {
 		return this.client.request(contracts.plates.remove, { params: { id } });
 	}
-	assignMaterial(
+	assignColor(
 		plateId: string,
-		materialId: string,
+		colorId: string,
 		amount: number
-	): Promise<BuildplateWithMaterials> {
-		return this.client.request(contracts.plates.addMaterial, {
-			params: { id: plateId, materialId },
+	): Promise<BuildplateWithColors> {
+		return this.client.request(contracts.plates.addColor, {
+			params: { id: plateId, colorId },
 			body: { amount },
 		});
 	}
 	updateAssignment(
 		plateId: string,
-		materialId: string,
+		colorId: string,
 		amount: number
-	): Promise<BuildplateWithMaterials> {
-		return this.client.request(contracts.plates.updateMaterial, {
-			params: { id: plateId, materialId },
+	): Promise<BuildplateWithColors> {
+		return this.client.request(contracts.plates.updateColor, {
+			params: { id: plateId, colorId },
 			body: { amount },
 		});
 	}
-	unassignMaterial(plateId: string, materialId: string): Promise<void> {
-		return this.client.request(contracts.plates.removeMaterial, {
-			params: { id: plateId, materialId },
+	unassignColor(plateId: string, colorId: string): Promise<void> {
+		return this.client.request(contracts.plates.removeColor, {
+			params: { id: plateId, colorId },
 		});
 	}
 

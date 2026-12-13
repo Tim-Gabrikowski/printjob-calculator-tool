@@ -2,10 +2,10 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import type {
 	Buildplate,
-	BuildplateWithMaterials,
+	BuildplateWithColors,
 	JobDetail,
 	JobDetailPlate,
-	PlateMaterial,
+	PlateColor,
 } from '@printjob/shared';
 import { ApiService } from 'src/app/services/api/api.service';
 import { MatIcon } from '@angular/material/icon';
@@ -31,7 +31,7 @@ export class JobDetailComponent implements OnInit {
 	job?: JobDetail;
 
 	editJob: boolean = false;
-	plateEdit: BuildplateWithMaterials | null = null;
+	plateEdit: BuildplateWithColors | null = null;
 	plateEditor: boolean = false;
 
 	async ngOnInit() {
@@ -53,10 +53,10 @@ export class JobDetailComponent implements OnInit {
 		}
 		return sum;
 	}
-	calculateTotalMass(materials: PlateMaterial[] = []): number {
+	calculateTotalMass(colors: PlateColor[] = []): number {
 		let result = 0;
-		for (const m of materials) {
-			result += m.buildplateMaterial.amount;
+		for (const color of colors) {
+			result += color.buildplateColor.amount;
 		}
 		return result;
 	}

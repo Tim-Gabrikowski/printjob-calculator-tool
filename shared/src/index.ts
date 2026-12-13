@@ -12,7 +12,7 @@ export * from './entities/material.js';
 export * from './entities/spool.js';
 export * from './entities/job.js';
 export * from './entities/buildplate.js';
-export * from './entities/buildplateMaterial.js';
+export * from './entities/buildplateColor.js';
 export * from './entities/costCalculation.js';
 export * from './entities/composites.js';
 

@@ -4,7 +4,7 @@ import type {
 } from '@printjob/shared';
 import { DataTypes, Model, type Optional, type Sequelize } from 'sequelize';
 import type { Job } from './job';
-import type { Material } from './material';
+import type { FilamentColor } from './filamentColor';
 import { calculateBuildplatePrice } from '@/services/priceCalculator';
 
 type BuildplateAttributes = BuildplateRow & {
@@ -40,7 +40,7 @@ export class Buildplate
 	declare costCalculation?: PlateCostCalculation;
 
 	// associations, present when included
-	declare materials?: Material[];
+	declare colors?: FilamentColor[];
 	declare job?: Job | null;
 
 	public async calculateCost(): Promise<PlateCostCalculation> {

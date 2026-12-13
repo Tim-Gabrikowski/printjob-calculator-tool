@@ -5,8 +5,9 @@ import {
 	Input,
 	OnChanges,
 	Output,
+	ViewChild,
 } from '@angular/core';
-import { MatSelectModule } from '@angular/material/select';
+import { MatSelect, MatSelectModule } from '@angular/material/select';
 import type { CatalogType, CatalogVendor } from '@printjob/shared';
 
 /**
@@ -23,7 +24,11 @@ import type { CatalogType, CatalogVendor } from '@printjob/shared';
 export class ColorSelectComponent implements OnChanges {
 	@Input() catalog: CatalogVendor[] = [];
 	@Input() colorId: string | null = null;
+	/** Colors that are not offered. */
+	@Input() excludedIds: string[] = [];
 	@Output() colorIdChange = new EventEmitter<string | null>();
+
+	@ViewChild('colorList') private colorList?: MatSelect;
 
 	vendorId: string | null = null;
 	typeId: string | null = null;
@@ -59,7 +64,9 @@ export class ColorSelectComponent implements OnChanges {
 	get colors(): CatalogType['colors'] {
 		const type = this.types.find((t) => t.id === this.typeId);
 		return (type?.colors ?? []).filter(
-			(c) => !c.discontinued || c.id === this.colorId
+			(c) =>
+				c.id === this.colorId ||
+				(!c.discontinued && !this.excludedIds.includes(c.id))
 		);
 	}
 	get selectedHex(): string | null {
@@ -78,5 +85,10 @@ export class ColorSelectComponent implements OnChanges {
 	select(id: string | null) {
 		this.colorId = id;
 		this.colorIdChange.emit(id);
+	}
+	/** Empties the color, keeping vendor and type for the next pick. */
+	clear() {
+		this.colorId = null;
+		if (this.colorList) this.colorList.value = null;
 	}
 }

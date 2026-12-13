@@ -1,5 +1,6 @@
 import type { FilamentColor as FilamentColorAttributes } from '@printjob/shared';
 import { DataTypes, Model, type Optional, type Sequelize } from 'sequelize';
+import type { BuildplateColor } from './buildplateColor';
 import type { FilamentType } from './filamentType';
 import type { Spool } from './spool';
 
@@ -24,6 +25,8 @@ export class FilamentColor
 	// associations, present when included
 	declare type?: FilamentType;
 	declare spools?: Spool[];
+	/** join row, present when included through a buildplate */
+	declare buildplateColor?: BuildplateColor;
 
 	static initModel(sequelize: Sequelize) {
 		FilamentColor.init(

@@ -2,7 +2,7 @@ import sequelize from "@db";
 import { Job } from "./job";
 import { Buildplate } from "./buildplate";
 import { Material } from "./material";
-import { BuildplateMaterial } from "./buildplateMaterial";
+import { BuildplateColor } from './buildplateColor';
 import { Spool } from './spool';
 import { Vendor } from './vendor';
 import { FilamentType } from './filamentType';
@@ -15,22 +15,22 @@ FilamentColor.initModel(sequelize);
 Job.initModel(sequelize);
 Buildplate.initModel(sequelize);
 Material.initModel(sequelize);
-BuildplateMaterial.initModel(sequelize);
+BuildplateColor.initModel(sequelize);
 Spool.initModel(sequelize);
 
 // Define associations
 Job.hasMany(Buildplate, { foreignKey: 'jobId', as: 'buildplates' });
 Buildplate.belongsTo(Job, { foreignKey: 'jobId', as: 'job' });
 
-Buildplate.belongsToMany(Material, {
-	through: BuildplateMaterial,
+Buildplate.belongsToMany(FilamentColor, {
+	through: BuildplateColor,
 	foreignKey: 'buildplateId',
-	otherKey: 'materialId',
-	as: 'materials',
+	otherKey: 'colorId',
+	as: 'colors',
 });
-Material.belongsToMany(Buildplate, {
-	through: BuildplateMaterial,
-	foreignKey: 'materialId',
+FilamentColor.belongsToMany(Buildplate, {
+	through: BuildplateColor,
+	foreignKey: 'colorId',
 	otherKey: 'buildplateId',
 	as: 'buildplates',
 });
@@ -61,7 +61,7 @@ export {
 	Job,
 	Buildplate,
 	Material,
-	BuildplateMaterial,
+	BuildplateColor,
 	Spool,
 	Vendor,
 	FilamentType,

@@ -1,30 +1,30 @@
-import type { BuildplateMaterial as BuildplateMaterialAttributes } from '@printjob/shared';
+import type { BuildplateColor as BuildplateColorAttributes } from '@printjob/shared';
 import { DataTypes, Model, type Optional, type Sequelize } from 'sequelize';
 
-type BuildplateMaterialCreationAttributes = Optional<
-	BuildplateMaterialAttributes,
+type BuildplateColorCreationAttributes = Optional<
+	BuildplateColorAttributes,
 	'amount' | 'createdAt' | 'updatedAt'
 >;
 
-/** Join table of Buildplate <-> Material (composite primary key). */
-export class BuildplateMaterial
-	extends Model<BuildplateMaterialAttributes, BuildplateMaterialCreationAttributes>
-	implements BuildplateMaterialAttributes
+/** Join table of Buildplate <-> FilamentColor (composite primary key). */
+export class BuildplateColor
+	extends Model<BuildplateColorAttributes, BuildplateColorCreationAttributes>
+	implements BuildplateColorAttributes
 {
 	declare buildplateId: string;
-	declare materialId: string;
+	declare colorId: string;
 	declare amount: number;
 	declare createdAt: Date;
 	declare updatedAt: Date;
 
 	static initModel(sequelize: Sequelize) {
-		BuildplateMaterial.init(
+		BuildplateColor.init(
 			{
 				buildplateId: {
 					type: DataTypes.UUID,
 					allowNull: false,
 				},
-				materialId: {
+				colorId: {
 					type: DataTypes.UUID,
 					allowNull: false,
 				},
@@ -36,7 +36,7 @@ export class BuildplateMaterial
 				createdAt: { type: DataTypes.DATE, allowNull: false },
 				updatedAt: { type: DataTypes.DATE, allowNull: false },
 			},
-			{ sequelize, modelName: 'buildplateMaterial' }
+			{ sequelize, modelName: 'buildplateColor' }
 		);
 	}
 }

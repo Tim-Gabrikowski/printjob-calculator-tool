@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { contracts, SpoolForms } from '@printjob/shared';
 import type { Transaction } from 'sequelize';
-import { FilamentColor, FilamentType, Spool, Vendor, sequelize } from '@models';
+import { FilamentColor, FilamentType, Spool, sequelize } from '@models';
+import { colorType } from '@models/includes';
 import { route } from '@/http/route';
 import { HttpError, NotFoundError } from '@/http/errors';
 
@@ -12,13 +13,7 @@ const api = contracts.spools;
 const withColor = {
 	model: FilamentColor,
 	as: 'color',
-	include: [
-		{
-			model: FilamentType,
-			as: 'type',
-			include: [{ model: Vendor, as: 'vendor' }],
-		},
-	],
+	include: [colorType],
 };
 
 async function findSpool(id: number, transaction?: Transaction): Promise<Spool> {

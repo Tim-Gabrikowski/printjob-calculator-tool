@@ -2,16 +2,20 @@ import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import type {
 	Buildplate,
-	BuildplateWithMaterials,
-	Material,
-	PlateMaterial,
+	BuildplateWithColors,
+	CatalogVendor,
+	PlateColor,
 } from '@printjob/shared';
 import { ApiService } from 'src/app/services/api/api.service';
-import { MatIcon } from '@angular/material/icon';
+import { ColorSelectComponent } from '../color-select/color-select.component';
 
-/** A material selected in the editor together with its amount control. */
-interface SelectedMaterial {
-	m: Material;
+/** A color selected in the editor together with its amount control. */
+interface SelectedColor {
+	id: string;
+	name: string;
+	hex: string;
+	type: string;
+	vendor: string;
 	f: FormControl<number | null>;
 }
 
@@ -20,28 +24,23 @@ interface SelectedMaterial {
 	templateUrl: './buildplate-editor.component.html',
 	styleUrls: ['./buildplate-editor.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	imports: [ReactiveFormsModule, MatIcon]
+	imports: [ReactiveFormsModule, ColorSelectComponent]
 })
 export class BuildplateEditorComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();
 	@Output() onSaved: EventEmitter<Buildplate> =
 		new EventEmitter<Buildplate>();
 
-	@Input() plate: BuildplateWithMaterials | null = null;
+	@Input() plate: BuildplateWithColors | null = null;
 	@Input() jobId: string = '';
 
 	newPlate: boolean = true;
 
-	allMaterials: Material[] = [];
-	selectableMaterials: Material[] = [];
-	selectedMaterials: SelectedMaterial[] = [];
+	catalog: CatalogVendor[] = [];
+	selectedColors: SelectedColor[] = [];
+	selectedIds: string[] = [];
 	/** Assignments as loaded, to diff against on save. */
-	buildplateMaterials: PlateMaterial[] = [];
-
-	materialControl = new FormControl<string>('', [Validators.required]);
-	amountControl = new FormControl<number | null>(1, {
-		validators: [Validators.required, Validators.min(1)],
-	});
+	buildplateColors: PlateColor[] = [];
 
 	heading: string = '';
 
@@ -66,8 +65,6 @@ export class BuildplateEditorComponent implements OnInit {
 	});
 
 	async ngOnInit() {
-		this.allMaterials = await this.api.getMaterials();
-
 		if (this.plate) {
 			this.newPlate = false;
 			this.plateForm.setValue({
@@ -77,20 +74,23 @@ export class BuildplateEditorComponent implements OnInit {
 				printed: this.plate.printed,
 				printTime: this.plate.printTime,
 			});
-			this.selectedMaterials = this.plate.materials.map((m) => ({
-				m: m,
-				f: new FormControl<number | null>(m.buildplateMaterial.amount, [
+			this.selectedColors = this.plate.colors.map((c) => ({
+				id: c.id,
+				name: c.name,
+				hex: c.hex,
+				type: c.type.name,
+				vendor: c.type.vendor.name,
+				f: new FormControl<number | null>(c.buildplateColor.amount, [
 					Validators.required,
 					Validators.min(1),
 				]),
 			}));
 			//copy the list to avoid modifying the original
-			this.buildplateMaterials = [...this.plate.materials];
+			this.buildplateColors = [...this.plate.colors];
+			this.selectedIds = this.selectedColors.map((c) => c.id);
 		}
-		this.selectableMaterials = this.allMaterials.filter(
-			(m) => !this.selectedMaterials.find((sm) => sm.m.id === m.id)
-		);
 		this.setHeading();
+		this.catalog = await this.api.getCatalog();
 	}
 
 	setHeading() {
@@ -116,22 +116,22 @@ export class BuildplateEditorComponent implements OnInit {
 				? await this.api.createPlate({ ...fields, jobId: this.jobId })
 				: await this.api.updatePlate(this.plate.id, fields);
 
-		// one action per selected material: amount 0 removes it, otherwise
+		// one action per selected color: amount 0 removes it, otherwise
 		// it is assigned (new) or its amount is updated (changed)
-		for (const selected of this.selectedMaterials) {
-			const original = this.buildplateMaterials.find(
-				(bm) => bm.id === selected.m.id
+		for (const selected of this.selectedColors) {
+			const original = this.buildplateColors.find(
+				(bc) => bc.id === selected.id
 			);
 			const amount = selected.f.value || 1;
 
 			if (selected.f.value === 0) {
 				if (original) {
-					await this.api.unassignMaterial(plate.id, selected.m.id);
+					await this.api.unassignColor(plate.id, selected.id);
 				}
 			} else if (!original) {
-				await this.api.assignMaterial(plate.id, selected.m.id, amount);
-			} else if (original.buildplateMaterial.amount !== selected.f.value) {
-				await this.api.updateAssignment(plate.id, selected.m.id, amount);
+				await this.api.assignColor(plate.id, selected.id, amount);
+			} else if (original.buildplateColor.amount !== selected.f.value) {
+				await this.api.updateAssignment(plate.id, selected.id, amount);
 			}
 		}
 		this.onSaved.emit(plate);
@@ -141,27 +141,21 @@ export class BuildplateEditorComponent implements OnInit {
 	}
 	onReset() {}
 
-	addMaterial() {
-		const material = this.allMaterials.find(
-			(m) => m.id === this.materialControl.value
-		);
-		if (!material) return;
-		this.selectedMaterials.push({
-			m: material,
-			f: new FormControl<number | null>(1),
-		});
-		this.selectableMaterials = this.selectableMaterials.filter(
-			(m) => m.id !== material.id
-		);
-		this.materialControl.setValue('');
-	}
-
-	removeMaterial(mid: string) {
-		this.selectedMaterials = this.selectedMaterials.filter(
-			(m) => m.m.id !== mid
-		);
-		this.selectableMaterials.push(
-			this.allMaterials.find((m) => m.id === mid)!
-		);
+	addColor(colorId: string | null) {
+		for (const vendor of this.catalog) {
+			for (const type of vendor.types) {
+				const color = type.colors.find((c) => c.id === colorId);
+				if (!color) continue;
+				this.selectedColors.push({
+					id: color.id,
+					name: color.name,
+					hex: color.hex,
+					type: type.name,
+					vendor: vendor.name,
+					f: new FormControl<number | null>(1),
+				});
+				this.selectedIds = this.selectedColors.map((c) => c.id);
+			}
+		}
 	}
 }

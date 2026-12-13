@@ -1,13 +1,20 @@
 import { Router } from 'express';
 import { contracts } from '@printjob/shared';
-import { Buildplate, BuildplateMaterial, Job, Material } from '@models';
+import { Buildplate, BuildplateColor, FilamentColor, Job } from '@models';
+import { colorType } from '@models/includes';
 import { route } from '@/http/route';
 import { NotFoundError } from '@/http/errors';
 
 const router: Router = Router();
 const api = contracts.plates;
 
-const withMaterials = { include: [{ model: Material, as: 'materials' }] };
+/** The colors of a plate as in PlateColorSchema. */
+const plateColors = {
+	model: FilamentColor,
+	as: 'colors',
+	include: [colorType],
+};
+const withColors = { include: [plateColors] };
 
 async function findPlate(id: string): Promise<Buildplate> {
 	const plate = await Buildplate.findByPk(id);
@@ -15,14 +22,14 @@ async function findPlate(id: string): Promise<Buildplate> {
 	return plate;
 }
 
-async function findMaterial(id: string): Promise<Material> {
-	const material = await Material.findByPk(id);
-	if (!material) throw new NotFoundError('Material');
-	return material;
+async function findColor(id: string): Promise<FilamentColor> {
+	const color = await FilamentColor.findByPk(id);
+	if (!color) throw new NotFoundError('Color');
+	return color;
 }
 
-function findAssignment(buildplateId: string, materialId: string) {
-	return BuildplateMaterial.findOne({ where: { buildplateId, materialId } });
+function findAssignment(buildplateId: string, colorId: string) {
+	return BuildplateColor.findOne({ where: { buildplateId, colorId } });
 }
 
 // list all buildplates
@@ -32,7 +39,7 @@ route(router, api.list, async () => Buildplate.findAll());
 route(router, api.get, async ({ params }) => {
 	const plate = await Buildplate.findByPk(params.id, {
 		include: [
-			{ model: Material, as: 'materials' },
+			plateColors,
 			{ model: Job, as: 'job' },
 		],
 	});
@@ -69,42 +76,42 @@ route(router, api.remove, async ({ params }) => {
 	await plate.destroy();
 });
 
-// add material to plate (no-op if it is already assigned)
-route(router, api.addMaterial, async ({ params, body }) => {
+// add color to plate (no-op if it is already assigned)
+route(router, api.addColor, async ({ params, body }) => {
 	const plate = await findPlate(params.id);
-	await findMaterial(params.materialId);
+	await findColor(params.colorId);
 
-	const assignment = await findAssignment(params.id, params.materialId);
+	const assignment = await findAssignment(params.id, params.colorId);
 	if (!assignment) {
-		await BuildplateMaterial.create({
+		await BuildplateColor.create({
 			buildplateId: params.id,
-			materialId: params.materialId,
+			colorId: params.colorId,
 			amount: body.amount,
 		});
 	}
-	return plate.reload(withMaterials);
+	return plate.reload(withColors);
 });
 
-// update material amount
-route(router, api.updateMaterial, async ({ params, body }) => {
+// update the amount of a color
+route(router, api.updateColor, async ({ params, body }) => {
 	const plate = await findPlate(params.id);
-	await findMaterial(params.materialId);
+	await findColor(params.colorId);
 
-	const assignment = await findAssignment(params.id, params.materialId);
-	if (!assignment) throw new NotFoundError('Material assignment');
+	const assignment = await findAssignment(params.id, params.colorId);
+	if (!assignment) throw new NotFoundError('Color assignment');
 
 	assignment.amount = body.amount;
 	await assignment.save();
-	return plate.reload(withMaterials);
+	return plate.reload(withColors);
 });
 
-// remove material from plate
-route(router, api.removeMaterial, async ({ params }) => {
+// remove color from plate
+route(router, api.removeColor, async ({ params }) => {
 	await findPlate(params.id);
-	await findMaterial(params.materialId);
+	await findColor(params.colorId);
 
-	const assignment = await findAssignment(params.id, params.materialId);
-	if (!assignment) throw new NotFoundError('Material assignment');
+	const assignment = await findAssignment(params.id, params.colorId);
+	if (!assignment) throw new NotFoundError('Color assignment');
 
 	await assignment.destroy();
 });
