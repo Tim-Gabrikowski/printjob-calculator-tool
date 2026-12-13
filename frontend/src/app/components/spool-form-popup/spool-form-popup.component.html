@@ -1,96 +1,118 @@
 <form
+	class="dialog"
 	[formGroup]="spoolForm"
 	(ngSubmit)="onSubmit()"
 	(click)="$event.stopPropagation()"
 >
-	@if (spool) {
-		<h2 i18n>Edit spool {{ spool.id }}</h2>
-	} @else {
-		<h2 i18n>New spool</h2>
-	}
-
-	<app-color-select
-		[catalog]="catalog"
-		[colorId]="colorId"
-		(colorIdChange)="onColor($event)"
-	></app-color-select>
-
-	<div class="row">
-		<label>
-			<input
-				type="radio"
-				formControlName="form"
-				[value]="forms.SPOOL"
-				(change)="prefill()"
-			/>
-			<span i18n>Spool</span>
-		</label>
-		<label>
-			<input
-				type="radio"
-				formControlName="form"
-				[value]="forms.REFILL"
-				(change)="prefill()"
-			/>
-			<span i18n>Refill</span>
-		</label>
-		<label>
-			<input type="checkbox" formControlName="opened" />
-			<span i18n>Opened</span>
-		</label>
-	</div>
-
-	<div class="row">
-		<label class="field">
-			<span i18n>Empty (g)</span>
-			<input type="number" formControlName="emptyWeight" />
-		</label>
-		<label class="field">
-			<span i18n>Full (g)</span>
-			<input type="number" formControlName="fullWeight" />
-		</label>
-		<label class="field">
-			<span i18n>Current (g)</span>
-			<input type="number" formControlName="currentWeight" />
-		</label>
-	</div>
-
-	<div class="row">
-		<div class="field">
-			<label class="field">
-				<span i18n>Price per spool (€)</span>
-				<input type="number" step="0.01" formControlName="price" />
-			</label>
-			<div class="list-prices">
-				@if (listPrices.normal; as cents) {
-					<button type="button" (click)="usePrice(cents)">
-						<span i18n>Normal</span>
-						{{ cents | centsConverter | currency: 'EUR' }}
-					</button>
-				}
-				@if (listPrices.bulk; as cents) {
-					<button type="button" (click)="usePrice(cents)">
-						<span i18n>Bulk</span>
-						{{ cents | centsConverter | currency: 'EUR' }}
-					</button>
-				}
-			</div>
-		</div>
-		@if (!spool) {
-			<label class="field">
-				<span i18n>Quantity</span>
-				<input type="number" formControlName="quantity" />
-			</label>
+	<div class="dialog-head">
+		@if (spool) {
+			<h2 i18n>Edit spool {{ spool.id }}</h2>
+		} @else {
+			<h2 i18n>New spool</h2>
 		}
+		<button type="button" class="icon-btn" aria-label="Close" i18n-aria-label (click)="onClose.emit()">
+			<mat-icon aria-hidden="true">close</mat-icon>
+		</button>
 	</div>
 
-	<label class="field">
-		<span i18n>Storage location</span>
-		<input type="text" formControlName="location" />
-	</label>
+	<div class="dialog-body">
+		<app-color-select
+			[catalog]="catalog"
+			[colorId]="colorId"
+			(colorIdChange)="onColor($event)"
+		></app-color-select>
 
-	<div class="flex-row">
-		<button type="button" (click)="onClose.emit()" i18n>Cancel</button>
-		<button type="submit" primary [disabled]="!valid || saving" i18n>Save</button>
+		<div class="form-row">
+			<div class="segmented">
+				<label>
+					<input
+						type="radio"
+						formControlName="form"
+						[value]="forms.SPOOL"
+						(change)="prefill()"
+					/>
+					<span i18n>Spool</span>
+				</label>
+				<label>
+					<input
+						type="radio"
+						formControlName="form"
+						[value]="forms.REFILL"
+						(change)="prefill()"
+					/>
+					<span i18n>Refill</span>
+				</label>
+			</div>
+			<label class="field toggle">
+				<input type="checkbox" formControlName="opened" />
+				<span i18n>Opened</span>
+			</label>
+		</div>
+
+		<div class="form-row">
+			<label class="form-field">
+				<span class="label" i18n>Empty (g)</span>
+				<span class="field">
+					<input type="number" formControlName="emptyWeight" />
+				</span>
+			</label>
+			<label class="form-field">
+				<span class="label" i18n>Full (g)</span>
+				<span class="field">
+					<input type="number" formControlName="fullWeight" />
+				</span>
+			</label>
+			<label class="form-field">
+				<span class="label" i18n>Current (g)</span>
+				<span class="field">
+					<input type="number" formControlName="currentWeight" />
+				</span>
+			</label>
+		</div>
+
+		<div class="form-row">
+			<div class="form-field">
+				<label class="form-field">
+					<span class="label" i18n>Price per spool (€)</span>
+					<span class="field">
+						<input type="number" step="0.01" formControlName="price" />
+					</span>
+				</label>
+				<div class="list-prices">
+					@if (listPrices.normal; as cents) {
+						<button type="button" (click)="usePrice(cents)">
+							<span i18n>Normal</span>
+							{{ cents | centsConverter | currency: 'EUR' }}
+						</button>
+					}
+					@if (listPrices.bulk; as cents) {
+						<button type="button" (click)="usePrice(cents)">
+							<span i18n>Bulk</span>
+							{{ cents | centsConverter | currency: 'EUR' }}
+						</button>
+					}
+				</div>
+			</div>
+			@if (!spool) {
+				<label class="form-field">
+					<span class="label" i18n>Quantity</span>
+					<span class="field">
+						<input type="number" formControlName="quantity" />
+					</span>
+				</label>
+			}
+		</div>
+
+		<label class="form-field">
+			<span class="label" i18n>Storage location</span>
+			<span class="field">
+				<input type="text" formControlName="location" />
+			</span>
+		</label>
+	</div>
+
+	<div class="dialog-actions">
+		<button class="btn" type="button" (click)="onClose.emit()" i18n>Cancel</button>
+		<button class="btn" type="submit" primary [disabled]="!valid || saving" i18n>Save</button>
 	</div>
 </form>

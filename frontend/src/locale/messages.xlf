@@ -6,7 +6,7 @@
         <source>Storage location</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">88</context>
+          <context context-type="linenumber">107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8953033926734869941" datatype="html">
@@ -109,7 +109,7 @@
         <source>Full (g)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6076291900172649881" datatype="html">
@@ -194,7 +194,7 @@
         <source>Bulk</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">73</context>
+          <context context-type="linenumber">90</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1097389982787111158" datatype="html">
@@ -250,6 +250,10 @@
           <context context-type="sourcefile">src/app/components/new-job-popup/new-job-popup.component.html</context>
           <context context-type="linenumber">10</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="7931200234920848800" datatype="html">
         <source>Job details</source>
@@ -280,7 +284,7 @@
         <source>Current (g)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4118605762421602340" datatype="html">
@@ -294,7 +298,7 @@
         <source>Spool</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">26</context>
+          <context context-type="linenumber">34</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
@@ -305,14 +309,14 @@
         <source>Edit spool <x id="INTERPOLATION" equiv-text="{{ spool.id }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">7</context>
+          <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4238677993852340715" datatype="html">
         <source>Empty (g)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="424356320420294719" datatype="html">
@@ -326,7 +330,7 @@
         <source>Save</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">94</context>
+          <context context-type="linenumber">116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3843317712823412301" datatype="html">
@@ -400,7 +404,7 @@
         <source>Opened</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">39</context>
+          <context context-type="linenumber">48</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
@@ -555,7 +559,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">93</context>
+          <context context-type="linenumber">115</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2172600915999498614" datatype="html">
@@ -598,14 +602,14 @@
         <source>Normal</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">67</context>
+          <context context-type="linenumber">84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="630720761282304778" datatype="html">
         <source>Refill</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">43</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
@@ -623,7 +627,7 @@
         <source>Price per spool (€)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8894377483833272091" datatype="html">
@@ -644,14 +648,14 @@
         <source>Quantity</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">81</context>
+          <context context-type="linenumber">98</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6812975232688170613" datatype="html">
         <source>New spool</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
-          <context context-type="linenumber">9</context>
+          <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
     </body>

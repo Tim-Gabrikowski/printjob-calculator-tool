@@ -7,6 +7,7 @@ import {
 	Output,
 } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
+import { MatIcon } from '@angular/material/icon';
 import {
 	FormControl,
 	FormGroup,
@@ -41,6 +42,7 @@ const toEuros = (cents: number | null) => (cents === null ? null : cents / 100);
 		ColorSelectComponent,
 		CurrencyPipe,
 		CentsConverter,
+		MatIcon,
 	],
 })
 export class SpoolFormPopupComponent implements OnInit {

@@ -180,7 +180,7 @@
 </div>
 
 @if (editing !== undefined) {
-	<div class="popup" (click)="editing = undefined">
+	<div class="backdrop" (click)="editing = undefined">
 		<app-spool-form-popup
 			[catalog]="catalog"
 			[spool]="editing"
