@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
-import { IMaterial } from '@ctypes/interfaces';
+import type { MaterialWithSpools } from '@printjob/shared';
 import { MatIcon } from '@angular/material/icon';
 import { CurrencyPipe } from '@angular/common';
 import { UuidPipe } from '../../../pipes/uuid/uuid.pipe';
@@ -13,10 +13,10 @@ import { CentsConverter } from '../../../pipes/CentsConverter/centsConverter.pip
 	imports: [MatIcon, CurrencyPipe, UuidPipe, CentsConverter]
 })
 export class MaterialListItemComponent {
-	@Input() material!: IMaterial;
-	@Output() onEdit: EventEmitter<IMaterial> = new EventEmitter<IMaterial>();
-	@Output() onDelete: EventEmitter<IMaterial> = new EventEmitter<IMaterial>();
-	@Output() onSpool: EventEmitter<IMaterial> = new EventEmitter<IMaterial>();
+	@Input() material!: MaterialWithSpools;
+	@Output() onEdit: EventEmitter<MaterialWithSpools> = new EventEmitter<MaterialWithSpools>();
+	@Output() onDelete: EventEmitter<MaterialWithSpools> = new EventEmitter<MaterialWithSpools>();
+	@Output() onSpool: EventEmitter<MaterialWithSpools> = new EventEmitter<MaterialWithSpools>();
 
 	onEditButton(event: any) {
 		event.stopPropagation();

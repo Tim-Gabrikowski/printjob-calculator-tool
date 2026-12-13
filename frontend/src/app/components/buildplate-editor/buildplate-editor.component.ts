@@ -1,8 +1,19 @@
 import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { IBuildplate, IMaterial } from '@ctypes/interfaces';
+import type {
+	Buildplate,
+	BuildplateWithMaterials,
+	Material,
+	PlateMaterial,
+} from '@printjob/shared';
 import { ApiService } from 'src/app/services/api/api.service';
 import { MatIcon } from '@angular/material/icon';
+
+/** A material selected in the editor together with its amount control. */
+interface SelectedMaterial {
+	m: Material;
+	f: FormControl<number | null>;
+}
 
 @Component({
 	selector: 'app-buildplate-editor',
@@ -13,18 +24,19 @@ import { MatIcon } from '@angular/material/icon';
 })
 export class BuildplateEditorComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();
-	@Output() onSaved: EventEmitter<IBuildplate> =
-		new EventEmitter<IBuildplate>();
+	@Output() onSaved: EventEmitter<Buildplate> =
+		new EventEmitter<Buildplate>();
 
-	@Input() plate: IBuildplate | null = null;
+	@Input() plate: BuildplateWithMaterials | null = null;
 	@Input() jobId: string = '';
 
 	newPlate: boolean = true;
 
-	allMaterials: IMaterial[] = [];
-	selectableMaterials: IMaterial[] = [];
-	selectedMaterials: { m: IMaterial; f: FormControl<number | null> }[] = [];
-	buildplateMaterials: IMaterial[] = [];
+	allMaterials: Material[] = [];
+	selectableMaterials: Material[] = [];
+	selectedMaterials: SelectedMaterial[] = [];
+	/** Assignments as loaded, to diff against on save. */
+	buildplateMaterials: PlateMaterial[] = [];
 
 	materialControl = new FormControl<string>('', [Validators.required]);
 	amountControl = new FormControl<number | null>(1, {
@@ -59,23 +71,21 @@ export class BuildplateEditorComponent implements OnInit {
 		if (this.plate) {
 			this.newPlate = false;
 			this.plateForm.setValue({
-				name: this.plate?.name,
-				description: this.plate?.description,
-				count: this.plate?.count,
-				printed: this.plate?.printed,
-				printTime: this.plate?.printTime,
+				name: this.plate.name,
+				description: this.plate.description,
+				count: this.plate.count,
+				printed: this.plate.printed,
+				printTime: this.plate.printTime,
 			});
-			//copy the lists to avoid modifying the original
-			this.selectedMaterials =
-				this.plate.materials?.map((m) => ({
-					m: m,
-					f: new FormControl<number | null>(
-						m.buildplateMaterial?.amount || 1,
-						[Validators.required, Validators.min(1)]
-					),
-				})) || [];
-			this.buildplateMaterials =
-				this.plate.materials?.map((m) => ({ ...m })) || [];
+			this.selectedMaterials = this.plate.materials.map((m) => ({
+				m: m,
+				f: new FormControl<number | null>(m.buildplateMaterial.amount, [
+					Validators.required,
+					Validators.min(1),
+				]),
+			}));
+			//copy the list to avoid modifying the original
+			this.buildplateMaterials = [...this.plate.materials];
 		}
 		this.selectableMaterials = this.allMaterials.filter(
 			(m) => !this.selectedMaterials.find((sm) => sm.m.id === m.id)
@@ -91,57 +101,40 @@ export class BuildplateEditorComponent implements OnInit {
 
 	async onSubmit() {
 		if (!this.plateForm.valid) return;
-		let newPlate = this.plate === null;
 
-		this.plate = {
-			...this.plate,
-			...this.plateForm.value,
+		// text inputs deliver strings once edited; the API expects integers
+		const values = this.plateForm.value;
+		const fields = {
+			name: values.name,
+			description: values.description,
+			count: Number(values.count),
+			printed: Number(values.printed),
+			printTime: Number(values.printTime),
 		};
-		if (newPlate) {
-			this.plate = await this.api.createPlate(this.jobId, this.plate!);
-		} else {
-			this.plate = await this.api.updatePlate(this.plate!);
-		}
+		const plate =
+			this.plate === null
+				? await this.api.createPlate({ ...fields, jobId: this.jobId })
+				: await this.api.updatePlate(this.plate.id, fields);
 
-		// find all materials that are not in the buildplate yet
-		let newMaterials = this.selectedMaterials.filter(
-			(sm) => !this.buildplateMaterials.find((bm) => bm.id === sm.m.id)
-		);
-		for (const material of newMaterials) {
-			if (!material.m.buildplateMaterial) continue;
-			await this.api.assignMaterial(
-				this.plate!.id!,
-				material.m.id!,
-				material.f.value || 1
+		// one action per selected material: amount 0 removes it, otherwise
+		// it is assigned (new) or its amount is updated (changed)
+		for (const selected of this.selectedMaterials) {
+			const original = this.buildplateMaterials.find(
+				(bm) => bm.id === selected.m.id
 			);
-		}
+			const amount = selected.f.value || 1;
 
-		// find all materials that are not selected anymore => amount = 0
-		let removedMaterials = this.selectedMaterials.filter(
-			(sm) => sm.f.value == 0
-		);
-		for (const material of removedMaterials) {
-			if (!material.m.buildplateMaterial) continue;
-			await this.api.unassignMaterial(this.plate!.id!, material.m.id!);
+			if (selected.f.value === 0) {
+				if (original) {
+					await this.api.unassignMaterial(plate.id, selected.m.id);
+				}
+			} else if (!original) {
+				await this.api.assignMaterial(plate.id, selected.m.id, amount);
+			} else if (original.buildplateMaterial.amount !== selected.f.value) {
+				await this.api.updateAssignment(plate.id, selected.m.id, amount);
+			}
 		}
-
-		// find all plates that have a different amount
-		let updatedMaterials = this.selectedMaterials.filter((sm) =>
-			this.buildplateMaterials.find(
-				(bm) =>
-					bm.id === sm.m.id &&
-					bm.buildplateMaterial?.amount !== sm.f.value
-			)
-		);
-		for (const material of updatedMaterials) {
-			if (!material.m.buildplateMaterial) continue;
-			await this.api.updateAssignment(
-				this.plate!.id!,
-				material.m.id!,
-				material.f.value || 1
-			);
-		}
-		this.onSaved.emit(this.plate);
+		this.onSaved.emit(plate);
 	}
 	onCancel() {
 		this.onClose.emit();
@@ -153,16 +146,9 @@ export class BuildplateEditorComponent implements OnInit {
 			(m) => m.id === this.materialControl.value
 		);
 		if (!material) return;
-		material.buildplateMaterial = {
-			buildplateId: this.plate?.id || '',
-			materialId: material.id || '',
-			amount: 1,
-		};
 		this.selectedMaterials.push({
 			m: material,
-			f: new FormControl<number | null>(
-				material.buildplateMaterial.amount
-			),
+			f: new FormControl<number | null>(1),
 		});
 		this.selectableMaterials = this.selectableMaterials.filter(
 			(m) => m.id !== material.id

@@ -1,8 +1,17 @@
 import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
-import { ISpool } from '@ctypes/interfaces';
+import type { Spool } from '@printjob/shared';
 import { ApiService } from 'src/app/services/api/api.service';
 import { MatIcon } from '@angular/material/icon';
+
+/** A spool that has not been saved yet. */
+export interface SpoolDraft {
+	id?: undefined;
+	materialId: string;
+	fullWeight: number;
+	emptyWeight: number;
+	currentWeight: number;
+}
 
 @Component({
 	selector: 'spool-item',
@@ -12,10 +21,10 @@ import { MatIcon } from '@angular/material/icon';
 	imports: [ReactiveFormsModule, MatIcon]
 })
 export class SpoolItemComponent implements OnInit {
-	@Input() spool!: ISpool;
+	@Input() spool!: Spool | SpoolDraft;
 	@Input() isNewSpool: boolean = false;
-	@Output() deleteSpool: EventEmitter<any> = new EventEmitter<any>();
-	@Output() saveSpool: EventEmitter<ISpool> = new EventEmitter<ISpool>();
+	@Output() deleteSpool: EventEmitter<number> = new EventEmitter<number>();
+	@Output() saveSpool: EventEmitter<Spool> = new EventEmitter<Spool>();
 
 	constructor(private apiService: ApiService) {} // Replace 'any' with the actual type of your API service
 
@@ -64,24 +73,27 @@ export class SpoolItemComponent implements OnInit {
 	}
 	async onSave(): Promise<void> {
 		if (!this.isValid()) return;
-		this.spool.emptyWeight = this.emptyWeightControl.value;
-		this.spool.fullWeight = this.fullWeightControl.value;
-		this.spool.currentWeight = this.currentWeightControl.value;
+		// text inputs deliver strings once edited; the API expects integers
+		const weights = {
+			emptyWeight: Number(this.emptyWeightControl.value),
+			fullWeight: Number(this.fullWeightControl.value),
+			currentWeight: Number(this.currentWeightControl.value),
+		};
+		Object.assign(this.spool, weights);
 
 		this.percentage = this.calculatePercentage();
 
-		if (this.isNewSpool) {
-			this.spool = await this.apiService.createSpool(
-				this.spool.materialId,
-				this.spool.fullWeight,
-				this.spool.emptyWeight,
-				this.spool.currentWeight
-			);
-		} else {
-			this.spool = await this.apiService.updateSpool(this.spool);
-		}
+		const id = this.spool.id;
+		const saved =
+			this.isNewSpool || id === undefined
+				? await this.apiService.createSpool({
+						materialId: this.spool.materialId!,
+						...weights,
+				  })
+				: await this.apiService.updateSpool(id, weights);
+		this.spool = saved;
 
-		this.saveSpool.emit(this.spool);
+		this.saveSpool.emit(saved);
 	}
 	isValid(): boolean {
 		return (
@@ -91,7 +103,9 @@ export class SpoolItemComponent implements OnInit {
 		);
 	}
 	async onDelete(): Promise<void> {
-		await this.apiService.deleteSpool(this.spool.id!);
-		this.deleteSpool.emit(this.spool.id);
+		const id = this.spool.id;
+		if (id === undefined) return;
+		await this.apiService.deleteSpool(id);
+		this.deleteSpool.emit(id);
 	}
 }

@@ -59,19 +59,19 @@
 						<div class="costRow">
 							<p class="units" i18n>
 					{{
-						$safeNavigationMigration(plate.costCalculation?.plateFixCost)
+						plate.costCalculation.plateFixCost
 							| centsConverter
 							| currency : "EUR"
 					}}
 					(fix) +
 					{{
-						$safeNavigationMigration(plate.costCalculation?.materialCost)
+						plate.costCalculation.materialCost
 							| centsConverter
 							| currency : "EUR"
 					}}
 					(material) +
 					{{
-						$safeNavigationMigration(plate.costCalculation?.timeCost)
+						plate.costCalculation.timeCost
 							| centsConverter
 							| currency : "EUR"
 					}}
@@ -79,7 +79,7 @@
 				</p>
 							<p class="total">
 								{{
-								$safeNavigationMigration(plate.costCalculation?.totalPlateCost)
+								plate.costCalculation.totalPlateCost
 								| centsConverter
 								| currency : "EUR"
 								}}
@@ -94,14 +94,14 @@
 					<p class="units">
 						1 x
 						{{
-						$safeNavigationMigration(job?.costCalculation?.jobSetupCost)
+						job?.costCalculation.jobSetupCost
 						| centsConverter
 						| currency : "EUR"
 						}}
 					</p>
 					<p class="total">
 						{{
-						$safeNavigationMigration(job?.costCalculation?.jobSetupCost)
+						job?.costCalculation.jobSetupCost
 						| centsConverter
 						| currency : "EUR"
 						}}
@@ -110,16 +110,16 @@
 				<div class="costRow">
 					<p class="label" i18n>Color supply</p>
 					<p class="units">
-						{{ job?.costCalculation?.colorsCount }} x
+						{{ job?.costCalculation.colorsCount }} x
 						{{
-						$safeNavigationMigration(job?.costCalculation?.costPerColor)
+						job?.costCalculation.costPerColor
 						| centsConverter
 						| currency : "EUR"
 						}}
 					</p>
 					<p class="total">
 						{{
-						$safeNavigationMigration(job?.costCalculation?.colorCostTotal)
+						job?.costCalculation.colorCostTotal
 						| centsConverter
 						| currency : "EUR"
 						}}
@@ -129,7 +129,7 @@
 					<p class="label" i18n>Total Setup Cost:</p>
 					<p class="total">
 						{{
-						$safeNavigationMigration(job?.costCalculation?.setupCostTotal)
+						job?.costCalculation.setupCostTotal
 						| centsConverter
 						| currency : "EUR"
 						}}
@@ -141,16 +141,16 @@
 					<div class="costRow">
 						<p class="label">{{ plate.name }}</p>
 						<p class="units">
-							{{ plate.costCalculation?.printAmount }} x
+							{{ plate.costCalculation.printAmount }} x
 							{{
-							$safeNavigationMigration(plate.costCalculation?.totalPlateCost)
+							plate.costCalculation.totalPlateCost
 							| centsConverter
 							| currency : "EUR"
 							}}
 						</p>
 						<p class="total">
 							{{
-							$safeNavigationMigration(plate.costCalculation?.totalPrintCost)
+							plate.costCalculation.totalPrintCost
 							| centsConverter
 							| currency : "EUR"
 							}}
@@ -161,7 +161,7 @@
 					<p class="label" i18n>Total Print Cost:</p>
 					<p class="total">
 						{{
-						$safeNavigationMigration(job?.costCalculation?.printCostTotal)
+						job?.costCalculation.printCostTotal
 						| centsConverter
 						| currency : "EUR"
 						}}
@@ -171,7 +171,7 @@
 					<p class="label" i18n>Total Job Cost:</p>
 					<p class="total">
 						{{
-						$safeNavigationMigration(job?.costCalculation?.totalJobCost)
+						job?.costCalculation.totalJobCost
 						| centsConverter
 						| currency : "EUR"
 						}}
@@ -198,7 +198,7 @@
 						>
 						<app-buildplate-editor
 							[plate]="this.plateEdit"
-							[jobId]="this.job!.id!"
+							[jobId]="job.id"
 							(onClose)="closePlateEditor()"
 							(onSaved)="onPlateEditorSave($event)"
 						></app-buildplate-editor>

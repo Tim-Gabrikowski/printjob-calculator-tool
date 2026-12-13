@@ -25,10 +25,10 @@ export class NewJobPopupComponent {
 	});
 
 	async onSubmit() {
-		let job = await this.api.createJob(
-			this.jobForm.value.name,
-			this.jobForm.value.recipient
-		);
+		let job = await this.api.createJob({
+			name: this.jobForm.value.name,
+			recipient: this.jobForm.value.recipient,
+		});
 		this.router.navigate(['job/' + job.id]);
 	}
 	onCancel() {

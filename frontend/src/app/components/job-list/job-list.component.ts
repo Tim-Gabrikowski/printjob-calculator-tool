@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
-import { IJob } from '@ctypes/interfaces';
+import type { JobWithPlates } from '@printjob/shared';
 import { ApiService } from 'src/app/services/api/api.service';
 import { JobListItemComponent } from './job-list-item/job-list-item.component';
 import { NewJobPopupComponent } from '../new-job-popup/new-job-popup.component';
@@ -15,7 +15,7 @@ import { NewJobPopupComponent } from '../new-job-popup/new-job-popup.component';
 export class JobListComponent implements OnInit {
 	constructor(private api: ApiService, private router: Router) {}
 
-	jobs: IJob[] = [];
+	jobs: JobWithPlates[] = [];
 
 	newJob: boolean = false;
 
@@ -23,7 +23,7 @@ export class JobListComponent implements OnInit {
 		this.jobs = await this.api.getJobList();
 	}
 
-	onJobListEvent(job: IJob) {
+	onJobListEvent(job: JobWithPlates) {
 		this.router.navigate(['job/' + job.id]);
 	}
 	onNewButton() {

@@ -2,12 +2,8 @@
 <td>{{ job.name }}</td>
 <td>{{ job.recipient }}</td>
 <td>{{ job.status }}</td>
-<td>{{ job.buildplates?.length || "-" }}</td>
+<td>{{ job.buildplates.length || "-" }}</td>
 <td>
-	{{
-		job.costCalculation?.totalJobCost || job.estimatedCost
-			| centsConverter
-			| currency : "EUR"
-	}}
+	{{ job.estimatedCost | centsConverter | currency : "EUR" }}
 </td>
 <td></td>

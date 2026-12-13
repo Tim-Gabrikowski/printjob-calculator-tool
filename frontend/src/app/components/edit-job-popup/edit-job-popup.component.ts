@@ -1,8 +1,12 @@
 import { Component, EventEmitter, Output, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { JobStates } from '@ctypes/enums';
-import { IJob } from '@ctypes/interfaces';
+import {
+	JobStateSchema,
+	JobStates,
+	type Job,
+	type JobDetail,
+} from '@printjob/shared';
 import { ApiService } from 'src/app/services/api/api.service';
 
 @Component({
@@ -14,10 +18,10 @@ import { ApiService } from 'src/app/services/api/api.service';
 })
 export class EditJobPopupComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();
-	@Output() onSaved: EventEmitter<IJob> = new EventEmitter<IJob>();
-	@Input() job?: IJob;
+	@Output() onSaved: EventEmitter<JobDetail> = new EventEmitter<JobDetail>();
+	@Input() job?: Job;
 
-	stateOptions: string[] = Object.values(JobStates);
+	stateOptions: readonly JobStates[] = JobStateSchema.options;
 
 	constructor(private api: ApiService) {}
 
@@ -42,14 +46,15 @@ export class EditJobPopupComponent implements OnInit {
 	}
 
 	async onSubmit() {
-		if (!this.jobForm.valid) return;
+		if (!this.jobForm.valid || !this.job) return;
 
-		this.job!.name = this.jobForm.value.name;
-		this.job!.recipient = this.jobForm.value.recipient;
-		this.job!.status = this.jobForm.value.status;
-
-		this.job = await this.api.updateJob(this.job!);
-		this.onSaved.emit(this.job);
+		const { name, recipient, status } = this.jobForm.value;
+		const updated = await this.api.updateJob(this.job.id, {
+			name,
+			recipient,
+			status,
+		});
+		this.onSaved.emit(updated);
 	}
 	onCancel() {
 		this.onClose.emit();

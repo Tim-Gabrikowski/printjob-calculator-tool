@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
-import { IJob, IMaterial } from '@ctypes/interfaces';
+import type { Material, MaterialWithSpools } from '@printjob/shared';
 import { ApiService } from 'src/app/services/api/api.service';
 import { MaterialListItemComponent } from './material-list-item/material-list-item.component';
 import { NewMaterialPopupComponent } from '../new-material-popup/new-material-popup.component';
@@ -20,17 +20,17 @@ export class MaterialListComponent {
 		private router: Router,
 	) {}
 
-	materials: IMaterial[] = [];
+	materials: MaterialWithSpools[] = [];
 
 	newMaterial: boolean = false;
-	editMaterial: IMaterial | null = null;
-	spoolMaterial: IMaterial | null = null;
+	editMaterial: Material | null = null;
+	spoolMaterial: MaterialWithSpools | null = null;
 
 	async ngOnInit(): Promise<void> {
 		await this.loadMaterials();
 	}
 
-	onListEvent(mat: IMaterial) {
+	onListEvent(mat: Material) {
 		this.router.navigate(['material/' + mat.id]);
 	}
 	async loadMaterials() {
@@ -39,14 +39,14 @@ export class MaterialListComponent {
 	onNewButton() {
 		this.newMaterial = true;
 	}
-	onEditMaterial(mat: IMaterial) {
+	onEditMaterial(mat: Material) {
 		this.editMaterial = mat;
 	}
-	onSpoolMaterial(mat: IMaterial) {
+	onSpoolMaterial(mat: MaterialWithSpools) {
 		this.spoolMaterial = mat;
 	}
-	async onDeleteMaterial(mat: IMaterial) {
-		await this.api.deleteMaterial(mat.id!);
+	async onDeleteMaterial(mat: Material) {
+		await this.api.deleteMaterial(mat.id);
 		this.materials = this.materials.filter((m) => m.id !== mat.id);
 	}
 	onCloseEditPopup() {

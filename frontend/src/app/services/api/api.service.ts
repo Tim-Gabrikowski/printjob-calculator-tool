@@ -1,151 +1,131 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { environment } from 'src/environments/environment';
-import { IBuildplate, IJob, IMaterial, ISpool } from '@ctypes/interfaces';
-import { last, lastValueFrom } from 'rxjs';
+import { inject, Injectable } from '@angular/core';
+import {
+	contracts,
+	type Buildplate,
+	type BuildplateCreate,
+	type BuildplateUpdate,
+	type BuildplateWithMaterials,
+	type Job,
+	type JobCreate,
+	type JobDetail,
+	type JobUpdate,
+	type JobWithPlates,
+	type Material,
+	type MaterialCreate,
+	type MaterialUpdate,
+	type MaterialWithSpools,
+	type Spool,
+	type SpoolCreate,
+	type SpoolUpdate,
+	type SpoolWithMaterial,
+} from '@printjob/shared';
+import { ApiClient } from './api-client.service';
 
+/**
+ * Thin, typed facade over the REST API. All requests and responses are
+ * validated against the shared contracts by ApiClient; failures reject
+ * with the error classes from ./api-errors.
+ */
 @Injectable({
 	providedIn: 'root',
 })
 export class ApiService {
-	constructor(private http: HttpClient) {}
+	private readonly client = inject(ApiClient);
 
-	apiUrl = environment.apiUrl;
+	// jobs
+	getJobList(): Promise<JobWithPlates[]> {
+		return this.client.request(contracts.jobs.list);
+	}
+	getJob(id: string): Promise<JobDetail> {
+		return this.client.request(contracts.jobs.get, { params: { id } });
+	}
+	createJob(job: JobCreate): Promise<Job> {
+		return this.client.request(contracts.jobs.create, { body: job });
+	}
+	updateJob(id: string, patch: JobUpdate): Promise<JobDetail> {
+		return this.client.request(contracts.jobs.update, {
+			params: { id },
+			body: patch,
+		});
+	}
 
-	getJobList(): Promise<IJob[]> {
-		return lastValueFrom(this.http.get<IJob[]>(this.apiUrl + '/jobs'));
+	// plates
+	createPlate(plate: BuildplateCreate): Promise<Buildplate> {
+		return this.client.request(contracts.plates.create, { body: plate });
 	}
-	getJob(uuid: string): Promise<IJob> {
-		return lastValueFrom(
-			this.http.get<IJob>(this.apiUrl + '/jobs/' + uuid)
-		);
+	updatePlate(id: string, patch: BuildplateUpdate): Promise<Buildplate> {
+		return this.client.request(contracts.plates.update, {
+			params: { id },
+			body: patch,
+		});
 	}
-	createJob(name: string, recipient: string): Promise<IJob> {
-		return lastValueFrom(
-			this.http.post<IJob>(this.apiUrl + '/jobs', {
-				name,
-				recipient,
-			})
-		);
+	deletePlate(id: string): Promise<void> {
+		return this.client.request(contracts.plates.remove, { params: { id } });
 	}
-	updateJob(job: IJob): Promise<IJob> {
-		return lastValueFrom(
-			this.http.put<IJob>(this.apiUrl + '/jobs', {
-				id: job.id,
-				name: job.name,
-				recipient: job.recipient,
-				status: job.status,
-			})
-		);
-	}
-	createPlate(jobId: string, plate: IBuildplate): Promise<IBuildplate> {
-		return lastValueFrom(
-			this.http.post<IBuildplate>(this.apiUrl + '/plates', {
-				name: plate.name,
-				description: plate.description,
-				count: plate.count,
-				printed: plate.printed,
-				printTime: plate.printTime,
-				jobId: jobId,
-			})
-		);
-	}
-	updatePlate(plate: IBuildplate): Promise<IBuildplate> {
-		return lastValueFrom(
-			this.http.put<IBuildplate>(this.apiUrl + '/plates', plate)
-		);
-	}
-	deletePlate(plate: IBuildplate): Promise<any> {
-		return lastValueFrom(this.http.delete(this.apiUrl + '/plates/' + plate!.id!));
-
-	}
-	getMaterials(): Promise<IMaterial[]> {
-		return lastValueFrom(
-			this.http.get<IMaterial[]>(this.apiUrl + '/materials')
-		);
-	}
-	createMaterial(mat: IMaterial): Promise<IMaterial> {
-		return lastValueFrom(
-			this.http.post<IMaterial>(this.apiUrl + '/materials', mat)
-		);
-	}
-	updateMaterial(mat: IMaterial): Promise<IMaterial> {
-		return lastValueFrom(
-			this.http.put<IMaterial>(this.apiUrl + '/materials', mat)
-		);
-	}
-	deleteMaterial(uuid: string) {
-		return lastValueFrom(
-			this.http.delete(this.apiUrl + '/materials/' + uuid)
-		);
-	}
-	assignMaterial(plateId: string, materialId: string, amount: number) {
-		return lastValueFrom(
-			this.http.post(
-				this.apiUrl +
-					'/plates/' +
-					plateId +
-					'/material/' +
-					materialId +
-					'?amount=' +
-					amount,
-				{}
-			)
-		);
-	}
-	unassignMaterial(plateId: string, materialId: string) {
-		return lastValueFrom(
-			this.http.delete(
-				this.apiUrl + '/plates/' + plateId + '/material/' + materialId,
-				{}
-			)
-		);
-	}
-	updateAssignment(plateId: string, materialId: string, amount: number) {
-		return lastValueFrom(
-			this.http.put(
-				this.apiUrl +
-					'/plates/' +
-					plateId +
-					'/material/' +
-					materialId +
-					'?amount=' +
-					amount,
-				{}
-			)
-		);
-	}
-	getSpools(): Promise<ISpool[]> {
-		return lastValueFrom(this.http.get<ISpool[]>(this.apiUrl + '/spools'));
-	}
-	getSpool(id: number): Promise<ISpool> {
-		return lastValueFrom(
-			this.http.get<ISpool>(this.apiUrl + '/spools/' + id)
-		);
-	}
-	createSpool(
+	assignMaterial(
+		plateId: string,
 		materialId: string,
-		fullWeight: number,
-		emptyWeight: number,
-		currentWeight: number
-	): Promise<ISpool> {
-		return lastValueFrom(
-			this.http.post<ISpool>(this.apiUrl + '/spools', {
-				materialId,
-				fullWeight,
-				emptyWeight,
-				currentWeight,
-			})
-		);
+		amount: number
+	): Promise<BuildplateWithMaterials> {
+		return this.client.request(contracts.plates.addMaterial, {
+			params: { id: plateId, materialId },
+			body: { amount },
+		});
 	}
-	updateSpool(spool: ISpool): Promise<ISpool> {
-		return lastValueFrom(
-			this.http.put<ISpool>(this.apiUrl + '/spools', spool)
-		);
+	updateAssignment(
+		plateId: string,
+		materialId: string,
+		amount: number
+	): Promise<BuildplateWithMaterials> {
+		return this.client.request(contracts.plates.updateMaterial, {
+			params: { id: plateId, materialId },
+			body: { amount },
+		});
+	}
+	unassignMaterial(plateId: string, materialId: string): Promise<void> {
+		return this.client.request(contracts.plates.removeMaterial, {
+			params: { id: plateId, materialId },
+		});
+	}
+
+	// materials
+	getMaterials(): Promise<MaterialWithSpools[]> {
+		return this.client.request(contracts.materials.list);
+	}
+	createMaterial(material: MaterialCreate): Promise<Material> {
+		return this.client.request(contracts.materials.create, {
+			body: material,
+		});
+	}
+	updateMaterial(id: string, patch: MaterialUpdate): Promise<Material> {
+		return this.client.request(contracts.materials.update, {
+			params: { id },
+			body: patch,
+		});
+	}
+	deleteMaterial(id: string): Promise<void> {
+		return this.client.request(contracts.materials.remove, {
+			params: { id },
+		});
+	}
+
+	// spools
+	getSpools(): Promise<SpoolWithMaterial[]> {
+		return this.client.request(contracts.spools.list);
+	}
+	getSpool(id: number): Promise<SpoolWithMaterial> {
+		return this.client.request(contracts.spools.get, { params: { id } });
+	}
+	createSpool(spool: SpoolCreate): Promise<Spool> {
+		return this.client.request(contracts.spools.create, { body: spool });
+	}
+	updateSpool(id: number, patch: SpoolUpdate): Promise<Spool> {
+		return this.client.request(contracts.spools.update, {
+			params: { id },
+			body: patch,
+		});
 	}
 	deleteSpool(id: number): Promise<void> {
-		return lastValueFrom(
-			this.http.delete<void>(this.apiUrl + '/spools/' + id)
-		);
+		return this.client.request(contracts.spools.remove, { params: { id } });
 	}
 }

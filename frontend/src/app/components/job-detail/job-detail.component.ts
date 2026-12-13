@@ -1,6 +1,12 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IBuildplate, IJob, IMaterial } from '@ctypes/interfaces';
+import type {
+	Buildplate,
+	BuildplateWithMaterials,
+	JobDetail,
+	JobDetailPlate,
+	PlateMaterial,
+} from '@printjob/shared';
 import { ApiService } from 'src/app/services/api/api.service';
 import { MatIcon } from '@angular/material/icon';
 import { EditJobPopupComponent } from '../edit-job-popup/edit-job-popup.component';
@@ -22,10 +28,10 @@ export class JobDetailComponent implements OnInit {
 		private router: Router
 	) {}
 
-	job?: IJob;
+	job?: JobDetail;
 
 	editJob: boolean = false;
-	plateEdit: IBuildplate | null = null;
+	plateEdit: BuildplateWithMaterials | null = null;
 	plateEditor: boolean = false;
 
 	async ngOnInit() {
@@ -42,19 +48,15 @@ export class JobDetailComponent implements OnInit {
 	getPrintCount(): number {
 		let sum = 0;
 
-		for (let i = 0; i < this.job!.buildplates!.length; i++) {
-			const element = this.job!.buildplates![i];
-			sum += element!.count;
+		for (const plate of this.job?.buildplates ?? []) {
+			sum += plate.count;
 		}
 		return sum;
 	}
-	calculateTotalMass(materials: IMaterial[] = []): number {
+	calculateTotalMass(materials: PlateMaterial[] = []): number {
 		let result = 0;
-		for (let i = 0; i < materials.length; i++) {
-			const m = materials[i];
-			if (m.buildplateMaterial) {
-				result += m.buildplateMaterial.amount;
-			}
+		for (const m of materials) {
+			result += m.buildplateMaterial.amount;
 		}
 		return result;
 	}
@@ -65,28 +67,26 @@ export class JobDetailComponent implements OnInit {
 	onCloseEditor() {
 		this.editJob = false;
 	}
-	onSavedEditor(nj: IJob) {
-		this.job!.name = nj.name;
-		this.job!.recipient = nj.recipient;
-		this.job!.status = nj.status;
+	onSavedEditor(updated: JobDetail) {
+		this.job = updated;
 		this.editJob = false;
 	}
-	editPlate(plate: IBuildplate | undefined) {
+	editPlate(plate: JobDetailPlate | undefined) {
 		this.plateEdit = plate ? plate : null;
 		this.plateEditor = true;
 	}
-	async deletePlate(plate: IBuildplate) {
-		await this.api.deletePlate(plate);
-		this.job = await this.api.getJob(this.job!.id!);
+	async deletePlate(plate: JobDetailPlate) {
+		await this.api.deletePlate(plate.id);
+		this.job = await this.api.getJob(this.job!.id);
 	}
 	closePlateEditor() {
 		this.plateEdit = null;
 		this.plateEditor = false;
 	}
-	async onPlateEditorSave(pl: IBuildplate) {
+	async onPlateEditorSave(_plate: Buildplate) {
 		this.plateEditor = false;
 		this.plateEdit = null;
-		this.job! = await this.api.getJob(this.job!.id!);
+		this.job = await this.api.getJob(this.job!.id);
 	}
 	addPlate() {
 		this.editPlate(undefined);

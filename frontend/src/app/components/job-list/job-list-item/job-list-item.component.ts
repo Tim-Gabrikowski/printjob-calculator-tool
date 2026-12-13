@@ -6,7 +6,7 @@ import {
   HostListener,
   ChangeDetectionStrategy
 } from '@angular/core';
-import { IJob } from '@ctypes/interfaces';
+import type { JobWithPlates } from '@printjob/shared';
 import { CurrencyPipe } from '@angular/common';
 import { UuidPipe } from '../../../pipes/uuid/uuid.pipe';
 import { CentsConverter } from '../../../pipes/CentsConverter/centsConverter.pipe';
@@ -19,5 +19,5 @@ import { CentsConverter } from '../../../pipes/CentsConverter/centsConverter.pip
 	imports: [CurrencyPipe, UuidPipe, CentsConverter]
 })
 export class JobListItemComponent {
-	@Input() job!: IJob;
+	@Input() job!: JobWithPlates;
 }

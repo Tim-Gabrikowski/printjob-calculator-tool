@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { IMaterial } from '@ctypes/interfaces';
+import type { Material } from '@printjob/shared';
 import { ApiService } from 'src/app/services/api/api.service';
 
 @Component({
@@ -14,7 +14,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 export class EditMaterialPopupComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();
 	@Output() onSaved: EventEmitter<any> = new EventEmitter<any>();
-	@Input() material!: IMaterial;
+	@Input() material!: Material;
 
 	constructor(private api: ApiService) {}
 
@@ -54,8 +54,7 @@ export class EditMaterialPopupComponent implements OnInit {
 	}
 
 	async onSubmit() {
-		let mat = await this.api.updateMaterial({
-			id: this.material.id!,
+		await this.api.updateMaterial(this.material.id, {
 			vendor: this.materialForm.value.vendor!,
 			type: this.materialForm.value.type!,
 			colorName: this.materialForm.value.color!,
@@ -72,7 +71,7 @@ export class EditMaterialPopupComponent implements OnInit {
 	}
 	onReset() {}
 	async onDelete() {
-		await this.api.deleteMaterial(this.material.id!);
+		await this.api.deleteMaterial(this.material.id);
 		this.onSaved.emit();
 	}
 }
