@@ -8,8 +8,8 @@ describe('EditJobPopupComponent', () => {
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			declarations: [EditJobPopupComponent],
-		});
+	imports: [EditJobPopupComponent],
+});
 		fixture = TestBed.createComponent(EditJobPopupComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();

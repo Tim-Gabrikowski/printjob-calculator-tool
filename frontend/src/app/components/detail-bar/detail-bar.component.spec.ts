@@ -8,8 +8,8 @@ describe('DetailBarComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [DetailBarComponent]
-    });
+	imports: [DetailBarComponent]
+});
     fixture = TestBed.createComponent(DetailBarComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

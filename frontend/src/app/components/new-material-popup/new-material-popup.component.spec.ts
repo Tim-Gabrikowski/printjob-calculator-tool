@@ -8,8 +8,8 @@ describe('NewMaterialPopupComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [NewMaterialPopupComponent]
-    });
+	imports: [NewMaterialPopupComponent]
+});
     fixture = TestBed.createComponent(NewMaterialPopupComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

@@ -8,8 +8,8 @@ describe('SpoolPopupComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [SpoolPopupComponent]
-    });
+	imports: [SpoolPopupComponent]
+});
     fixture = TestBed.createComponent(SpoolPopupComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

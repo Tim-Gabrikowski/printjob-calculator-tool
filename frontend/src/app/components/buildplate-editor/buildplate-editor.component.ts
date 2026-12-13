@@ -1,14 +1,15 @@
 import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { IBuildplate, IMaterial } from '@ctypes/interfaces';
 import { ApiService } from 'src/app/services/api/api.service';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
 	selector: 'app-buildplate-editor',
 	templateUrl: './buildplate-editor.component.html',
 	styleUrls: ['./buildplate-editor.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	imports: [ReactiveFormsModule, MatIcon]
 })
 export class BuildplateEditorComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();

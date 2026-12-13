@@ -2,13 +2,18 @@ import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IBuildplate, IJob, IMaterial } from '@ctypes/interfaces';
 import { ApiService } from 'src/app/services/api/api.service';
+import { MatIcon } from '@angular/material/icon';
+import { EditJobPopupComponent } from '../edit-job-popup/edit-job-popup.component';
+import { BuildplateEditorComponent } from '../buildplate-editor/buildplate-editor.component';
+import { CurrencyPipe } from '@angular/common';
+import { CentsConverter } from '../../pipes/CentsConverter/centsConverter.pipe';
 
 @Component({
 	selector: 'app-job-detail',
 	templateUrl: './job-detail.component.html',
 	styleUrls: ['./job-detail.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	imports: [MatIcon, EditJobPopupComponent, BuildplateEditorComponent, CurrencyPipe, CentsConverter]
 })
 export class JobDetailComponent implements OnInit {
 	constructor(

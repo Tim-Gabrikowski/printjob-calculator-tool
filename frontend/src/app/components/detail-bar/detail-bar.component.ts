@@ -4,8 +4,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 	selector: 'app-detail-bar',
 	templateUrl: './detail-bar.component.html',
 	styleUrls: ['./detail-bar.component.css'],
-	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	changeDetection: ChangeDetectionStrategy.Eager
 })
 export class DetailBarComponent {
 

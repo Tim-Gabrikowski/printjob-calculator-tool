@@ -8,8 +8,8 @@ describe('HeaderBarComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [HeaderBarComponent]
-    });
+	imports: [HeaderBarComponent]
+});
     fixture = TestBed.createComponent(HeaderBarComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

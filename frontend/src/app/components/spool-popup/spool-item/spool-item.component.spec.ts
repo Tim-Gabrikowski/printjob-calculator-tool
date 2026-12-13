@@ -8,8 +8,8 @@ describe('SpoolItemComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [SpoolItemComponent]
-    });
+	imports: [SpoolItemComponent]
+});
     fixture = TestBed.createComponent(SpoolItemComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

@@ -1,14 +1,15 @@
 import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
+import { FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ISpool } from '@ctypes/interfaces';
 import { ApiService } from 'src/app/services/api/api.service';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
 	selector: 'spool-item',
 	templateUrl: './spool-item.component.html',
 	styleUrls: ['./spool-item.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	imports: [ReactiveFormsModule, MatIcon]
 })
 export class SpoolItemComponent implements OnInit {
 	@Input() spool!: ISpool;

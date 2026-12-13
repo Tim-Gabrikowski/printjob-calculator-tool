@@ -1,12 +1,16 @@
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { IMaterial } from '@ctypes/interfaces';
+import { MatIcon } from '@angular/material/icon';
+import { CurrencyPipe } from '@angular/common';
+import { UuidPipe } from '../../../pipes/uuid/uuid.pipe';
+import { CentsConverter } from '../../../pipes/CentsConverter/centsConverter.pipe';
 
 @Component({
 	selector: '[material-list-item]',
 	templateUrl: './material-list-item.component.html',
 	styleUrls: ['./material-list-item.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	imports: [MatIcon, CurrencyPipe, UuidPipe, CentsConverter]
 })
 export class MaterialListItemComponent {
 	@Input() material!: IMaterial;

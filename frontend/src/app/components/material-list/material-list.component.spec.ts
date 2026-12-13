@@ -8,8 +8,8 @@ describe('MaterialListComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [MaterialListComponent]
-    });
+	imports: [MaterialListComponent]
+});
     fixture = TestBed.createComponent(MaterialListComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Output, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { JobStates } from '@ctypes/enums';
 import { IJob } from '@ctypes/interfaces';
@@ -10,7 +10,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	templateUrl: './edit-job-popup.component.html',
 	styleUrls: ['./edit-job-popup.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	imports: [ReactiveFormsModule]
 })
 export class EditJobPopupComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();

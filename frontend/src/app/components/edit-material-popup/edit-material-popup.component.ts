@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IMaterial } from '@ctypes/interfaces';
 import { ApiService } from 'src/app/services/api/api.service';
@@ -9,7 +9,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	templateUrl: './edit-material-popup.component.html',
 	styleUrls: ['./edit-material-popup.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	imports: [ReactiveFormsModule]
 })
 export class EditMaterialPopupComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();

@@ -8,8 +8,8 @@ describe('BuildplateEditorComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [BuildplateEditorComponent]
-    });
+	imports: [BuildplateEditorComponent]
+});
     fixture = TestBed.createComponent(BuildplateEditorComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

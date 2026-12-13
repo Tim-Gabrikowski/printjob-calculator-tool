@@ -8,8 +8,8 @@ describe('JobDetailComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [JobDetailComponent]
-    });
+	imports: [JobDetailComponent]
+});
     fixture = TestBed.createComponent(JobDetailComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

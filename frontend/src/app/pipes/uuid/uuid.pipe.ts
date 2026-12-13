@@ -1,9 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({
-	name: 'uuid',
-	standalone: false
-})
+@Pipe({ name: 'uuid' })
 export class UuidPipe implements PipeTransform {
 	transform(
 		value: string = '---',

@@ -1,12 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { IMaterial, ISpool } from '@ctypes/interfaces';
+import { SpoolItemComponent } from './spool-item/spool-item.component';
 
 @Component({
 	selector: 'app-spool-popup',
 	templateUrl: './spool-popup.component.html',
 	styleUrls: ['./spool-popup.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	standalone: false
+	imports: [SpoolItemComponent]
 })
 export class SpoolPopupComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();
