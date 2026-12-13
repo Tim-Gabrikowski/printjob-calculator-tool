@@ -1,9 +1,10 @@
 import {
-	Component,
-	EventEmitter,
-	Input,
-	Output,
-	HostListener,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  HostListener,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { IJob } from '@ctypes/interfaces';
 
@@ -11,6 +12,7 @@ import { IJob } from '@ctypes/interfaces';
 	selector: '[job-list-item]',
 	templateUrl: './job-list-item.component.html',
 	styleUrls: ['./job-list-item.component.css'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class JobListItemComponent {

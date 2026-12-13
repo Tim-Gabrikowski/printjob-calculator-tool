@@ -1,10 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { IMaterial } from '@ctypes/interfaces';
 
 @Component({
 	selector: '[material-list-item]',
 	templateUrl: './material-list-item.component.html',
 	styleUrls: ['./material-list-item.component.css'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class MaterialListItemComponent {

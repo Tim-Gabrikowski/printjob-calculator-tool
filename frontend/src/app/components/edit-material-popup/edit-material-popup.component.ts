@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IMaterial } from '@ctypes/interfaces';
@@ -8,6 +8,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'app-edit-material-popup',
 	templateUrl: './edit-material-popup.component.html',
 	styleUrls: ['./edit-material-popup.component.css'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class EditMaterialPopupComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Output, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { JobStates } from '@ctypes/enums';
@@ -9,6 +9,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'app-edit-job-popup',
 	templateUrl: './edit-job-popup.component.html',
 	styleUrls: ['./edit-job-popup.component.css'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class EditJobPopupComponent implements OnInit {

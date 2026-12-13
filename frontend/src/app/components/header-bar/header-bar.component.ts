@@ -1,10 +1,11 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { ThemeService } from 'src/app/services/theme/theme.service';
 
 @Component({
 	selector: 'app-header-bar',
 	templateUrl: './header-bar.component.html',
 	styleUrls: ['./header-bar.component.css'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class HeaderBarComponent {

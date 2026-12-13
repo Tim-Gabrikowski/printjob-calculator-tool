@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -57,7 +57,7 @@ import { SpoolItemComponent } from './components/spool-popup/spool-item/spool-it
 		MatIconModule,
 		ReactiveFormsModule,
 	],
-	providers: [provideHttpClient(withInterceptorsFromDi())],
+	providers: [provideHttpClient(withXhr(), withInterceptorsFromDi())],
 	bootstrap: [AppComponent],
 })
 export class AppModule {}

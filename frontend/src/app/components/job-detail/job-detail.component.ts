@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { IBuildplate, IJob, IMaterial } from '@ctypes/interfaces';
 import { ApiService } from 'src/app/services/api/api.service';
@@ -7,6 +7,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'app-job-detail',
 	templateUrl: './job-detail.component.html',
 	styleUrls: ['./job-detail.component.css'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class JobDetailComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { IJob, IMaterial } from '@ctypes/interfaces';
 import { ApiService } from 'src/app/services/api/api.service';
@@ -7,6 +7,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'app-material-list',
 	templateUrl: './material-list.component.html',
 	styleUrls: ['./material-list.component.css'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class MaterialListComponent {

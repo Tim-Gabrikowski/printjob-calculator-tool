@@ -59,19 +59,19 @@
 						<div class="costRow">
 							<p class="units" i18n>
 					{{
-						plate.costCalculation?.plateFixCost
+						$safeNavigationMigration(plate.costCalculation?.plateFixCost)
 							| centsConverter
 							| currency : "EUR"
 					}}
 					(fix) +
 					{{
-						plate.costCalculation?.materialCost
+						$safeNavigationMigration(plate.costCalculation?.materialCost)
 							| centsConverter
 							| currency : "EUR"
 					}}
 					(material) +
 					{{
-						plate.costCalculation?.timeCost
+						$safeNavigationMigration(plate.costCalculation?.timeCost)
 							| centsConverter
 							| currency : "EUR"
 					}}
@@ -79,7 +79,7 @@
 				</p>
 							<p class="total">
 								{{
-								plate.costCalculation?.totalPlateCost
+								$safeNavigationMigration(plate.costCalculation?.totalPlateCost)
 								| centsConverter
 								| currency : "EUR"
 								}}
@@ -94,14 +94,14 @@
 					<p class="units">
 						1 x
 						{{
-						job?.costCalculation?.jobSetupCost
+						$safeNavigationMigration(job?.costCalculation?.jobSetupCost)
 						| centsConverter
 						| currency : "EUR"
 						}}
 					</p>
 					<p class="total">
 						{{
-						job?.costCalculation?.jobSetupCost
+						$safeNavigationMigration(job?.costCalculation?.jobSetupCost)
 						| centsConverter
 						| currency : "EUR"
 						}}
@@ -112,14 +112,14 @@
 					<p class="units">
 						{{ job?.costCalculation?.colorsCount }} x
 						{{
-						job?.costCalculation?.costPerColor
+						$safeNavigationMigration(job?.costCalculation?.costPerColor)
 						| centsConverter
 						| currency : "EUR"
 						}}
 					</p>
 					<p class="total">
 						{{
-						job?.costCalculation?.colorCostTotal
+						$safeNavigationMigration(job?.costCalculation?.colorCostTotal)
 						| centsConverter
 						| currency : "EUR"
 						}}
@@ -129,7 +129,7 @@
 					<p class="label" i18n>Total Setup Cost:</p>
 					<p class="total">
 						{{
-						job?.costCalculation?.setupCostTotal
+						$safeNavigationMigration(job?.costCalculation?.setupCostTotal)
 						| centsConverter
 						| currency : "EUR"
 						}}
@@ -143,14 +143,14 @@
 						<p class="units">
 							{{ plate.costCalculation?.printAmount }} x
 							{{
-							plate.costCalculation?.totalPlateCost
+							$safeNavigationMigration(plate.costCalculation?.totalPlateCost)
 							| centsConverter
 							| currency : "EUR"
 							}}
 						</p>
 						<p class="total">
 							{{
-							plate.costCalculation?.totalPrintCost
+							$safeNavigationMigration(plate.costCalculation?.totalPrintCost)
 							| centsConverter
 							| currency : "EUR"
 							}}
@@ -161,7 +161,7 @@
 					<p class="label" i18n>Total Print Cost:</p>
 					<p class="total">
 						{{
-						job?.costCalculation?.printCostTotal
+						$safeNavigationMigration(job?.costCalculation?.printCostTotal)
 						| centsConverter
 						| currency : "EUR"
 						}}
@@ -171,7 +171,7 @@
 					<p class="label" i18n>Total Job Cost:</p>
 					<p class="total">
 						{{
-						job?.costCalculation?.totalJobCost
+						$safeNavigationMigration(job?.costCalculation?.totalJobCost)
 						| centsConverter
 						| currency : "EUR"
 						}}

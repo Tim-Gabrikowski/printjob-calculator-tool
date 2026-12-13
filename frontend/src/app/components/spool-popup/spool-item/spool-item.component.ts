@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, Validators } from '@angular/forms';
 import { ISpool } from '@ctypes/interfaces';
 import { ApiService } from 'src/app/services/api/api.service';
@@ -7,6 +7,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'spool-item',
 	templateUrl: './spool-item.component.html',
 	styleUrls: ['./spool-item.component.css'],
+	changeDetection: ChangeDetectionStrategy.Eager,
 	standalone: false
 })
 export class SpoolItemComponent implements OnInit {
