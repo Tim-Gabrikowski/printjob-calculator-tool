@@ -250,3 +250,33 @@ option {
 option:hover {
 	background-color: var(--on-background);
 }
+
+/* Angular Material selects follow the colors of the app's themes */
+body {
+	--mat-select-enabled-trigger-text-color: var(--text);
+	--mat-select-disabled-trigger-text-color: color-mix(
+		in srgb,
+		var(--text) 40%,
+		transparent
+	);
+	--mat-select-placeholder-text-color: color-mix(
+		in srgb,
+		var(--text) 60%,
+		transparent
+	);
+	--mat-select-enabled-arrow-color: var(--text);
+	--mat-select-panel-background-color: var(--on-background);
+	--mat-option-label-text-color: var(--text);
+	--mat-option-selected-state-label-text-color: var(--text);
+}
+
+/* color sample of a filament */
+.swatch {
+	display: inline-block;
+	flex: none;
+	width: 1em;
+	height: 1em;
+	border: 1px solid var(--text);
+	border-radius: 50%;
+	vertical-align: middle;
+}

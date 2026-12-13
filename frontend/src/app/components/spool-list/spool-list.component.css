@@ -1,0 +1,72 @@
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5lh;
+	margin: 0.5lh 0;
+}
+table {
+	width: 100%;
+	border: 2px solid var(--text);
+	border-collapse: collapse;
+	background-color: var(--on-background);
+}
+thead {
+	text-transform: uppercase;
+	border-bottom: 2px solid var(--text);
+}
+tr {
+	height: 2lh;
+	border-bottom: 1px solid var(--text);
+}
+.vendor,
+.type {
+	cursor: pointer;
+}
+.vendor th,
+.type th {
+	text-align: left;
+	padding-left: 0.5lh;
+}
+.type th {
+	padding-left: 1.5lh;
+}
+.vendor mat-icon,
+.type mat-icon {
+	vertical-align: middle;
+}
+.total {
+	margin-left: 1lh;
+	opacity: 0.7;
+}
+td {
+	text-align: center;
+	white-space: nowrap;
+}
+.color {
+	text-align: left;
+	padding-left: 2.5lh;
+}
+.empty {
+	opacity: 0.5;
+}
+.actions {
+	display: flex;
+	justify-content: end;
+	align-items: center;
+	height: 2lh;
+}
+.popup {
+	position: fixed;
+	top: var(--app-header-bar-height);
+	bottom: 0;
+	left: 0;
+	right: var(--app-detail-bar-width);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: rgba(from var(--background) r g b / 50%);
+}
+.no-spools {
+	text-align: center;
+	margin-top: 2lh;
+}

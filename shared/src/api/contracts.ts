@@ -12,8 +12,7 @@ import {
 	CatalogVendorSchema,
 	JobDetailSchema,
 	JobWithPlatesSchema,
-	MaterialWithSpoolsSchema,
-	SpoolWithMaterialSchema,
+	SpoolDetailSchema,
 } from '../entities/composites.js';
 import {
 	JobCreateSchema,
@@ -27,7 +26,7 @@ import {
 } from '../entities/material.js';
 import {
 	SpoolCreateSchema,
-	SpoolSchema,
+	SpoolMountSchema,
 	SpoolUpdateSchema,
 } from '../entities/spool.js';
 import { contract, type Contract } from './contract.js';
@@ -139,13 +138,13 @@ export const contracts = {
 		list: contract({
 			method: 'GET',
 			path: '/materials',
-			response: z.array(MaterialWithSpoolsSchema),
+			response: z.array(MaterialSchema),
 		}),
 		get: contract({
 			method: 'GET',
 			path: '/materials/:id',
 			params: IdParamsSchema,
-			response: MaterialWithSpoolsSchema,
+			response: MaterialSchema,
 		}),
 		create: contract({
 			method: 'POST',
@@ -171,26 +170,33 @@ export const contracts = {
 		list: contract({
 			method: 'GET',
 			path: '/spools',
-			response: z.array(SpoolWithMaterialSchema),
+			response: z.array(SpoolDetailSchema),
 		}),
 		get: contract({
 			method: 'GET',
 			path: '/spools/:id',
 			params: SpoolIdParamsSchema,
-			response: SpoolWithMaterialSchema,
+			response: SpoolDetailSchema,
 		}),
 		create: contract({
 			method: 'POST',
 			path: '/spools',
 			body: SpoolCreateSchema,
-			response: SpoolSchema,
+			response: z.array(SpoolDetailSchema),
 		}),
 		update: contract({
 			method: 'PATCH',
 			path: '/spools/:id',
 			params: SpoolIdParamsSchema,
 			body: SpoolUpdateSchema,
-			response: SpoolSchema,
+			response: SpoolDetailSchema,
+		}),
+		mount: contract({
+			method: 'POST',
+			path: '/spools/:id/mount',
+			params: SpoolIdParamsSchema,
+			body: SpoolMountSchema,
+			response: SpoolDetailSchema,
 		}),
 		remove: contract({
 			method: 'DELETE',

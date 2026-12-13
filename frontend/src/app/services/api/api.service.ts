@@ -13,11 +13,11 @@ import {
 	type Material,
 	type MaterialCreate,
 	type MaterialUpdate,
-	type MaterialWithSpools,
-	type Spool,
+	type CatalogVendor,
 	type SpoolCreate,
+	type SpoolDetail,
+	type SpoolMount,
 	type SpoolUpdate,
-	type SpoolWithMaterial,
 } from '@printjob/shared';
 import { ApiClient } from './api-client.service';
 
@@ -89,7 +89,7 @@ export class ApiService {
 	}
 
 	// materials
-	getMaterials(): Promise<MaterialWithSpools[]> {
+	getMaterials(): Promise<Material[]> {
 		return this.client.request(contracts.materials.list);
 	}
 	createMaterial(material: MaterialCreate): Promise<Material> {
@@ -109,20 +109,28 @@ export class ApiService {
 		});
 	}
 
+	// catalog
+	getCatalog(): Promise<CatalogVendor[]> {
+		return this.client.request(contracts.catalog.get);
+	}
+
 	// spools
-	getSpools(): Promise<SpoolWithMaterial[]> {
+	getSpools(): Promise<SpoolDetail[]> {
 		return this.client.request(contracts.spools.list);
 	}
-	getSpool(id: number): Promise<SpoolWithMaterial> {
-		return this.client.request(contracts.spools.get, { params: { id } });
-	}
-	createSpool(spool: SpoolCreate): Promise<Spool> {
+	createSpools(spool: SpoolCreate): Promise<SpoolDetail[]> {
 		return this.client.request(contracts.spools.create, { body: spool });
 	}
-	updateSpool(id: number, patch: SpoolUpdate): Promise<Spool> {
+	updateSpool(id: number, patch: SpoolUpdate): Promise<SpoolDetail> {
 		return this.client.request(contracts.spools.update, {
 			params: { id },
 			body: patch,
+		});
+	}
+	mountSpool(id: number, mount: SpoolMount = {}): Promise<SpoolDetail> {
+		return this.client.request(contracts.spools.mount, {
+			params: { id },
+			body: mount,
 		});
 	}
 	deleteSpool(id: number): Promise<void> {

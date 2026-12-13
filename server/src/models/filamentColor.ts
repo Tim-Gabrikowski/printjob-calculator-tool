@@ -1,6 +1,7 @@
 import type { FilamentColor as FilamentColorAttributes } from '@printjob/shared';
 import { DataTypes, Model, type Optional, type Sequelize } from 'sequelize';
 import type { FilamentType } from './filamentType';
+import type { Spool } from './spool';
 
 type FilamentColorCreationAttributes = Optional<
 	FilamentColorAttributes,
@@ -20,8 +21,9 @@ export class FilamentColor
 	declare createdAt: Date;
 	declare updatedAt: Date;
 
-	// association, present when included
+	// associations, present when included
 	declare type?: FilamentType;
+	declare spools?: Spool[];
 
 	static initModel(sequelize: Sequelize) {
 		FilamentColor.init(

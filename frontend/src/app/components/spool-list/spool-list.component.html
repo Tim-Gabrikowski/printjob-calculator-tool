@@ -1,0 +1,154 @@
+<div class="flex-row sbtw actr lh2">
+	<h2 i18n>Materials</h2>
+	<button (click)="editing = null" i18n>Add spool</button>
+</div>
+
+@if (spools.length) {
+	<div class="filters">
+		<input
+			type="search"
+			#search
+			placeholder="Search"
+			i18n-placeholder
+			[value]="filter.search"
+			(input)="setFilter({ search: search.value })"
+		/>
+		<select #vendor (change)="setFilter({ vendorId: vendor.value })">
+			<option value="" i18n>All vendors</option>
+			@for (option of vendorOptions; track option.id) {
+				<option [value]="option.id" [selected]="option.id === filter.vendorId">
+					{{ option.name }}
+				</option>
+			}
+		</select>
+		<select #type (change)="setFilter({ typeId: type.value })">
+			<option value="" i18n>All types</option>
+			@for (option of typeOptions; track option.id) {
+				<option [value]="option.id" [selected]="option.id === filter.typeId">
+					{{ option.name }}
+				</option>
+			}
+		</select>
+		<select
+			#sort
+			(change)="setFilter({ sort: sort.value === 'remaining' ? 'remaining' : 'color' })"
+		>
+			<option value="color" i18n>Sort by color</option>
+			<option value="remaining" i18n>Sort by remaining</option>
+		</select>
+		<label>
+			<input
+				type="checkbox"
+				#hide
+				[checked]="filter.hideEmpty"
+				(change)="setFilter({ hideEmpty: hide.checked })"
+			/>
+			<span i18n>Hide empty</span>
+		</label>
+	</div>
+
+	<table>
+		<thead>
+			<tr>
+				<th i18n>Color</th>
+				<th i18n>id</th>
+				<th i18n>Remaining</th>
+				<th i18n>Form</th>
+				<th i18n>State</th>
+				<th i18n>Location</th>
+				<th i18n>Price</th>
+				<th></th>
+			</tr>
+		</thead>
+		@for (vendor of groups; track vendor.id) {
+			<tbody>
+				<tr class="vendor" (click)="toggle(vendor.id)">
+					<th colspan="8">
+						<mat-icon>{{ collapsed.has(vendor.id) ? 'chevron_right' : 'expand_more' }}</mat-icon>
+						{{ vendor.name }}
+						<span class="total">{{ vendor.count }} · {{ vendor.grams }} g</span>
+					</th>
+				</tr>
+			</tbody>
+			@if (!collapsed.has(vendor.id)) {
+				@for (group of vendor.types; track group.id) {
+					<tbody>
+						<tr class="type" (click)="toggle(group.id)">
+							<th colspan="8">
+								<mat-icon>{{ collapsed.has(group.id) ? 'chevron_right' : 'expand_more' }}</mat-icon>
+								{{ group.name }}
+								<span class="total">{{ group.spools.length }} · {{ group.grams }} g</span>
+							</th>
+						</tr>
+						@if (!collapsed.has(group.id)) {
+							@for (spool of group.spools; track spool.id) {
+								<tr class="spool" [class.empty]="grams(spool) === 0">
+									<td class="color">
+										<span class="swatch" [style.background-color]="'#' + spool.color.hex"></span>
+										{{ spool.color.name }}
+									</td>
+									<td>{{ spool.id }}</td>
+									<td>
+										<meter min="0" max="100" [value]="percent(spool)"></meter>
+										{{ grams(spool) }} g ({{ percent(spool) }} %)
+									</td>
+									<td>
+										@if (spool.form === forms.REFILL) {
+											<span i18n>Refill</span>
+										} @else {
+											<span i18n>Spool</span>
+										}
+									</td>
+									<td>
+										@if (spool.opened) {
+											<span i18n>Opened</span>
+										} @else {
+											<span i18n>Sealed</span>
+										}
+									</td>
+									<td>{{ spool.location }}</td>
+									<td>
+										@if (spool.priceCents !== null) {
+											{{ spool.priceCents | centsConverter | currency: 'EUR' }}
+										}
+									</td>
+									<td class="actions">
+										@if (!spool.opened) {
+											<button icon title="Mark as opened" i18n-title (click)="onOpened(spool)">
+												<mat-icon>lock_open</mat-icon>
+											</button>
+										}
+										@if (spool.form === forms.REFILL) {
+											<button icon title="Put on a spool" i18n-title (click)="onMount(spool)">
+												<mat-icon>album</mat-icon>
+											</button>
+										}
+										<button icon title="Edit" i18n-title (click)="editing = spool">
+											<mat-icon>edit</mat-icon>
+										</button>
+										<button icon warn title="Delete" i18n-title (click)="onDelete(spool)">
+											<mat-icon>delete</mat-icon>
+										</button>
+									</td>
+								</tr>
+							}
+						}
+					</tbody>
+				}
+			}
+		}
+	</table>
+} @else if (loaded) {
+	<p class="no-spools" i18n>No spools yet. Add the first one.</p>
+}
+
+@if (editing !== undefined) {
+	<div class="popup" (click)="editing = undefined">
+		<app-spool-form-popup
+			[catalog]="catalog"
+			[spool]="editing"
+			(onClose)="editing = undefined"
+			(onSaved)="onSaved()"
+		></app-spool-form-popup>
+	</div>
+}

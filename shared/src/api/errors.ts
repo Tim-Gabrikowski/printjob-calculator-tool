@@ -6,6 +6,8 @@ export const ApiErrorCodeSchema = z.enum([
 	/** Request params/query/body do not match the contract. */
 	'VALIDATION_ERROR',
 	'NOT_FOUND',
+	/** The request does not fit the current state of the resource. */
+	'CONFLICT',
 	'INTERNAL',
 ]);
 

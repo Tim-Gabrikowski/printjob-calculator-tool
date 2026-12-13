@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { contracts } from '@printjob/shared';
-import { Material, Spool } from '@models';
+import { Material } from '@models';
 import { route } from '@/http/route';
 import { NotFoundError } from '@/http/errors';
 
@@ -20,18 +20,11 @@ route(router, api.list, async () =>
 			['type', 'ASC'],
 			['vendor', 'ASC'],
 		],
-		include: [{ model: Spool, as: 'spools' }],
 	})
 );
 
 // get single material by ID
-route(router, api.get, async ({ params }) => {
-	const material = await Material.findByPk(params.id, {
-		include: [{ model: Spool, as: 'spools' }],
-	});
-	if (!material) throw new NotFoundError('Material');
-	return material;
-});
+route(router, api.get, async ({ params }) => findMaterial(params.id));
 
 // create new material
 route(router, api.create, async ({ body }) => {

@@ -5,28 +5,60 @@ import {
 	TimestampsSchema,
 	UuidSchema,
 } from '../common.js';
+import { SpoolFormSchema } from '../enums.js';
 
-/** One row of the `spools` table. */
+/**
+ * One row of the `spools` table. Weights are in grams, as measured on a scale:
+ * they include the empty spool or core.
+ */
 export const SpoolSchema = z.object({
 	id: SpoolIdSchema,
-	materialId: UuidSchema.nullable(),
-	fullWeight: z.int(),
+	colorId: UuidSchema,
+	form: SpoolFormSchema,
+	opened: z.boolean(),
 	emptyWeight: z.int(),
+	fullWeight: z.int(),
 	currentWeight: z.int(),
+	/** What was paid for this spool. */
+	priceCents: z.int().nullable(),
+	/** Where the spool is stored. */
+	location: z.string().nullable(),
 	...TimestampsSchema.shape,
 });
 
-/** A new spool always belongs to a material; weights default to 0. */
+/**
+ * Creates `quantity` identical spools. Weights that are left out come from the
+ * filament type of the color.
+ */
 export const SpoolCreateSchema = SpoolSchema.omit(generatedKeys)
-	.extend({ materialId: UuidSchema })
-	.partial({ fullWeight: true, emptyWeight: true, currentWeight: true });
+	.partial({
+		opened: true,
+		emptyWeight: true,
+		fullWeight: true,
+		currentWeight: true,
+		priceCents: true,
+		location: true,
+	})
+	.extend({ quantity: z.int().min(1).max(100).optional() });
 
 export const SpoolUpdateSchema = SpoolSchema.pick({
-	fullWeight: true,
+	colorId: true,
+	form: true,
+	opened: true,
 	emptyWeight: true,
+	fullWeight: true,
 	currentWeight: true,
+	priceCents: true,
+	location: true,
 }).partial();
+
+/** Puts a refill on an empty spool. */
+export const SpoolMountSchema = z.object({
+	/** Weight of the empty spool; defaults to the one of the filament type. */
+	emptyWeight: z.int().optional(),
+});
 
 export type Spool = z.output<typeof SpoolSchema>;
 export type SpoolCreate = z.input<typeof SpoolCreateSchema>;
 export type SpoolUpdate = z.input<typeof SpoolUpdateSchema>;
+export type SpoolMount = z.input<typeof SpoolMountSchema>;

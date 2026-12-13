@@ -1,0 +1,80 @@
+<form
+	[formGroup]="spoolForm"
+	(ngSubmit)="onSubmit()"
+	(click)="$event.stopPropagation()"
+>
+	@if (spool) {
+		<h2 i18n>Edit spool {{ spool.id }}</h2>
+	} @else {
+		<h2 i18n>New spool</h2>
+	}
+
+	<app-color-select
+		[catalog]="catalog"
+		[colorId]="colorId"
+		(colorIdChange)="onColor($event)"
+	></app-color-select>
+
+	<div class="row">
+		<label>
+			<input
+				type="radio"
+				formControlName="form"
+				[value]="forms.SPOOL"
+				(change)="prefill()"
+			/>
+			<span i18n>Spool</span>
+		</label>
+		<label>
+			<input
+				type="radio"
+				formControlName="form"
+				[value]="forms.REFILL"
+				(change)="prefill()"
+			/>
+			<span i18n>Refill</span>
+		</label>
+		<label>
+			<input type="checkbox" formControlName="opened" />
+			<span i18n>Opened</span>
+		</label>
+	</div>
+
+	<div class="row">
+		<label class="field">
+			<span i18n>Empty (g)</span>
+			<input type="number" formControlName="emptyWeight" />
+		</label>
+		<label class="field">
+			<span i18n>Full (g)</span>
+			<input type="number" formControlName="fullWeight" />
+		</label>
+		<label class="field">
+			<span i18n>Current (g)</span>
+			<input type="number" formControlName="currentWeight" />
+		</label>
+	</div>
+
+	<div class="row">
+		<label class="field">
+			<span i18n>Price per spool (€)</span>
+			<input type="number" step="0.01" formControlName="price" />
+		</label>
+		@if (!spool) {
+			<label class="field">
+				<span i18n>Quantity</span>
+				<input type="number" formControlName="quantity" />
+			</label>
+		}
+	</div>
+
+	<label class="field">
+		<span i18n>Storage location</span>
+		<input type="text" formControlName="location" />
+	</label>
+
+	<div class="flex-row">
+		<button type="button" (click)="onClose.emit()" i18n>Cancel</button>
+		<button type="submit" primary [disabled]="!valid || saving" i18n>Save</button>
+	</div>
+</form>

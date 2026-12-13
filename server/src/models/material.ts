@@ -1,7 +1,6 @@
 import type { Material as MaterialAttributes } from '@printjob/shared';
 import { DataTypes, Model, type Optional, type Sequelize } from 'sequelize';
 import type { BuildplateMaterial } from './buildplateMaterial';
-import type { Spool } from './spool';
 
 type MaterialCreationAttributes = Optional<
 	MaterialAttributes,
@@ -21,8 +20,7 @@ export class Material
 	declare createdAt: Date;
 	declare updatedAt: Date;
 
-	// associations, present when included
-	declare spools?: Spool[];
+	// association, present when included
 	/** join row, present when included through a buildplate */
 	declare buildplateMaterial?: BuildplateMaterial;
 

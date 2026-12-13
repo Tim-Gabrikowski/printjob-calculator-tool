@@ -1,0 +1,16 @@
+:host {
+	display: flex;
+	flex-direction: column;
+	row-gap: 0.5lh;
+	width: 100%;
+}
+mat-select {
+	border: 1px solid var(--text);
+	border-radius: 5px;
+	padding: 0.25lh 0.5lh;
+}
+.color-row {
+	display: flex;
+	align-items: center;
+	column-gap: 0.5lh;
+}

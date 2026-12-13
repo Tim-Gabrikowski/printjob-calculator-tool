@@ -1,15 +1,13 @@
-import type { Spool as SpoolAttributes } from '@printjob/shared';
+import {
+	SpoolForms,
+	type Spool as SpoolAttributes,
+} from '@printjob/shared';
 import { DataTypes, Model, type Optional, type Sequelize } from 'sequelize';
-import type { Material } from './material';
+import type { FilamentColor } from './filamentColor';
 
 type SpoolCreationAttributes = Optional<
 	SpoolAttributes,
-	| 'id'
-	| 'fullWeight'
-	| 'emptyWeight'
-	| 'currentWeight'
-	| 'createdAt'
-	| 'updatedAt'
+	'id' | 'opened' | 'priceCents' | 'location' | 'createdAt' | 'updatedAt'
 >;
 
 export class Spool
@@ -17,15 +15,19 @@ export class Spool
 	implements SpoolAttributes
 {
 	declare id: number;
-	declare materialId: string | null;
-	declare fullWeight: number;
+	declare colorId: string;
+	declare form: SpoolForms;
+	declare opened: boolean;
 	declare emptyWeight: number;
+	declare fullWeight: number;
 	declare currentWeight: number;
+	declare priceCents: number | null;
+	declare location: string | null;
 	declare createdAt: Date;
 	declare updatedAt: Date;
 
 	// association, present when included
-	declare material?: Material | null;
+	declare color?: FilamentColor;
 
 	static initModel(sequelize: Sequelize) {
 		Spool.init(
@@ -36,26 +38,23 @@ export class Spool
 					allowNull: false,
 					primaryKey: true,
 				},
-				// FK of Spool.belongsTo(Material), declared here for typing
-				materialId: {
-					type: DataTypes.UUID,
-					allowNull: true,
-				},
-				fullWeight: {
-					type: DataTypes.INTEGER,
+				// FK of Spool.belongsTo(FilamentColor), declared here for typing
+				colorId: { type: DataTypes.UUID, allowNull: false },
+				form: {
+					type: DataTypes.ENUM(...Object.values(SpoolForms)),
 					allowNull: false,
-					defaultValue: 0,
+					defaultValue: SpoolForms.SPOOL,
 				},
-				emptyWeight: {
-					type: DataTypes.INTEGER,
+				opened: {
+					type: DataTypes.BOOLEAN,
 					allowNull: false,
-					defaultValue: 0,
+					defaultValue: false,
 				},
-				currentWeight: {
-					type: DataTypes.INTEGER,
-					allowNull: false,
-					defaultValue: 0,
-				},
+				emptyWeight: { type: DataTypes.INTEGER, allowNull: false },
+				fullWeight: { type: DataTypes.INTEGER, allowNull: false },
+				currentWeight: { type: DataTypes.INTEGER, allowNull: false },
+				priceCents: { type: DataTypes.INTEGER, allowNull: true },
+				location: { type: DataTypes.STRING, allowNull: true },
 				createdAt: { type: DataTypes.DATE, allowNull: false },
 				updatedAt: { type: DataTypes.DATE, allowNull: false },
 			},

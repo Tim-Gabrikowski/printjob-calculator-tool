@@ -20,12 +20,13 @@ export const PlateMaterialSchema = MaterialSchema.extend({
 	buildplateMaterial: BuildplateMaterialSchema,
 });
 
-export const MaterialWithSpoolsSchema = MaterialSchema.extend({
-	spools: z.array(SpoolSchema),
+/** A color together with what it is a color of. */
+export const FilamentColorDetailSchema = FilamentColorSchema.extend({
+	type: FilamentTypeSchema.extend({ vendor: VendorSchema }),
 });
 
-export const SpoolWithMaterialSchema = SpoolSchema.extend({
-	material: MaterialSchema.nullable(),
+export const SpoolDetailSchema = SpoolSchema.extend({
+	color: FilamentColorDetailSchema,
 });
 
 export const BuildplateWithMaterialsSchema = BuildplateSchema.extend({
@@ -62,8 +63,8 @@ export const CatalogVendorSchema = VendorSchema.extend({
 export type CatalogVendor = z.output<typeof CatalogVendorSchema>;
 export type CatalogType = CatalogVendor['types'][number];
 export type PlateMaterial = z.output<typeof PlateMaterialSchema>;
-export type MaterialWithSpools = z.output<typeof MaterialWithSpoolsSchema>;
-export type SpoolWithMaterial = z.output<typeof SpoolWithMaterialSchema>;
+export type FilamentColorDetail = z.output<typeof FilamentColorDetailSchema>;
+export type SpoolDetail = z.output<typeof SpoolDetailSchema>;
 export type BuildplateWithMaterials = z.output<
 	typeof BuildplateWithMaterialsSchema
 >;

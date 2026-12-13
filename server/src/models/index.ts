@@ -35,9 +35,6 @@ Material.belongsToMany(Buildplate, {
 	as: 'buildplates',
 });
 
-Spool.belongsTo(Material, { foreignKey: 'materialId', as: 'material' });
-Material.hasMany(Spool, { foreignKey: 'materialId', as: 'spools' });
-
 // catalog rows are referenced by id, so they are never deleted
 Vendor.hasMany(FilamentType, {
 	foreignKey: 'vendorId',
@@ -51,6 +48,12 @@ FilamentType.hasMany(FilamentColor, {
 	onDelete: 'RESTRICT',
 });
 FilamentColor.belongsTo(FilamentType, { foreignKey: 'typeId', as: 'type' });
+FilamentColor.hasMany(Spool, {
+	foreignKey: 'colorId',
+	as: 'spools',
+	onDelete: 'RESTRICT',
+});
+Spool.belongsTo(FilamentColor, { foreignKey: 'colorId', as: 'color' });
 
 // Export initialized models and sequelize instance
 export {

@@ -4,7 +4,7 @@ import {
 	provideHttpClientTesting,
 } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { contracts } from '@printjob/shared';
+import { contracts, type SpoolForms } from '@printjob/shared';
 import { environment } from 'src/environments/environment';
 import { ApiClient } from './api-client.service';
 import {
@@ -13,16 +13,38 @@ import {
 	ApiResponseValidationError,
 } from './api-errors';
 
-const MATERIAL_ID = '67b4ff68-b45a-42c7-a34c-bdc05a97eeb1';
-const material = {
-	id: MATERIAL_ID,
-	vendor: 'generic',
-	type: 'PLA',
-	colorName: 'Black',
-	colorHex: '000000',
-	centsPerKilo: 2000,
+const ID = '67b4ff68-b45a-42c7-a34c-bdc05a97eeb1';
+const row = {
+	id: ID,
 	createdAt: '2026-12-13T11:57:28.000Z',
 	updatedAt: '2026-12-13T11:57:28.000Z',
+};
+const entry = { ...row, key: 'x', name: 'x', discontinued: false };
+const spool = {
+	...row,
+	id: 1111,
+	colorId: ID,
+	form: 'spool',
+	opened: false,
+	emptyWeight: 250,
+	fullWeight: 1250,
+	currentWeight: 1250,
+	priceCents: 2000,
+	location: null,
+	color: {
+		...entry,
+		typeId: ID,
+		hex: '000000',
+		type: {
+			...entry,
+			vendorId: ID,
+			centsPerKilo: 2000,
+			netWeight: 1000,
+			spoolWeight: 250,
+			refillWeight: 40,
+			vendor: entry,
+		},
+	},
 };
 
 describe('ApiClient', () => {
@@ -40,62 +62,62 @@ describe('ApiClient', () => {
 	afterEach(() => http.verify());
 
 	it('fills path params and parses the response', async () => {
-		const result = client.request(contracts.materials.get, {
-			params: { id: MATERIAL_ID },
+		const result = client.request(contracts.spools.get, {
+			params: { id: 1111 },
 		});
-		const req = http.expectOne(`${environment.apiUrl}/materials/${MATERIAL_ID}`);
+		const req = http.expectOne(`${environment.apiUrl}/spools/1111`);
 		expect(req.request.method).toBe('GET');
-		req.flush({ ...material, spools: [] });
+		req.flush(spool);
 
-		const mat = await result;
-		expect(mat.createdAt).toBeInstanceOf(Date);
-		expect(mat.spools).toEqual([]);
+		const found = await result;
+		expect(found.createdAt).toBeInstanceOf(Date);
+		expect(found.color.type.vendor.name).toBe('x');
 	});
 
 	it('sends the validated body and strips unknown fields', async () => {
-		const result = client.request(contracts.materials.update, {
-			params: { id: MATERIAL_ID },
-			body: { vendor: 'X', extra: true } as { vendor: string },
+		const result = client.request(contracts.spools.update, {
+			params: { id: 1111 },
+			body: { opened: true, extra: true } as { opened: boolean },
 		});
-		const req = http.expectOne(`${environment.apiUrl}/materials/${MATERIAL_ID}`);
+		const req = http.expectOne(`${environment.apiUrl}/spools/1111`);
 		expect(req.request.method).toBe('PATCH');
-		expect(req.request.body).toEqual({ vendor: 'X' });
-		req.flush(material);
+		expect(req.request.body).toEqual({ opened: true });
+		req.flush(spool);
 		await result;
 	});
 
 	it('rejects an invalid body without sending it', async () => {
 		await expect(
-			client.request(contracts.materials.create, {
-				body: { centsPerKilo: 'x' as unknown as number },
+			client.request(contracts.spools.create, {
+				body: { colorId: ID, form: 'box' as SpoolForms },
 			})
 		).rejects.toBeInstanceOf(ApiRequestValidationError);
-		http.expectNone(`${environment.apiUrl}/materials`);
+		http.expectNone(`${environment.apiUrl}/spools`);
 	});
 
 	it('resolves to undefined for 204 responses', async () => {
-		const result = client.request(contracts.materials.remove, {
-			params: { id: MATERIAL_ID },
+		const result = client.request(contracts.spools.remove, {
+			params: { id: 1111 },
 		});
 		http
-			.expectOne(`${environment.apiUrl}/materials/${MATERIAL_ID}`)
+			.expectOne(`${environment.apiUrl}/spools/1111`)
 			.flush(null, { status: 204, statusText: 'No Content' });
 		expect(await result).toBeUndefined();
 	});
 
 	it('throws ApiResponseValidationError for off-contract responses', async () => {
-		const result = client.request(contracts.materials.list);
+		const result = client.request(contracts.spools.list);
 		http
-			.expectOne(`${environment.apiUrl}/materials`)
-			.flush([{ ...material, centsPerKilo: 'oops' }]);
+			.expectOne(`${environment.apiUrl}/spools`)
+			.flush([{ ...spool, currentWeight: 'oops' }]);
 		await expect(result).rejects.toBeInstanceOf(ApiResponseValidationError);
 	});
 
 	it('maps error bodies to ApiRequestError', async () => {
 		const result = client.request(contracts.jobs.get, {
-			params: { id: MATERIAL_ID },
+			params: { id: ID },
 		});
-		http.expectOne(`${environment.apiUrl}/jobs/${MATERIAL_ID}`).flush(
+		http.expectOne(`${environment.apiUrl}/jobs/${ID}`).flush(
 			{ error: { code: 'NOT_FOUND', message: 'Job not found' } },
 			{ status: 404, statusText: 'Not Found' }
 		);
