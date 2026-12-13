@@ -1,88 +1,103 @@
-<div class="flex-row sbtw actr lh2">
-	<h2 i18n>Job details</h2>
-	<button (click)="onEditButton()" i18n>Edit</button>
-</div>
+<div class="page">
+	<a class="back" routerLink="/">
+		<mat-icon aria-hidden="true">arrow_back</mat-icon>
+		<span i18n>All jobs</span>
+	</a>
 
-<div class="flex-row">
-	<div class="container half-wdt">
-		<p class="jobId">{{ job?.id }}</p>
-		<p class="jobName">{{ job?.name }}</p>
-		<ul class="bulletList statusbar">
-			<li class="recipient">for: {{ job?.recipient }}</li>
-			<li class="status">{{ job?.status }}</li>
-		</ul>
-		<div class="divider"></div>
-		<h3 class="platesHeading">
-			<span i18n>Buildplates ({{ job?.buildplates?.length }}):</span>
-			<mat-icon button (click)="addPlate()">add</mat-icon>
-		</h3>
-		<ul class="plateList">
-			@for (plate of job?.buildplates; track plate) {
-				<li class="plateListEntry">
-					<div class="plateEntryTitle">
-						<p class="name">
-							<span>{{ plate.name }}</span>
-							<mat-icon button (click)="editPlate(plate)" i18n>
-							edit
-						</mat-icon>
-							<mat-icon button (click)="deletePlate(plate)">delete</mat-icon>
-						</p>
-						<p class="description">{{ plate.description }}</p>
-					</div>
-					<ul class="plateEntryData">
-						<li class="count">
-							<mat-icon>repeat</mat-icon>
-							<span> {{ plate.printed }}/{{ plate.count }} </span>
+	@if (job) {
+		<div class="page-head">
+			<div>
+				<div class="title">
+					<h2>{{ job.name }}</h2>
+					<span class="tag" [title]="job.id">#{{ job.id | uuid: 'last' }}</span>
+					<span [class]="'badge status-' + job.status">{{ statusLabel(job.status) }}</span>
+				</div>
+				<div class="details">
+					<span i18n>for {{ job.recipient }}</span>
+					<span>{{ job.createdAt | date: 'mediumDate' }}</span>
+				</div>
+			</div>
+			<button class="btn" (click)="onEditButton()">
+				<mat-icon aria-hidden="true">edit</mat-icon>
+				<span i18n>Edit</span>
+			</button>
+		</div>
+
+		<div class="columns">
+			<section class="card">
+				<div class="card-head">
+					<h3 i18n>Buildplates ({{ job.buildplates.length }})</h3>
+					<button class="btn" primary (click)="addPlate()">
+						<mat-icon aria-hidden="true">add</mat-icon>
+						<span i18n>Add plate</span>
+					</button>
+				</div>
+
+				<ul class="plates">
+					@for (plate of job.buildplates; track plate.id) {
+						<li class="plate">
+							<div class="info">
+								<div class="title">
+									<span class="name">{{ plate.name }}</span>
+									<span class="tag" i18n>{{ plate.printed }}/{{ plate.count }} printed</span>
+								</div>
+								<p class="description">{{ plate.description }}</p>
+								<div class="colors">
+									@for (color of plate.colors; track color.id) {
+										<span class="color" [title]="color.type.vendor.name + ' ' + color.type.name">
+											<span class="swatch" [style.background-color]="'#' + color.hex"></span>
+											<span>{{ color.name }} · {{ color.buildplateColor.amount }} g</span>
+										</span>
+									}
+								</div>
+								<div class="details">
+									<span>{{ plate.printTime }} min</span>
+									<span>{{ calculateTotalMass(plate.colors) }} g</span>
+								</div>
+								<div class="bar" aria-hidden="true">
+									<div [style.width.%]="printedPercent(plate)"></div>
+								</div>
+							</div>
+							<div class="cost">
+								<span class="amount">
+									{{ plate.costCalculation.totalPlateCost | centsConverter | currency: 'EUR' }}
+								</span>
+								<span class="size">
+									× {{ plate.costCalculation.printAmount }} =
+									{{ plate.costCalculation.totalPrintCost | centsConverter | currency: 'EUR' }}
+								</span>
+							</div>
+							<div class="actions">
+								<button class="icon-btn" title="Edit" i18n-title (click)="editPlate(plate)">
+									<mat-icon>edit</mat-icon>
+								</button>
+								<button class="icon-btn delete" title="Delete" i18n-title (click)="deletePlate(plate)">
+									<mat-icon>delete</mat-icon>
+								</button>
+							</div>
 						</li>
-						<li class="time">
-							<mat-icon>schedule</mat-icon
-								><span>{{ plate.printTime }} min</span>
-							</li>
-							<li class="material">
-								<mat-icon>fitness_center</mat-icon>
-								<span
-									>{{
-									calculateTotalMass(plate.colors) || "0"
-									}}g</span
-									>
-								</li>
-							</ul>
-						</li>
+					} @empty {
+						<li class="empty-plates" i18n>No buildplates yet.</li>
 					}
 				</ul>
-			</div>
-			<div class="container half-wdt">
+			</section>
+
+			<section class="card costs">
 				<h3 i18n>Cost per Plate</h3>
-				@for (plate of job?.buildplates; track plate) {
+				@for (plate of job.buildplates; track plate.id) {
 					<div class="costRow multi">
 						<p class="label">{{ plate.name }}</p>
 						<div class="costRow">
 							<p class="units" i18n>
-					{{
-						plate.costCalculation.plateFixCost
-							| centsConverter
-							| currency : "EUR"
-					}}
-					(fix) +
-					{{
-						plate.costCalculation.materialCost
-							| centsConverter
-							| currency : "EUR"
-					}}
-					(material) +
-					{{
-						plate.costCalculation.timeCost
-							| centsConverter
-							| currency : "EUR"
-					}}
-					(time)
-				</p>
+								{{ plate.costCalculation.plateFixCost | centsConverter | currency: 'EUR' }}
+								(fix) +
+								{{ plate.costCalculation.materialCost | centsConverter | currency: 'EUR' }}
+								(material) +
+								{{ plate.costCalculation.timeCost | centsConverter | currency: 'EUR' }}
+								(time)
+							</p>
 							<p class="total">
-								{{
-								plate.costCalculation.totalPlateCost
-								| centsConverter
-								| currency : "EUR"
-								}}
+								{{ plate.costCalculation.totalPlateCost | centsConverter | currency: 'EUR' }}
 							</p>
 						</div>
 					</div>
@@ -92,117 +107,76 @@
 				<div class="costRow">
 					<p class="label" i18n>Setup</p>
 					<p class="units">
-						1 x
-						{{
-						job?.costCalculation.jobSetupCost
-						| centsConverter
-						| currency : "EUR"
-						}}
+						1 x {{ job.costCalculation.jobSetupCost | centsConverter | currency: 'EUR' }}
 					</p>
 					<p class="total">
-						{{
-						job?.costCalculation.jobSetupCost
-						| centsConverter
-						| currency : "EUR"
-						}}
+						{{ job.costCalculation.jobSetupCost | centsConverter | currency: 'EUR' }}
 					</p>
 				</div>
 				<div class="costRow">
 					<p class="label" i18n>Color supply</p>
 					<p class="units">
-						{{ job?.costCalculation.colorsCount }} x
-						{{
-						job?.costCalculation.costPerColor
-						| centsConverter
-						| currency : "EUR"
-						}}
+						{{ job.costCalculation.colorsCount }} x
+						{{ job.costCalculation.costPerColor | centsConverter | currency: 'EUR' }}
 					</p>
 					<p class="total">
-						{{
-						job?.costCalculation.colorCostTotal
-						| centsConverter
-						| currency : "EUR"
-						}}
+						{{ job.costCalculation.colorCostTotal | centsConverter | currency: 'EUR' }}
 					</p>
 				</div>
 				<div class="costTotal costRow">
 					<p class="label" i18n>Total Setup Cost:</p>
 					<p class="total">
-						{{
-						job?.costCalculation.setupCostTotal
-						| centsConverter
-						| currency : "EUR"
-						}}
+						{{ job.costCalculation.setupCostTotal | centsConverter | currency: 'EUR' }}
 					</p>
 				</div>
 
 				<h3 i18n>Print cost</h3>
-				@for (plate of job?.buildplates; track plate) {
+				@for (plate of job.buildplates; track plate.id) {
 					<div class="costRow">
 						<p class="label">{{ plate.name }}</p>
 						<p class="units">
 							{{ plate.costCalculation.printAmount }} x
-							{{
-							plate.costCalculation.totalPlateCost
-							| centsConverter
-							| currency : "EUR"
-							}}
+							{{ plate.costCalculation.totalPlateCost | centsConverter | currency: 'EUR' }}
 						</p>
 						<p class="total">
-							{{
-							plate.costCalculation.totalPrintCost
-							| centsConverter
-							| currency : "EUR"
-							}}
+							{{ plate.costCalculation.totalPrintCost | centsConverter | currency: 'EUR' }}
 						</p>
 					</div>
 				}
 				<div class="costTotal costRow">
 					<p class="label" i18n>Total Print Cost:</p>
 					<p class="total">
-						{{
-						job?.costCalculation.printCostTotal
-						| centsConverter
-						| currency : "EUR"
-						}}
+						{{ job.costCalculation.printCostTotal | centsConverter | currency: 'EUR' }}
 					</p>
 				</div>
 				<div class="costTotal costRow last">
 					<p class="label" i18n>Total Job Cost:</p>
 					<p class="total">
-						{{
-						job?.costCalculation.totalJobCost
-						| centsConverter
-						| currency : "EUR"
-						}}
+						{{ job.costCalculation.totalJobCost | centsConverter | currency: 'EUR' }}
 					</p>
 				</div>
-
-				@if (job && editJob) {
-					<div
-						class="backdrop"
-						(click)="onCloseEditor()"
-						>
-						<app-edit-job-popup
-							[job]="this.job"
-							(onClose)="onCloseEditor()"
-							(onSaved)="onSavedEditor($event)"
-						></app-edit-job-popup>
-					</div>
-				}
-
-				@if (job && plateEditor) {
-					<div
-						class="backdrop wide"
-						(click)="closePlateEditor()"
-						>
-						<app-buildplate-editor
-							[plate]="this.plateEdit"
-							[jobId]="job.id"
-							(onClose)="closePlateEditor()"
-							(onSaved)="onPlateEditorSave($event)"
-						></app-buildplate-editor>
-					</div>
-				}
-			</div>
+			</section>
 		</div>
+	}
+</div>
+
+@if (job && editJob) {
+	<div class="backdrop" (click)="onCloseEditor()">
+		<app-edit-job-popup
+			[job]="job"
+			(onClose)="onCloseEditor()"
+			(onSaved)="onSavedEditor($event)"
+		></app-edit-job-popup>
+	</div>
+}
+
+@if (job && plateEditor) {
+	<div class="backdrop wide" (click)="closePlateEditor()">
+		<app-buildplate-editor
+			[plate]="plateEdit"
+			[jobId]="job.id"
+			(onClose)="closePlateEditor()"
+			(onSaved)="onPlateEditorSave($event)"
+		></app-buildplate-editor>
+	</div>
+}

@@ -1,162 +1,102 @@
-div.divider {
-	width: 100%;
-	border-bottom: 1px solid var(--text);
-	margin: 1rem 0;
-}
-p.jobId {
-	font-weight: 200;
-	font-size: small;
-}
-p.jobName {
-	font-weight: 500;
-	font-size: xxx-large;
-}
-.recipient {
-	font-style: italic;
-	font-size: large;
-}
-.status {
-	border-radius: 0.5rem;
-	padding: 0 0.5rem;
-	background-color: var(--on-background);
-	font-size: large;
-}
-h3.platesHeading {
-	margin-bottom: 0.5rem;
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: center;
-}
-ul.plateList {
-	list-style-type: none;
-	padding: 0;
-	margin: 0;
-}
-li.plateListEntry:not(:last-child) {
-	margin-bottom: 0.5rem;
-}
-li.plateListEntry {
-	border-radius: 0.5rem;
-	padding: 0.5rem;
-	background-color: var(--on-background);
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	line-height: 1;
-	column-gap: 0.5rem;
-}
-div.plateEntryTitle {
-	flex: 1 1 auto;
-	overflow: hidden;
-}
-ul.plateEntryData {
-	width: 5rem;
-	flex: 0 0 5rem;
-	list-style-type: none;
-	padding: 0;
-}
-ul.plateEntryData li {
-	display: flex;
-	flex-direction: row;
-	column-gap: 0.5rem;
-}
-ul.plateEntryData li:not(:last-child) {
-	margin-bottom: 0.25rem;
-}
-li.plateListEntry p.name {
-	font-size: x-large;
-	font-weight: 500;
-	margin-bottom: 0.25rem;
-	display: flex;
-	flex-direction: row;
-	column-gap: 0.5rem;
-}
-li.plateListEntry p.description {
-	font-weight: 300;
-	font-size: medium;
-	overflow: hidden;
-	display: -webkit-box;
-	-webkit-line-clamp: 3;
-	line-clamp: 3;
-	-webkit-box-orient: vertical;
-	text-overflow: ellipsis;
-	word-wrap: break-word;
-}
-
-ul.bulletList {
-	list-style-type: none;
-	padding: 0;
-	font-size: medium;
-	display: flex;
-	flex-direction: row;
-	column-gap: 0.5rem;
-	margin: 0;
-}
-
-div.costRow {
-	display: flex;
-	flex-direction: row;
-	justify-content: flex-start;
-	align-items: center;
-	height: 1.5lh;
-	column-gap: 0.5rem;
-	text-align: center;
-}
-div.costRow.multi {
-	flex-direction: column;
-	justify-content: center;
+/* buildplates on the left, costs on the right */
+.columns {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 	align-items: start;
-	height: 2lh;
+	gap: 1rem;
+	margin-top: 1rem;
 }
-div.multi > div.costRow {
-	flex-direction: row;
-	justify-content: space-between;
+.back {
+	display: inline-flex;
 	align-items: center;
-	width: 100%;
+	gap: 0.3rem;
+	margin-bottom: 0.5rem;
+	color: var(--muted);
+	text-decoration: none;
 }
-div.costRow:not(:last-child) {
-	border-bottom: 1px solid var(--text);
+.plates {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.plate {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.9rem 1rem;
+	border-top: 1px solid var(--line);
+}
+.info {
+	flex: 1;
+	min-width: 0;
+}
+.description {
+	color: var(--muted);
+	font-size: 0.9rem;
+	overflow-wrap: anywhere;
+}
+.colors {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.9rem;
+	margin-top: 0.35rem;
+}
+.color {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	font-size: 0.9rem;
+}
+.cost {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	white-space: nowrap;
+}
+.actions {
+	display: flex;
+}
+.empty-plates {
+	padding: 1rem;
+	border-top: 1px solid var(--line);
 }
 
-div.costRow .label {
-	font-weight: bold;
-	text-align: start;
-	flex: 1 1 auto;
+/* cost calculation */
+.costs {
+	padding: 0 1rem;
 }
-div.costRow .units {
-	font-weight: 200;
+.costRow {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 1.5lh;
+}
+.costRow.multi {
+	flex-direction: column;
+	align-items: stretch;
+}
+.label {
+	flex: 1;
+	font-weight: 600;
+}
+.units {
 	text-align: end;
 }
-div.costRow .total {
-	font-weight: normal;
-	text-align: end;
-	min-width: 10%;
+
+@media (max-width: 60rem) {
+	.columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
-div.costTotal {
-	font-size: large;
-	font-weight: bold;
-	text-align: end;
-	justify-content: end;
-	margin-bottom: 1lh;
-	border-bottom: none !important;
-}
-div.costTotal:has(+ div.costRow) {
-	margin-bottom: unset;
-}
-div.costRow:has(+ h3) {
-	border-bottom: 0;
-	margin-bottom: 1lh;
-}
-div.costTotal .label {
-	flex: 0 0 auto;
-}
-div.costTotal .total {
-	width: unset;
-}
-div.costTotal.last {
-	font-size: larger;
-}
-div.costTotal.last .total {
-	font-weight: bold;
+@media (max-width: 35rem) {
+	.plate {
+		flex-wrap: wrap;
+	}
+	.info {
+		flex-basis: 100%;
+	}
+	.cost {
+		flex: 1;
+		align-items: flex-start;
+	}
 }

@@ -1,5 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import type {
 	Buildplate,
 	BuildplateWithColors,
@@ -11,15 +11,26 @@ import { ApiService } from 'src/app/services/api/api.service';
 import { MatIcon } from '@angular/material/icon';
 import { EditJobPopupComponent } from '../edit-job-popup/edit-job-popup.component';
 import { BuildplateEditorComponent } from '../buildplate-editor/buildplate-editor.component';
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { CentsConverter } from '../../pipes/CentsConverter/centsConverter.pipe';
+import { UuidPipe } from '../../pipes/uuid/uuid.pipe';
+import { jobStatusLabel } from '../job-status';
 
 @Component({
 	selector: 'app-job-detail',
 	templateUrl: './job-detail.component.html',
 	styleUrls: ['./job-detail.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	imports: [MatIcon, EditJobPopupComponent, BuildplateEditorComponent, CurrencyPipe, CentsConverter]
+	imports: [
+		MatIcon,
+		RouterLink,
+		EditJobPopupComponent,
+		BuildplateEditorComponent,
+		CurrencyPipe,
+		DatePipe,
+		UuidPipe,
+		CentsConverter,
+	],
 })
 export class JobDetailComponent implements OnInit {
 	constructor(
@@ -29,6 +40,8 @@ export class JobDetailComponent implements OnInit {
 	) {}
 
 	job?: JobDetail;
+
+	readonly statusLabel = jobStatusLabel;
 
 	editJob: boolean = false;
 	plateEdit: BuildplateWithColors | null = null;
@@ -45,13 +58,9 @@ export class JobDetailComponent implements OnInit {
 		}
 	}
 
-	getPrintCount(): number {
-		let sum = 0;
-
-		for (const plate of this.job?.buildplates ?? []) {
-			sum += plate.count;
-		}
-		return sum;
+	printedPercent(plate: JobDetailPlate): number {
+		if (plate.count <= 0) return 0;
+		return Math.min(100, Math.round((plate.printed / plate.count) * 100));
 	}
 	calculateTotalMass(colors: PlateColor[] = []): number {
 		let result = 0;
