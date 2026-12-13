@@ -1,16 +1,30 @@
-import { IMaterial } from '@ctypes/interfaces';
-import { Model, DataTypes } from 'sequelize';
-import type { Sequelize } from 'sequelize';
-import { BuildplateMaterial } from './buildplateMaterial';
+import type { Material as MaterialAttributes } from '@printjob/shared';
+import { DataTypes, Model, type Optional, type Sequelize } from 'sequelize';
+import type { BuildplateMaterial } from './buildplateMaterial';
+import type { Spool } from './spool';
 
-export class Material extends Model implements IMaterial {
-	public id!: string;
-	public vendor!: string;
-	public type!: string;
-	public colorName!: string;
-	public colorHex!: string;
-	public centsPerKilo!: number;
-	public buildplateMaterial?: BuildplateMaterial;
+type MaterialCreationAttributes = Optional<
+	MaterialAttributes,
+	'id' | 'vendor' | 'type' | 'colorName' | 'colorHex' | 'createdAt' | 'updatedAt'
+>;
+
+export class Material
+	extends Model<MaterialAttributes, MaterialCreationAttributes>
+	implements MaterialAttributes
+{
+	declare id: string;
+	declare vendor: string;
+	declare type: string;
+	declare colorName: string;
+	declare colorHex: string;
+	declare centsPerKilo: number;
+	declare createdAt: Date;
+	declare updatedAt: Date;
+
+	// associations, present when included
+	declare spools?: Spool[];
+	/** join row, present when included through a buildplate */
+	declare buildplateMaterial?: BuildplateMaterial;
 
 	static initModel(sequelize: Sequelize) {
 		Material.init(
@@ -44,6 +58,8 @@ export class Material extends Model implements IMaterial {
 					type: DataTypes.INTEGER,
 					allowNull: false,
 				},
+				createdAt: { type: DataTypes.DATE, allowNull: false },
+				updatedAt: { type: DataTypes.DATE, allowNull: false },
 			},
 			{ sequelize, modelName: 'material' }
 		);

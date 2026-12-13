@@ -1,10 +1,13 @@
-import { IJobCostCalculation, IPlateCostCalculation } from '@ctypes/interfaces';
+import type {
+	JobCostCalculation,
+	PlateCostCalculation,
+} from '@printjob/shared';
 import { Buildplate, BuildplateMaterial, Job, Material } from '@models';
 import { config } from '@/config';
 
 export async function calculateBuildplatePrice(
 	plate: Buildplate
-): Promise<IPlateCostCalculation> {
+): Promise<PlateCostCalculation> {
 	await plate.reload({
 		include: [
 			{ model: Material, as: 'materials' },
@@ -26,7 +29,7 @@ export async function calculateBuildplatePrice(
 
 	let totalPlateCost = matCost + timeCost + plateFixCost;
 
-	let cost: IPlateCostCalculation = {
+	let cost: PlateCostCalculation = {
 		plateId: plate.id!,
 		materialCost: matCost,
 		timeCost: timeCost,
@@ -40,7 +43,7 @@ export async function calculateBuildplatePrice(
 
 export async function calculateJobPrice(
 	job: Job
-): Promise<IJobCostCalculation> {
+): Promise<JobCostCalculation> {
 	await job.reload({
 		include: [
 			{
@@ -69,7 +72,7 @@ export async function calculateJobPrice(
 	let colorsCount = colors.size;
 	let totalSetupCost = jobSetupCost + colorsCount * costPerColor;
 
-	let cost: IJobCostCalculation = {
+	let cost: JobCostCalculation = {
 		jobId: job.id!,
 		jobSetupCost: jobSetupCost,
 		colorsCount: colorsCount,

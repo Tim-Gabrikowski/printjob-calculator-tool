@@ -1,21 +1,49 @@
-import { Model, DataTypes } from 'sequelize';
-import type { Sequelize } from 'sequelize';
-import { Material } from './material';
-import { IBuildplate, IJob, IPlateCostCalculation } from '@ctypes/interfaces';
+import type {
+	Buildplate as BuildplateRow,
+	PlateCostCalculation,
+} from '@printjob/shared';
+import { DataTypes, Model, type Optional, type Sequelize } from 'sequelize';
+import type { Job } from './job';
+import type { Material } from './material';
 import { calculateBuildplatePrice } from '@/services/priceCalculator';
 
-export class Buildplate extends Model implements IBuildplate {
-	public id?: string;
-	public name!: string;
-	public description!: string | null;
-	public count!: number;
-	public printed!: number;
-	public printTime!: number;
-	public materials?: Material[];
-	public job?: IJob;
-	public costCalculation?: IPlateCostCalculation;
+type BuildplateAttributes = BuildplateRow & {
+	/** VIRTUAL: computed by calculateCost(), not stored */
+	costCalculation?: PlateCostCalculation;
+};
 
-	public async calculateCost(): Promise<IPlateCostCalculation> {
+type BuildplateCreationAttributes = Optional<
+	BuildplateAttributes,
+	| 'id'
+	| 'jobId'
+	| 'name'
+	| 'description'
+	| 'count'
+	| 'printed'
+	| 'createdAt'
+	| 'updatedAt'
+>;
+
+export class Buildplate
+	extends Model<BuildplateAttributes, BuildplateCreationAttributes>
+	implements BuildplateAttributes
+{
+	declare id: string;
+	declare jobId: string | null;
+	declare name: string | null;
+	declare description: string | null;
+	declare count: number;
+	declare printed: number;
+	declare printTime: number;
+	declare createdAt: Date;
+	declare updatedAt: Date;
+	declare costCalculation?: PlateCostCalculation;
+
+	// associations, present when included
+	declare materials?: Material[];
+	declare job?: Job | null;
+
+	public async calculateCost(): Promise<PlateCostCalculation> {
 		let cost = await calculateBuildplatePrice(this);
 		this.costCalculation = cost;
 		return cost;
@@ -28,6 +56,11 @@ export class Buildplate extends Model implements IBuildplate {
 					type: DataTypes.UUID,
 					defaultValue: DataTypes.UUIDV4,
 					primaryKey: true,
+				},
+				// FK of Buildplate.belongsTo(Job), declared here for typing
+				jobId: {
+					type: DataTypes.UUID,
+					allowNull: true,
 				},
 				name: {
 					type: DataTypes.STRING,
@@ -51,6 +84,8 @@ export class Buildplate extends Model implements IBuildplate {
 					type: DataTypes.INTEGER,
 					allowNull: false,
 				},
+				createdAt: { type: DataTypes.DATE, allowNull: false },
+				updatedAt: { type: DataTypes.DATE, allowNull: false },
 				costCalculation: {
 					type: DataTypes.VIRTUAL,
 				},

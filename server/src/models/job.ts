@@ -1,21 +1,40 @@
-import { JobStates } from '@ctypes/enums';
-import { IJob, IJobCostCalculation } from '@ctypes/interfaces';
-import { Model, DataTypes } from 'sequelize';
-import type { Sequelize } from 'sequelize';
-import { Buildplate } from './buildplate';
+import {
+	JobStates,
+	type Job as JobRow,
+	type JobCostCalculation,
+} from '@printjob/shared';
+import { DataTypes, Model, type Optional, type Sequelize } from 'sequelize';
+import type { Buildplate } from './buildplate';
 import { calculateJobPrice } from '@/services/priceCalculator';
 
-export class Job extends Model implements IJob {
-	public id?: string;
-	public name!: string;
-	public recipient!: string;
-	public status!: JobStates;
-	public fileId?: string;
-	public buildplates?: Buildplate[];
-	public costCalculation?: IJobCostCalculation;
-	public estimatedCost?: number;
+type JobAttributes = JobRow & {
+	/** VIRTUAL: computed by calculateCost(), not stored */
+	costCalculation?: JobCostCalculation;
+};
 
-	public async calculateCost(): Promise<IJobCostCalculation> {
+type JobCreationAttributes = Optional<
+	JobAttributes,
+	'id' | 'fileId' | 'estimatedCost' | 'createdAt' | 'updatedAt'
+>;
+
+export class Job
+	extends Model<JobAttributes, JobCreationAttributes>
+	implements JobAttributes
+{
+	declare id: string;
+	declare name: string;
+	declare recipient: string;
+	declare status: JobStates;
+	declare fileId: string | null;
+	declare estimatedCost: number;
+	declare createdAt: Date;
+	declare updatedAt: Date;
+	declare costCalculation?: JobCostCalculation;
+
+	// association, present when included
+	declare buildplates?: Buildplate[];
+
+	public async calculateCost(): Promise<JobCostCalculation> {
 		let cost = await calculateJobPrice(this);
 		this.costCalculation = cost;
 		this.estimatedCost = cost.totalJobCost;
@@ -52,6 +71,8 @@ export class Job extends Model implements IJob {
 					defaultValue: 0,
 					allowNull: false,
 				},
+				createdAt: { type: DataTypes.DATE, allowNull: false },
+				updatedAt: { type: DataTypes.DATE, allowNull: false },
 				costCalculation: {
 					type: DataTypes.VIRTUAL,
 				},

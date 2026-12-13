@@ -1,13 +1,31 @@
-import { IMaterial, ISpool } from '@ctypes/interfaces';
-import { Model, DataTypes } from 'sequelize';
-import type { Sequelize } from 'sequelize';
+import type { Spool as SpoolAttributes } from '@printjob/shared';
+import { DataTypes, Model, type Optional, type Sequelize } from 'sequelize';
+import type { Material } from './material';
 
-export class Spool extends Model implements ISpool {
-	public id!: number;
-	public material?: IMaterial;
-	public fullWeight!: number;
-	public emptyWeight!: number;
-	public currentWeight!: number;
+type SpoolCreationAttributes = Optional<
+	SpoolAttributes,
+	| 'id'
+	| 'fullWeight'
+	| 'emptyWeight'
+	| 'currentWeight'
+	| 'createdAt'
+	| 'updatedAt'
+>;
+
+export class Spool
+	extends Model<SpoolAttributes, SpoolCreationAttributes>
+	implements SpoolAttributes
+{
+	declare id: number;
+	declare materialId: string | null;
+	declare fullWeight: number;
+	declare emptyWeight: number;
+	declare currentWeight: number;
+	declare createdAt: Date;
+	declare updatedAt: Date;
+
+	// association, present when included
+	declare material?: Material | null;
 
 	static initModel(sequelize: Sequelize) {
 		Spool.init(
@@ -17,6 +35,11 @@ export class Spool extends Model implements ISpool {
 					autoIncrement: true,
 					allowNull: false,
 					primaryKey: true,
+				},
+				// FK of Spool.belongsTo(Material), declared here for typing
+				materialId: {
+					type: DataTypes.UUID,
+					allowNull: true,
 				},
 				fullWeight: {
 					type: DataTypes.INTEGER,
@@ -33,6 +56,8 @@ export class Spool extends Model implements ISpool {
 					allowNull: false,
 					defaultValue: 0,
 				},
+				createdAt: { type: DataTypes.DATE, allowNull: false },
+				updatedAt: { type: DataTypes.DATE, allowNull: false },
 			},
 			{ sequelize, modelName: 'spool', initialAutoIncrement: '1111' }
 		);
