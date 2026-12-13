@@ -1,0 +1,32 @@
+{
+	"name": "@printjob/shared",
+	"version": "0.1.0",
+	"description": "Shared zod schemas, inferred types and API contracts for the printjob calculator",
+	"private": true,
+	"license": "GPL-3.0-or-later",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"watch": "tsc -p tsconfig.json --watch --preserveWatchOutput",
+		"typecheck": "tsc -p tsconfig.json --noEmit",
+		"clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+	},
+	"engines": {
+		"node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+	},
+	"dependencies": {
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"typescript": "~6.0"
+	}
+}
