@@ -11,7 +11,10 @@ app.use(cors());
 import { sequelize } from '@models';
 
 import routes from '@routes';
+import { errorHandler, notFoundHandler } from './http/errorHandler';
 app.use('/', routes);
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 const main = async () => {
 	await sequelize.sync({ alter: true });
