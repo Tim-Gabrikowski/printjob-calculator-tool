@@ -41,6 +41,15 @@
 				</select>
 				<mat-icon aria-hidden="true">expand_more</mat-icon>
 			</div>
+			<label class="field toggle">
+				<input
+					type="checkbox"
+					#hide
+					[checked]="filter.hidePaid"
+					(change)="setFilter({ hidePaid: hide.checked })"
+				/>
+				<span i18n>Hide paid</span>
+			</label>
 		</div>
 
 		@if (groups.length) {

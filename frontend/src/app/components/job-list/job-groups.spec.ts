@@ -1,7 +1,12 @@
 import { JobStates, type JobWithPlates } from '@printjob/shared';
 import { groupJobs, printProgress, type JobFilter } from './job-groups';
 
-const all: JobFilter = { search: '', status: '', sort: 'newest' };
+const all: JobFilter = {
+	search: '',
+	status: '',
+	hidePaid: false,
+	sort: 'newest',
+};
 
 function job(
 	id: string,
@@ -54,6 +59,16 @@ describe('job groups', () => {
 			['done', 1, 300],
 		]);
 		expect(ids({})).toEqual(['c', 'b', 'a']);
+	});
+
+	it('hides paid jobs, unless they are asked for', () => {
+		const paid = [job('p', 'Lamp', JobStates.PAID, 1, 100)];
+		const found = (filter: Partial<JobFilter>) =>
+			groupJobs(paid, { ...all, ...filter }).length;
+
+		expect(found({})).toBe(1);
+		expect(found({ hidePaid: true })).toBe(0);
+		expect(found({ hidePaid: true, status: JobStates.PAID })).toBe(1);
 	});
 
 	it('filters and sorts', () => {

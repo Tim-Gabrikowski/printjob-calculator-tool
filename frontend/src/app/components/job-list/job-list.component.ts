@@ -35,7 +35,12 @@ export class JobListComponent implements OnInit {
 	jobs: JobWithPlates[] = [];
 	loaded = false;
 
-	filter: JobFilter = { search: '', status: '', sort: 'newest' };
+	filter: JobFilter = {
+		search: '',
+		status: '',
+		hidePaid: true,
+		sort: 'newest',
+	};
 	groups: JobGroup[] = [];
 	/** States whose group is collapsed. */
 	collapsed = new Set<JobStates>();

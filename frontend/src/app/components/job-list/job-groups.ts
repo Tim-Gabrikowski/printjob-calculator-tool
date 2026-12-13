@@ -6,6 +6,8 @@ export interface JobFilter {
 	search: string;
 	/** A job state, or '' for all. */
 	status: JobStates | '';
+	/** Has no effect while `status` asks for a state. */
+	hidePaid: boolean;
 	sort: JobSort;
 }
 
@@ -41,7 +43,11 @@ export function printProgress(job: JobWithPlates): {
 }
 
 function matches(job: JobWithPlates, filter: JobFilter): boolean {
-	if (filter.status && job.status !== filter.status) return false;
+	if (filter.status) {
+		if (job.status !== filter.status) return false;
+	} else if (filter.hidePaid && job.status === JobStates.PAID) {
+		return false;
+	}
 
 	const text = [job.name, job.recipient, job.id].join(' ').toLowerCase();
 	// every word has to appear somewhere
