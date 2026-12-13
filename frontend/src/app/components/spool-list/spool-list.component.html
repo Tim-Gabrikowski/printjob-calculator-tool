@@ -1,7 +1,7 @@
 <div class="page">
 	<div class="page-head">
 		<h2 i18n>Materials</h2>
-		<button primary class="add" (click)="editing = null">
+		<button primary class="btn" (click)="editing = null">
 			<mat-icon aria-hidden="true">add</mat-icon>
 			<span i18n>Add spool</span>
 		</button>
@@ -65,18 +65,18 @@
 			</label>
 		</div>
 
-		<table>
+		<table class="list">
 			<thead>
 				<tr>
 					<th class="info" i18n>Filament</th>
-					<th class="remaining" i18n>Remaining</th>
+					<th class="progress-cell" i18n>Remaining</th>
 					<th class="price" i18n>Price</th>
-					<th class="actions"></th>
+					<th class="aside"></th>
 				</tr>
 			</thead>
 			@for (vendor of groups; track vendor.id) {
 				<tbody>
-					<tr class="group vendor" (click)="toggle(vendor.id)">
+					<tr class="group major" (click)="toggle(vendor.id)">
 						<th colspan="4">
 							<div class="group-title">
 								<mat-icon>{{ collapsed.has(vendor.id) ? 'chevron_right' : 'expand_more' }}</mat-icon>
@@ -90,7 +90,7 @@
 				@if (!collapsed.has(vendor.id)) {
 					@for (group of vendor.types; track group.id) {
 						<tbody>
-							<tr class="group type" (click)="toggle(group.id)">
+							<tr class="group minor" (click)="toggle(group.id)">
 								<th colspan="4">
 									<div class="group-title">
 										<mat-icon>{{ collapsed.has(group.id) ? 'chevron_right' : 'expand_more' }}</mat-icon>
@@ -102,7 +102,7 @@
 							</tr>
 							@if (!collapsed.has(group.id)) {
 								@for (spool of group.spools; track spool.id) {
-									<tr class="spool" [class.empty]="grams(spool) === 0">
+									<tr class="item" [class.empty]="grams(spool) === 0">
 										<td class="info">
 											<div class="filament">
 												<span class="sample" [style.background-color]="'#' + spool.color.hex"></span>
@@ -131,9 +131,9 @@
 												</div>
 											</div>
 										</td>
-										<td class="remaining">
+										<td class="progress-cell">
 											<div>
-												<span class="grams">{{ grams(spool) }} g</span>
+												<span class="amount">{{ grams(spool) }} g</span>
 												<span class="size">/ {{ size(spool) }} g</span>
 												<span class="percent">{{ percent(spool) }} %</span>
 											</div>
@@ -146,22 +146,22 @@
 												{{ spool.priceCents | centsConverter | currency: 'EUR' }}
 											}
 										</td>
-										<td class="actions">
+										<td class="aside">
 											<div>
 												@if (!spool.opened) {
-													<button icon title="Mark as opened" i18n-title (click)="onOpened(spool)">
+													<button class="icon-btn" title="Mark as opened" i18n-title (click)="onOpened(spool)">
 														<mat-icon>lock_open</mat-icon>
 													</button>
 												}
 												@if (spool.form === forms.REFILL) {
-													<button icon title="Put on a spool" i18n-title (click)="onMount(spool)">
+													<button class="icon-btn" title="Put on a spool" i18n-title (click)="onMount(spool)">
 														<mat-icon>album</mat-icon>
 													</button>
 												}
-												<button icon title="Edit" i18n-title (click)="editing = spool">
+												<button class="icon-btn" title="Edit" i18n-title (click)="editing = spool">
 													<mat-icon>edit</mat-icon>
 												</button>
-												<button icon class="delete" title="Delete" i18n-title (click)="onDelete(spool)">
+												<button class="icon-btn delete" title="Delete" i18n-title (click)="onDelete(spool)">
 													<mat-icon>delete</mat-icon>
 												</button>
 											</div>
@@ -175,7 +175,7 @@
 			}
 		</table>
 	} @else if (loaded) {
-		<p class="no-spools" i18n>No spools yet. Add the first one.</p>
+		<p class="empty-state" i18n>No spools yet. Add the first one.</p>
 	}
 </div>
 

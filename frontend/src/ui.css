@@ -1,0 +1,370 @@
+/* Shared building blocks of the pages: page head, buttons, form fields, lists.
+   Colors come from theme.css. styles.css sets the font weight on every element,
+   so weights have to be set on the element that holds the text. */
+
+/* page */
+.page {
+	max-width: 80rem;
+	margin: 0 auto;
+}
+.page-head {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+}
+.page-head h2 {
+	font-size: 1.8rem;
+	font-weight: 600;
+}
+.empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+	margin-top: 3rem;
+	text-align: center;
+}
+
+/* buttons */
+.btn {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.4rem;
+	box-sizing: border-box;
+	min-height: 3rem;
+	padding: 0 1.25rem;
+	border: 1px solid var(--line-strong);
+	border-radius: 0.6rem;
+	background-color: var(--control);
+	color: var(--text);
+	font-size: 1rem;
+	text-decoration: none;
+	cursor: pointer;
+}
+.btn,
+.btn * {
+	font-weight: 600;
+}
+.btn:hover {
+	background-color: var(--line);
+}
+.btn[primary] {
+	border-color: transparent;
+	background-color: var(--primary);
+	color: var(--on-primary);
+}
+.btn[primary]:hover {
+	background-color: var(--primary-hover);
+}
+.btn[disabled] {
+	opacity: 0.45;
+	background-color: var(--control);
+	cursor: not-allowed;
+}
+.btn[primary][disabled] {
+	background-color: var(--primary);
+}
+
+/* a round button with nothing but an icon */
+.icon-btn {
+	display: inline-flex;
+	flex: none;
+	justify-content: center;
+	align-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: none;
+	border-radius: 50%;
+	background-color: transparent;
+	color: var(--text);
+	cursor: pointer;
+}
+.icon-btn:hover {
+	background-color: var(--line);
+}
+.icon-btn.delete {
+	color: var(--warn);
+}
+
+/* form fields: a bordered box around an input or select */
+.field {
+	position: relative;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	min-height: 3rem;
+	border: 1px solid var(--line-strong);
+	border-radius: 0.6rem;
+	background-color: var(--control);
+}
+.field:hover {
+	border-color: var(--muted);
+}
+.field:focus-within {
+	border-color: var(--strong);
+	box-shadow: 0 0 0 3px var(--focus-ring);
+}
+.field input:not([type='checkbox']),
+.field select {
+	align-self: stretch;
+	width: 100%;
+	min-width: 0;
+	padding: 0 1rem;
+	border: none;
+	outline: none;
+	background: none;
+	color: var(--text);
+	font-size: 1rem;
+}
+.field > mat-icon {
+	flex: none;
+	color: var(--muted);
+}
+.field.search > mat-icon {
+	margin-left: 0.9rem;
+}
+.field.search input:not([type='checkbox']) {
+	padding-left: 0.5rem;
+}
+.field.select select {
+	padding-right: 2.75rem;
+	text-overflow: ellipsis;
+}
+.field.select > mat-icon {
+	position: absolute;
+	right: 0.75rem;
+	color: var(--text);
+	pointer-events: none;
+}
+.field.toggle {
+	gap: 0.6rem;
+	padding: 0 1rem;
+	cursor: pointer;
+}
+.field.toggle input {
+	width: 1.2rem;
+	height: 1.2rem;
+	margin: 0;
+	accent-color: var(--strong);
+}
+
+/* the search and filter bar above a list */
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin: 1rem 0;
+}
+.filters .search {
+	flex: 1 1 18rem;
+}
+.filters .select {
+	flex: 0 1 14rem;
+}
+
+/* list: a table with group headers and multi-line rows */
+.list {
+	width: 100%;
+	border: 1px solid var(--line);
+	border-radius: 0.8rem;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+	background-color: var(--surface);
+}
+.list th,
+.list td {
+	padding: 0.7rem 1rem;
+	border-bottom: 1px solid var(--line);
+	text-align: left;
+}
+.list tbody:last-child tr:last-child > * {
+	border-bottom: none;
+}
+.list thead th {
+	color: var(--muted);
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+.list .progress-cell {
+	width: 15rem;
+}
+.list .price {
+	width: 7rem;
+	text-align: right;
+	white-space: nowrap;
+}
+
+/* group headers, in two levels */
+.list .group {
+	cursor: pointer;
+}
+.group-title {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+.group-title mat-icon {
+	flex: none;
+}
+.group-name {
+	font-weight: 600;
+}
+.group-title .total {
+	color: var(--muted);
+	font-weight: 400;
+}
+.list .group.major th {
+	padding-top: 1rem;
+	padding-bottom: 1rem;
+	background-color: var(--tint);
+	box-shadow: inset 5px 0 0 var(--strong);
+}
+.group.major .group-name {
+	font-size: 1.45rem;
+	font-weight: 700;
+}
+.list .group.minor th {
+	padding-left: 2rem;
+	background-color: color-mix(in srgb, var(--text) 9%, var(--surface));
+}
+.group.minor .group-name {
+	font-size: 1.15rem;
+}
+
+/* one row */
+.list .item:hover {
+	background-color: color-mix(in srgb, var(--text) 5%, transparent);
+}
+.title,
+.details {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	column-gap: 0.5rem;
+}
+.title .name {
+	margin-right: 0.25rem;
+	font-size: 1.1rem;
+	font-weight: 500;
+}
+.details {
+	margin-top: 0.25rem;
+}
+.details span {
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+.details > span + span::before {
+	content: '·';
+	margin-right: 0.5rem;
+}
+
+/* small labels */
+.count {
+	min-width: 1.6rem;
+	padding: 0.1rem 0.4rem;
+	border-radius: 1rem;
+	background-color: var(--line);
+	text-align: center;
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+.tag {
+	padding: 0 0.45rem;
+	border: 1px solid var(--line);
+	border-radius: 0.35rem;
+	color: var(--muted);
+	font-size: 0.75rem;
+	font-weight: 400;
+}
+
+/* "value / size" above a bar */
+.amount {
+	font-size: 1.1rem;
+	font-weight: 500;
+}
+.size,
+.percent {
+	color: var(--muted);
+	font-size: 0.85rem;
+}
+.size {
+	margin-left: 0.25rem;
+}
+.percent {
+	float: right;
+}
+.bar {
+	height: 0.5rem;
+	margin-top: 0.4rem;
+	border-radius: 0.25rem;
+	overflow: hidden;
+	background-color: var(--line);
+}
+.bar div {
+	height: 100%;
+	background-color: var(--strong);
+}
+
+/* narrow screens: each row becomes a card with the progress, the price and the
+   side column below its name */
+@media (max-width: 50rem) {
+	.filters .search,
+	.filters .select {
+		flex: 1 1 100%;
+	}
+	.list,
+	.list tbody {
+		display: block;
+	}
+	.list thead {
+		display: none;
+	}
+	.list .group,
+	.list .group th {
+		display: block;
+	}
+	.list .group.minor th {
+		padding-left: 1.25rem;
+	}
+	.list tbody:last-child tr:last-child {
+		border-bottom: none;
+	}
+	.list .item {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		grid-template-areas:
+			'info info'
+			'progress progress'
+			'price aside';
+		row-gap: 0.6rem;
+		padding: 0.75rem;
+		border-bottom: 1px solid var(--line);
+	}
+	.list .item td {
+		padding: 0;
+		border: none;
+	}
+	.list .item .info {
+		grid-area: info;
+	}
+	.list .item .progress-cell {
+		grid-area: progress;
+		width: auto;
+	}
+	.list .item .price {
+		grid-area: price;
+		align-self: center;
+		width: auto;
+		text-align: left;
+	}
+	.list .item .aside {
+		grid-area: aside;
+		width: auto;
+	}
+}

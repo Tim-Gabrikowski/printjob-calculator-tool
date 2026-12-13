@@ -22,7 +22,7 @@ import {
 @Component({
 	selector: 'app-spool-list',
 	templateUrl: './spool-list.component.html',
-	styleUrls: ['./spool-list.component.css', './spool-list-toolbar.css'],
+	styleUrls: ['./spool-list.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [CurrencyPipe, CentsConverter, MatIcon, SpoolFormPopupComponent],
 })
