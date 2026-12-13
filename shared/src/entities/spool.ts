@@ -39,7 +39,7 @@ export const SpoolCreateSchema = SpoolSchema.omit(generatedKeys)
 		priceCents: true,
 		location: true,
 	})
-	.extend({ quantity: z.int().min(1).max(100).optional() });
+	.extend({ quantity: z.int().optional() });
 
 export const SpoolUpdateSchema = SpoolSchema.pick({
 	colorId: true,
