@@ -7,7 +7,9 @@ how to add or change things, and the traps that fail silently.
 
 A tool to manage 3D print jobs and calculate their cost. A **job** (for a
 recipient) has **buildplates**; each buildplate uses an amount of one or more
-**materials**; physical **spools** of a material are tracked with their weight.
+filament **colors**; physical **spools** of a color are tracked with their
+weight and price. The colors come from a **catalog**: vendor → filament type →
+color.
 
 ## Layout
 
@@ -32,7 +34,8 @@ server/src
   models/                 Sequelize models; associations in models/index.ts
   routes/                 one router per resource, mounted in routes/index.ts
   http/                   route() helper, error classes, error handler
-  services/               priceCalculator.ts
+  services/               priceCalculator.ts, catalogImporter.ts
+server/data/catalog.json  vendors, filament types and colors
 frontend/src/app
   services/api/           api-client.service.ts, api.service.ts, api-errors.ts
   components/             UI
@@ -72,26 +75,66 @@ the change. There are no server tests.
 ## Data and units
 
 ```
-Job 1──* Buildplate *──* Material 1──* Spool
-                    (join: buildplateMaterials, with `amount`)
+Vendor 1──* FilamentType 1──* FilamentColor 1──* Spool
+Job 1──* Buildplate *──* FilamentColor
+                    (join: buildplateColors, with `amount`)
 ```
 
-- Money is in **cents** (`centsPerKilo`, `estimatedCost`, all cost fields).
-- `amount` and spool weights are in **grams**, `printTime` is in **minutes**.
+- Money is in **cents** (`centsPerKilo`, `priceCents`, `estimatedCost`, all cost
+  fields).
+- `amount` and all weights are in **grams**, `printTime` is in **minutes**.
+- Spool weights are **gross**, as on a scale: filament left is
+  `currentWeight - emptyWeight`, spool size is `fullWeight - emptyWeight`.
+- A spool is a `spool` or a `refill` (no spool of its own). `POST
+  /spools/:id/mount` turns a refill into a spool and keeps the filament grams.
 - Ids are UUIDs, except spool ids (integers starting at 1111).
 - Job status: `queued`, `printing`, `done`, `paid` (`shared/src/enums.ts`).
 
 Cost (`server/src/services/priceCalculator.ts`):
 
 ```
-plate  = sum(centsPerKilo / 1000 * amount) + printTime * minutePrintCost + plateFixCost
-job    = sum(plate * count) + jobSetupCost + distinct materials * colorFixCost
+plate  = sum(centsPerGram(color) * amount) + printTime * minutePrintCost + plateFixCost
+job    = sum(plate * count) + jobSetupCost + distinct colors * colorFixCost
 ```
+
+`centsPerGram` is the sum of `priceCents` over the sum of spool sizes, for the
+spools of the color that have a price. Without any it is the catalog's
+`centsPerKilo / 1000`. So a job's cost can change when spools are added or
+deleted.
 
 The factors are stored in `server/config/settings.json` (not in git; defaults
 in `server/src/config.ts`). `job.estimatedCost` is the rounded total, saved
 when a job is opened or updated, so the job list can show an older value.
 Calculated costs can contain fractions of a cent.
+
+## The filament catalog
+
+`server/data/catalog.json` is the only source of vendors, types and colors; the
+API is read-only for them (`GET /catalog`). The server imports it on every
+start, so **restart after editing it**.
+
+```json
+{ "vendors": [ {
+	"name": "Bambu Lab",
+	"weights": { "net": 1000, "spool": 250, "refill": 40 },
+	"types": [ {
+		"name": "PLA Basic",
+		"centsPerKilo": 2000,
+		"colors": [ { "name": "Red (10200)", "hex": "C12E1F" } ]
+	} ]
+} ] }
+```
+
+- `weights`: filament on a new spool, and the empty weight of a spool and of a
+  refill. Set per vendor; a type may override single values.
+- Entries are matched by `key`, which defaults to `name`. **To rename an entry,
+  add `"key": "<old name>"`**, or it becomes a new entry and the spools stay on
+  the old one.
+- Removed entries are marked `discontinued`, never deleted. They are not offered
+  in dropdowns but still shown where they are used.
+- An invalid file (unknown property, duplicate key) stops the server start.
+- A new property needs `entities/catalog.ts`, the entity and model, and
+  `services/catalogImporter.ts`.
 
 ## The API contract system
 
@@ -102,10 +145,10 @@ Server and frontend import the same objects from `contracts`.
 ```ts
 update: contract({
 	method: 'PATCH',
-	path: '/materials/:id',
-	params: IdParamsSchema,
-	body: MaterialUpdateSchema,
-	response: MaterialSchema,
+	path: '/spools/:id',
+	params: SpoolIdParamsSchema,
+	body: SpoolUpdateSchema,
+	response: SpoolDetailSchema,
 }),
 ```
 
@@ -144,30 +187,30 @@ deletes return `204`.
 
 ## How to add an endpoint
 
-The example below (spools of one material) is **not** in the code; it shows
-the steps.
+The example below (spools of one color) is **not** in the code; it shows the
+steps.
 
 1. Add the contract to its group in `shared/src/api/contracts.ts`:
    ```ts
-   spools: contract({
+   byColor: contract({
    	method: 'GET',
-   	path: '/materials/:id/spools',
+   	path: '/colors/:id/spools',
    	params: IdParamsSchema,
    	response: z.array(SpoolSchema),
    }),
    ```
 2. Build shared (`npm run build` in `shared/`, or have `watch` running).
-3. Add the handler in `server/src/routes/materials.ts`:
+3. Add the handler in `server/src/routes/spools.ts`:
    ```ts
-   route(router, api.spools, async ({ params }) => {
-   	await findMaterial(params.id); // throws NotFoundError
-   	return Spool.findAll({ where: { materialId: params.id } });
+   route(router, api.byColor, async ({ params }) => {
+   	await findColor(params.id); // throws NotFoundError
+   	return Spool.findAll({ where: { colorId: params.id } });
    });
    ```
 4. Add a method to `frontend/src/app/services/api/api.service.ts`:
    ```ts
-   getMaterialSpools(id: string): Promise<Spool[]> {
-   	return this.client.request(contracts.materials.spools, { params: { id } });
+   getColorSpools(id: string): Promise<Spool[]> {
+   	return this.client.request(contracts.spools.byColor, { params: { id } });
    }
    ```
 5. Call it from a component.
@@ -219,8 +262,10 @@ Missing one of these usually gives no compile error.
   putting them in such a field.
 - **Path and query values are strings**; use `z.coerce` for numbers
   (`SpoolIdParamsSchema`). No endpoint uses `query` yet, so it is untested.
-- **Route order:** all routers share `/`. Register `/materials/stats` before
-  `/materials/:id`.
+- **Route order:** all routers share `/`. Register `/spools/stats` before
+  `/spools/:id`.
+- **Unique columns:** declare them as named `indexes` on the model. Column-level
+  `unique: true` adds another index on every `sync({ alter: true })`.
 - **Never call `res.json()` in a handler**; return the data.
 - **Text inputs give strings.** Convert with `Number()` before sending.
 - **zod:** in `shared/` write `import * as z from 'zod'` (a named import puts

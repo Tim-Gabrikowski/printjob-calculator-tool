@@ -5,6 +5,14 @@ Simple tool to manage PrintJobs and calculate their cost
 **Developing?** Read [AGENTS.md](AGENTS.md): structure, setup, how the API
 contracts work, how to add routes and fields, and known traps.
 
+## Filament catalog
+
+Vendors, material types and colors (with prices and spool weights) are
+maintained in [server/data/catalog.json](server/data/catalog.json). Restart the
+server after editing it; the format is described in
+[AGENTS.md](AGENTS.md#the-filament-catalog). The entries in the repository are
+examples: check their weights, prices and color values.
+
 ## Notes
 
 Simple notes for me
