@@ -1,4 +1,4 @@
-import { JobStates } from './enums';
+import { JobStates } from './enums.js';
 
 export interface IJob {
 	id?: string;
