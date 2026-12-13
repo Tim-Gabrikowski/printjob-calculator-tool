@@ -7,6 +7,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'app-material-list',
 	templateUrl: './material-list.component.html',
 	styleUrls: ['./material-list.component.css'],
+	standalone: false
 })
 export class MaterialListComponent {
 	constructor(

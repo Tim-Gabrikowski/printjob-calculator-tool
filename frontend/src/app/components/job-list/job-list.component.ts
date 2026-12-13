@@ -7,6 +7,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'app-job-list',
 	templateUrl: './job-list.component.html',
 	styleUrls: ['./job-list.component.css'],
+	standalone: false
 })
 export class JobListComponent implements OnInit {
 	constructor(private api: ApiService, private router: Router) {}

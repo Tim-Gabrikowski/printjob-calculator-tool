@@ -2,6 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
 	name: 'uuid',
+	standalone: false
 })
 export class UuidPipe implements PipeTransform {
 	transform(

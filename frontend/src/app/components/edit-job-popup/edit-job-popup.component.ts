@@ -9,6 +9,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'app-edit-job-popup',
 	templateUrl: './edit-job-popup.component.html',
 	styleUrls: ['./edit-job-popup.component.css'],
+	standalone: false
 })
 export class EditJobPopupComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();

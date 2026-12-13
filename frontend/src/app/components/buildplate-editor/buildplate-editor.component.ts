@@ -7,6 +7,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'app-buildplate-editor',
 	templateUrl: './buildplate-editor.component.html',
 	styleUrls: ['./buildplate-editor.component.css'],
+	standalone: false
 })
 export class BuildplateEditorComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();

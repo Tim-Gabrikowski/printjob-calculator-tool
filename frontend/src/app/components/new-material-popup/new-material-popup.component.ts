@@ -7,6 +7,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'app-new-material-popup',
 	templateUrl: './new-material-popup.component.html',
 	styleUrls: ['./new-material-popup.component.css'],
+	standalone: false
 })
 export class NewMaterialPopupComponent {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();

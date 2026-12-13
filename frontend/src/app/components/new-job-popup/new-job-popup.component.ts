@@ -7,6 +7,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'app-new-job-popup',
 	templateUrl: './new-job-popup.component.html',
 	styleUrls: ['./new-job-popup.component.css'],
+	standalone: false
 })
 export class NewJobPopupComponent {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();

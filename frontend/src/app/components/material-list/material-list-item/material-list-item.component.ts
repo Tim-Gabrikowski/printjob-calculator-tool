@@ -5,6 +5,7 @@ import { IMaterial } from '@ctypes/interfaces';
 	selector: '[material-list-item]',
 	templateUrl: './material-list-item.component.html',
 	styleUrls: ['./material-list-item.component.css'],
+	standalone: false
 })
 export class MaterialListItemComponent {
 	@Input() material!: IMaterial;

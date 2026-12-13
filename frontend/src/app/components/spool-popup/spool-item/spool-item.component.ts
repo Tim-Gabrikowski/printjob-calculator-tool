@@ -7,6 +7,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'spool-item',
 	templateUrl: './spool-item.component.html',
 	styleUrls: ['./spool-item.component.css'],
+	standalone: false
 })
 export class SpoolItemComponent implements OnInit {
 	@Input() spool!: ISpool;

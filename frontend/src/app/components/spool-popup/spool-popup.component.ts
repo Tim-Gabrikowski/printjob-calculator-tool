@@ -5,6 +5,7 @@ import { IMaterial, ISpool } from '@ctypes/interfaces';
 	selector: 'app-spool-popup',
 	templateUrl: './spool-popup.component.html',
 	styleUrls: ['./spool-popup.component.css'],
+	standalone: false
 })
 export class SpoolPopupComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();

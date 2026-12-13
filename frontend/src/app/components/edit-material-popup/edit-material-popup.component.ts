@@ -8,6 +8,7 @@ import { ApiService } from 'src/app/services/api/api.service';
 	selector: 'app-edit-material-popup',
 	templateUrl: './edit-material-popup.component.html',
 	styleUrls: ['./edit-material-popup.component.css'],
+	standalone: false
 })
 export class EditMaterialPopupComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();
