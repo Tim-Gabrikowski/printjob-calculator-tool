@@ -3,10 +3,16 @@
 	"version": "0.0.0",
 	"scripts": {
 		"ng": "ng",
+		"build:shared": "npm run build --prefix ../shared",
+		"prestart": "npm run build:shared",
 		"start": "ng serve --configuration dev --host 0.0.0.0 --disable-host-check",
+		"prestart-de": "npm run build:shared",
 		"start-de": "ng serve --configuration dev-de --host 0.0.0.0 --disable-host-check",
+		"prebuild": "npm run build:shared",
 		"build": "ng build --localize",
+		"prewatch": "npm run build:shared",
 		"watch": "ng build --watch --configuration dev",
+		"pretest": "npm run build:shared",
 		"test": "ng test",
 		"localize": "ng extract-i18n"
 	},
@@ -20,6 +26,7 @@
 		"@angular/material": "^22.3.3",
 		"@angular/platform-browser": "^22.3.3",
 		"@angular/router": "^22.3.3",
+		"@printjob/shared": "file:../shared",
 		"rxjs": "~7.8.2",
 		"tslib": "^2.9.1",
 		"zone.js": "~0.16.4"
