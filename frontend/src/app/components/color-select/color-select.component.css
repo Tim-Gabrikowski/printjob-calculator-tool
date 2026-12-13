@@ -1,17 +1,16 @@
+/* the look of the selects is in ui.css */
 :host {
 	display: flex;
 	flex-direction: column;
-	row-gap: 0.5lh;
+	row-gap: 0.5rem;
 	width: 100%;
-}
-/* the padding is on the trigger (styles.css), the part that opens the list */
-mat-select {
-	border: 1px solid var(--text);
-	border-radius: 5px;
-	box-sizing: border-box;
 }
 .color-row {
 	display: flex;
 	align-items: center;
-	column-gap: 0.5lh;
+	column-gap: 0.75rem;
+}
+.color-row > .swatch {
+	width: 1.5rem;
+	height: 1.5rem;
 }

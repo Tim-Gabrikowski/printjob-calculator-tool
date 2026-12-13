@@ -14,7 +14,7 @@
         <target state="translated">Name</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">9</context>
+          <context context-type="linenumber">17</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-job-popup/edit-job-popup.component.html</context>
@@ -34,7 +34,7 @@
         <target state="translated">Beschreibung</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">12</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1169959012255975041" datatype="html">
@@ -42,7 +42,15 @@
         <target state="translated">Gedruckt</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">17</context>
+          <context context-type="linenumber">32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8161473636416203602" datatype="html">
+        <source>Amount in grams</source>
+        <target state="translated">Menge in Gramm</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
+          <context context-type="linenumber">63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8177873832400820695" datatype="html">
@@ -50,7 +58,7 @@
         <target state="translated">Anzahl</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3409291462785510888" datatype="html">
@@ -58,7 +66,7 @@
         <target state="translated">Zeit (Minuten)</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">27</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3462205311031488475" datatype="html">
@@ -86,7 +94,7 @@
         <target state="translated"> speichern </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">62</context>
+          <context context-type="linenumber">96</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-job-popup/edit-job-popup.component.html</context>
@@ -98,7 +106,15 @@
         <target state="translated">Neue Platte</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.ts</context>
-          <context context-type="linenumber">98</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5479121706245329630" datatype="html">
+        <source>Set the amount to 0 to remove a material.</source>
+        <target state="translated">Menge 0 entfernt ein Material.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
+          <context context-type="linenumber">71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6022345618502579140" datatype="html">
@@ -122,7 +138,7 @@
         <target state="translated">Platte bearbeiten</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.ts</context>
-          <context context-type="linenumber">99</context>
+          <context context-type="linenumber">100</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5233371516393714022" datatype="html">
@@ -194,7 +210,7 @@
         <target state="translated">Material hinzufügen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1963704897345057094" datatype="html">
@@ -252,6 +268,10 @@
       <trans-unit id="7819314041543176992" datatype="html">
         <source>Close</source>
         <target state="translated">Schließen</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
+          <context context-type="linenumber">10</context>
+        </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-job-popup/edit-job-popup.component.html</context>
           <context context-type="linenumber">10</context>
@@ -602,7 +622,7 @@
         <target state="translated">abbrechen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">87</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>

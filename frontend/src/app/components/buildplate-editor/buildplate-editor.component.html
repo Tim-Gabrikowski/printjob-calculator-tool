@@ -1,58 +1,92 @@
 <form
+	class="dialog"
 	action=""
 	[formGroup]="plateForm"
 	(ngSubmit)="onSubmit()"
 	(click)="$event.stopPropagation()"
-	>
-	<h2>{{ heading }}</h2>
-
-	<label for="name" i18n>Name</label>
-	<input type="text" id="name" formControlName="name" />
-
-	<label for="desc" i18n>Description</label>
-	<input type="text" id="desc" formControlName="description" />
-
-	<div id="countRow">
-		<div class="in-form">
-			<label for="printed" i18n>Printed</label>
-			<input type="text" id="printed" formControlName="printed" />
-		</div>
-		<p>of</p>
-		<div class="in-form">
-			<label for="count" i18n>Count</label>
-			<input type="text" id="count" formControlName="count" />
-		</div>
+>
+	<div class="dialog-head">
+		<h2>{{ heading }}</h2>
+		<button type="button" class="icon-btn" aria-label="Close" i18n-aria-label (click)="onCancel()">
+			<mat-icon aria-hidden="true">close</mat-icon>
+		</button>
 	</div>
 
-	<label for="time" i18n>Time (minutes)</label>
-	<input type="text" id="time" formControlName="printTime" />
+	<div class="dialog-body">
+		<label class="form-field">
+			<span class="label" i18n>Name</span>
+			<span class="field">
+				<input type="text" id="name" formControlName="name" />
+			</span>
+		</label>
 
+		<label class="form-field">
+			<span class="label" i18n>Description</span>
+			<span class="field">
+				<input type="text" id="desc" formControlName="description" />
+			</span>
+		</label>
 
-	<div id="selectedMaterials">
-		@for (color of selectedColors; track color.id) {
-			<div class="material">
-				<span class="swatch" [style.background-color]="'#' + color.hex"></span>
-				<div class="mat-data">
-					<p class="name">{{ color.name }}</p>
-					<p class="vendor">{{ color.type }} ({{ color.vendor }})</p>
-				</div>
-				<input type="number" placeholder="amount" [formControl]="color.f" />
+		<div class="form-row">
+			<label class="form-field">
+				<span class="label" i18n>Printed</span>
+				<span class="field">
+					<input type="text" id="printed" inputmode="numeric" formControlName="printed" />
+				</span>
+			</label>
+			<label class="form-field">
+				<span class="label" i18n>Count</span>
+				<span class="field">
+					<input type="text" id="count" inputmode="numeric" formControlName="count" />
+				</span>
+			</label>
+			<label class="form-field">
+				<span class="label" i18n>Time (minutes)</span>
+				<span class="field">
+					<input type="text" id="time" inputmode="numeric" formControlName="printTime" />
+				</span>
+			</label>
+		</div>
+
+		@if (selectedColors.length) {
+			<div class="materials">
+				@for (color of selectedColors; track color.id) {
+					<div class="material">
+						<span class="sample" [style.background-color]="'#' + color.hex"></span>
+						<div class="text">
+							<p class="name">{{ color.name }}</p>
+							<p class="vendor">{{ color.type }} ({{ color.vendor }})</p>
+						</div>
+						<span class="field amount-field">
+							<input
+								type="number"
+								aria-label="Amount in grams"
+								i18n-aria-label
+								[formControl]="color.f"
+							/>
+							<span class="unit">g</span>
+						</span>
+					</div>
+				}
+				<p class="hint" i18n>Set the amount to 0 to remove a material.</p>
 			</div>
 		}
+
+		<div class="form-field">
+			<span class="label" i18n>Add material</span>
+			<app-color-select
+				#picker
+				[catalog]="catalog"
+				[excludedIds]="selectedIds"
+				(colorIdChange)="addColor($event); $event && picker.clear()"
+			></app-color-select>
+		</div>
 	</div>
 
-	<label i18n>Add material</label>
-	<app-color-select
-		#picker
-		[catalog]="catalog"
-		[excludedIds]="selectedIds"
-		(colorIdChange)="addColor($event); $event && picker.clear()"
-	></app-color-select>
-
-	<div class="flex-row">
-		<button class="cancel" type="reset" (click)="onCancel()" i18n>Cancel</button>
+	<div class="dialog-actions">
+		<button class="btn" type="reset" (click)="onCancel()" i18n>Cancel</button>
 		<button
-			class="create"
+			class="btn"
 			type="submit"
 			[disabled]="!this.plateForm.valid"
 			primary

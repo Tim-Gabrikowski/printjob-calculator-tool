@@ -152,6 +152,24 @@
 	accent-color: var(--strong);
 }
 
+/* the Material selects of the color picker look like the fields. Their padding
+   is on the trigger, the part that opens the list. */
+app-color-select mat-select {
+	box-sizing: border-box;
+	border: 1px solid var(--line-strong);
+	border-radius: 0.6rem;
+	background-color: var(--control);
+}
+app-color-select mat-select:focus {
+	border-color: var(--strong);
+	box-shadow: 0 0 0 3px var(--focus-ring);
+}
+app-color-select .mat-mdc-select-trigger {
+	box-sizing: border-box;
+	min-height: 3rem;
+	padding: 0 0.75rem 0 1rem;
+}
+
 /* the search and filter bar above a list */
 .filters {
 	display: flex;

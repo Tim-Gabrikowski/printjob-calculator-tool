@@ -6,6 +6,7 @@ import type {
 	CatalogVendor,
 	PlateColor,
 } from '@printjob/shared';
+import { MatIcon } from '@angular/material/icon';
 import { ApiService } from 'src/app/services/api/api.service';
 import { ColorSelectComponent } from '../color-select/color-select.component';
 
@@ -24,7 +25,7 @@ interface SelectedColor {
 	templateUrl: './buildplate-editor.component.html',
 	styleUrls: ['./buildplate-editor.component.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
-	imports: [ReactiveFormsModule, ColorSelectComponent]
+	imports: [ReactiveFormsModule, ColorSelectComponent, MatIcon]
 })
 export class BuildplateEditorComponent implements OnInit {
 	@Output() onClose: EventEmitter<any> = new EventEmitter<any>();

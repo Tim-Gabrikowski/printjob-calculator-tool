@@ -1,97 +1,41 @@
-form {
+/* the chosen materials; the rest of the dialog is in ui.css */
+.materials {
 	display: flex;
 	flex-direction: column;
-	justify-content: flex-start;
-	align-items: center;
-	row-gap: 0.5lh;
-
-	width: 400px;
-
-	background-color: var(--on-background);
-	border: 2px solid var(--text);
-	padding: 1lh;
-	border-radius: 1lh;
-
-	overflow-y: auto;
-	max-height: 90vh;
+	gap: 0.5rem;
 }
-div.in-form {
+.material {
 	display: flex;
-	flex-direction: column;
-	justify-content: center;
 	align-items: center;
+	gap: 0.75rem;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--line);
+	border-radius: 0.6rem;
 }
-#countRow {
-	display: flex;
-	flex-direction: row;
-	row-gap: 0;
-	justify-content: space-between;
-	align-items: center;
+.sample {
+	flex: none;
+	width: 2.25rem;
+	height: 2.25rem;
+	border: 1px solid var(--line-strong);
+	border-radius: 0.5rem;
 }
-
-label {
-	font-size: 1.25rem;
-	margin-top: 0.5lh;
+.text {
+	flex: 1;
+	min-width: 0;
 }
-input,
-select {
-	font-size: 1.5rem;
-	width: 75%;
+.name {
+	font-weight: 500;
 }
-.flex-row {
-	margin-top: 0.5lh;
+.vendor,
+.hint,
+.unit {
+	color: var(--muted);
+	font-size: 0.85rem;
 }
-
-button {
-	font-size: 1rem;
-	border: none;
+.amount-field {
+	flex: none;
+	width: 7rem;
 }
-#materialMenu {
-	flex: 1 1 auto;
-	display: flex;
-	flex-direction: row;
-	align-items: center;
-	justify-content: space-between;
-}
-#materialMenu > input {
-	flex: 1 1 auto;
-}
-#materialMenu > mat-icon[button] {
-	margin: 0.5rem;
-	background-color: var(--primary);
-	border-radius: 50%;
-}
-
-div#selectedMaterials {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	row-gap: 0.5lh;
-	width: 100%;
-}
-div.material {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: center;
-	width: 100%;
-	border: 1px solid var(--text);
-	padding: 0.25rem;
-	column-gap: 0.25rem;
-}
-div.material > input {
-	width: 4rem;
-}
-div.mat-data {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	flex: 1 1 auto;
-}
-div.mat-data > p {
-	margin: 0;
-}
-p.name {
-	font-weight: bold;
+.unit {
+	padding-right: 0.75rem;
 }
