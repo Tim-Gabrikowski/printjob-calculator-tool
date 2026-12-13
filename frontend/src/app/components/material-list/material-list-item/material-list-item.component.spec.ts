@@ -12,6 +12,7 @@ describe('MaterialListItemComponent', () => {
 });
     fixture = TestBed.createComponent(MaterialListItemComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('material', { id: 'm1', vendor: 'generic', type: 'PLA', colorName: 'Black', colorHex: '000000', centsPerKilo: 2000, spools: [] });
     fixture.detectChanges();
   });
 

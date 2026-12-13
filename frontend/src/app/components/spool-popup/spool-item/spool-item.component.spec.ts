@@ -12,6 +12,7 @@ describe('SpoolItemComponent', () => {
 });
     fixture = TestBed.createComponent(SpoolItemComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('spool', { id: 1, materialId: 'm1', fullWeight: 1000, emptyWeight: 200, currentWeight: 600 });
     fixture.detectChanges();
   });
 

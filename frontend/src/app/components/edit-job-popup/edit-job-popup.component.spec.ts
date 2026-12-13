@@ -12,6 +12,7 @@ describe('EditJobPopupComponent', () => {
 });
 		fixture = TestBed.createComponent(EditJobPopupComponent);
 		component = fixture.componentInstance;
+		fixture.componentRef.setInput('job', { id: 'j1', name: 'Job', recipient: 'Someone', status: 'queued' });
 		fixture.detectChanges();
 	});
 
