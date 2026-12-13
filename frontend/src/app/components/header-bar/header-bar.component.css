@@ -21,3 +21,22 @@ a {
 	color: var(--text);
 	text-decoration: none;
 }
+
+/* the header has a fixed height, so it shrinks instead of wrapping */
+@media (max-width: 40rem) {
+	:host {
+		padding: 0 0.75rem;
+		column-gap: 0.75rem;
+	}
+	h1 {
+		min-width: 0;
+		margin-right: 0;
+		overflow: hidden;
+		font-size: 1.15rem;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+	a {
+		font-size: 1rem;
+	}
+}
