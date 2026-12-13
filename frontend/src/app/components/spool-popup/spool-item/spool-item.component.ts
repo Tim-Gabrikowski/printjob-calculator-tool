@@ -23,7 +23,7 @@ export class SpoolItemComponent implements OnInit {
 		validators: [
 			Validators.required,
 			Validators.pattern('^[0-9]*$'),
-			Validators.min(1),
+			Validators.min(0),
 		],
 	});
 	fullWeightControl: FormControl<number> = new FormControl<number>(0, {
