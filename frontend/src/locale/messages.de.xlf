@@ -26,7 +26,7 @@
         <target state="translated">Noch keine Spulen. Füge die erste hinzu.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">142</context>
+          <context context-type="linenumber">178</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4902817035128594900" datatype="html">
@@ -66,7 +66,7 @@
         <target state="translated">Leere ausblenden</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">64</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2330577642930707695" datatype="html">
@@ -114,7 +114,7 @@
         <target state="translated">Als geöffnet markieren</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">117</context>
+          <context context-type="linenumber">152</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6129042537393533213" datatype="html">
@@ -153,12 +153,20 @@
           <context context-type="linenumber">15</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="579581835833054916" datatype="html">
+        <source>Filament</source>
+        <target state="translated">Filament</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">71</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="5796346241025245595" datatype="html">
         <source>Sealed</source>
         <target state="translated">Versiegelt</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">106</context>
+          <context context-type="linenumber">121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1572305220064386648" datatype="html">
@@ -166,7 +174,7 @@
         <target state="translated">Nach Restmenge sortieren</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="158816374076721379" datatype="html">
@@ -230,7 +238,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">2</context>
+          <context context-type="linenumber">3</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7804187374681156048" datatype="html">
@@ -238,7 +246,7 @@
         <target state="translated">Spule <x id="PH" equiv-text="spool.id"/> löschen?</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.ts</context>
-          <context context-type="linenumber">109</context>
+          <context context-type="linenumber">111</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7931200234920848800" datatype="html">
@@ -258,7 +266,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">126</context>
+          <context context-type="linenumber">161</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4344198134988613231" datatype="html">
@@ -294,7 +302,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">99</context>
+          <context context-type="linenumber">116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4220597719899609301" datatype="html">
@@ -318,7 +326,7 @@
         <target state="translated">Alle Typen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3768927257183755959" datatype="html">
@@ -334,7 +342,7 @@
         <target state="translated">Spule hinzufügen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">3</context>
+          <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3843563375774360598" datatype="html">
@@ -355,10 +363,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/color-select/color-select.component.html</context>
           <context context-type="linenumber">41</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9034311893377010753" datatype="html">
@@ -390,7 +394,7 @@
         <target state="translated">löschen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">129</context>
+          <context context-type="linenumber">164</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7141650034184121086" datatype="html">
@@ -398,7 +402,7 @@
         <target state="translated">Nach Farbe sortieren</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7260321776053111481" datatype="html">
@@ -418,7 +422,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">104</context>
+          <context context-type="linenumber">119</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9057039757364797976" datatype="html">
@@ -450,7 +454,7 @@
         <target state="translated">Restmenge</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="894478617140317644" datatype="html">
@@ -484,10 +488,6 @@
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
           <context context-type="linenumber">14</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">55</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="3325180562659478330" datatype="html">
         <source>name</source>
@@ -510,7 +510,7 @@
         <target state="translated">Alle Hersteller</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">17</context>
+          <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3336682057311020015" datatype="html">
@@ -545,14 +545,6 @@
           <context context-type="linenumber">7</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5911214550882917183" datatype="html">
-        <source>State</source>
-        <target state="translated">Zustand</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">57</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="5923354303687392819" datatype="html">
         <source> Name</source>
         <target state="translated"> Name</target>
@@ -574,7 +566,7 @@
         <target state="translated">Auf Spule setzen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">122</context>
+          <context context-type="linenumber">157</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6578397717654172779" datatype="html">
@@ -622,7 +614,11 @@
         <target state="translated">Suchen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">12</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="46110919926798810" datatype="html">
@@ -631,14 +627,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/not-found/not-found.component.html</context>
           <context context-type="linenumber">3</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="471816275243265264" datatype="html">
-        <source>Location</source>
-        <target state="translated">Lagerort</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8712064936296302681" datatype="html">
@@ -654,7 +642,7 @@
         <target state="translated">Preis</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8938580170884282425" datatype="html">
@@ -674,7 +662,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">97</context>
+          <context context-type="linenumber">114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6452798900262644958" datatype="html">
@@ -715,14 +703,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
           <context context-type="linenumber">9</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="6907807228975360219" datatype="html">
-        <source>Form</source>
-        <target state="translated">Form</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
-          <context context-type="linenumber">56</context>
         </context-group>
       </trans-unit>
     </body>

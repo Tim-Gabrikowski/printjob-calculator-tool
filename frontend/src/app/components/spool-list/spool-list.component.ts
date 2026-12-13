@@ -13,6 +13,7 @@ import {
 	groupSpools,
 	remainingGrams,
 	remainingPercent,
+	spoolSize,
 	type SpoolFilter,
 	type VendorGroup,
 } from './spool-groups';
@@ -21,7 +22,7 @@ import {
 @Component({
 	selector: 'app-spool-list',
 	templateUrl: './spool-list.component.html',
-	styleUrls: ['./spool-list.component.css'],
+	styleUrls: ['./spool-list.component.css', './spool-list-toolbar.css'],
 	changeDetection: ChangeDetectionStrategy.Eager,
 	imports: [CurrencyPipe, CentsConverter, MatIcon, SpoolFormPopupComponent],
 })
@@ -29,6 +30,7 @@ export class SpoolListComponent implements OnInit {
 	readonly forms = SpoolForms;
 	readonly grams = remainingGrams;
 	readonly percent = remainingPercent;
+	readonly size = spoolSize;
 
 	spools: SpoolDetail[] = [];
 	catalog: CatalogVendor[] = [];
