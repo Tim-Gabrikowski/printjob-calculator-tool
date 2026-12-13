@@ -15,7 +15,7 @@ thead tr {
 	cursor: auto;
 }
 thead tr:hover {
-	background-color: rgba(255, 255, 255, 0);
+	background-color: transparent;
 }
 td {
 	text-align: center;

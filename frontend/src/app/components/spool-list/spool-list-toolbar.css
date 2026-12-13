@@ -1,5 +1,4 @@
-/* Search, dropdowns and buttons above the list. The colors (--control,
-   --muted, --strong) are set in spool-list.component.css. */
+/* Search, dropdowns and buttons above the list. */
 .add {
 	display: flex;
 	align-items: center;
@@ -8,14 +7,14 @@
 	padding: 0 1.25rem;
 	border-color: transparent;
 	border-radius: 0.6rem;
-	color: #14120f;
+	color: var(--on-primary);
 	font-size: 1rem;
 }
 .add span {
 	font-weight: 600;
 }
 .add:hover {
-	background-color: color-mix(in srgb, var(--primary), white 25%);
+	background-color: var(--primary-hover);
 }
 .filters {
 	display: flex;

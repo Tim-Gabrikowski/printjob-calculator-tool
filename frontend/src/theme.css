@@ -1,0 +1,70 @@
+/* All colors of the app. To change the look, edit the base colors; the ones
+   further down are mixed from them and follow the light/dark switch. */
+
+/* https://www.realtimecolors.com/?colors=14120f-ebdacc-00b88a-8a6f9b-fe8d8b&fonts=Inter-Inter */
+body {
+	/* base colors, light theme */
+	--text: #040316;
+	--background: #dce0e5;
+	--on-background: #c6c8cd;
+	--primary: #a3be8c;
+	--secondary: #74355c;
+	--accent: #a8b6bd;
+	--warn: #ff0000;
+	--hover-highlight: rgba(0, 0, 0, 0.35);
+	/* text on a --primary background */
+	--on-primary: #14120f;
+	/* job states */
+	--status-queued: #7b8794;
+	--status-printing: #d08a12;
+	--status-done: #5c9440;
+	--status-paid: #3b7dc4;
+}
+body.dark-theme {
+	/* base colors, dark theme */
+	--text: #eae9fc;
+	--background: #1a1e23;
+	--on-background: #33353a;
+	--primary: #a3be8c;
+	--secondary: #74355c;
+	--accent: #425057;
+	--warn: #ff0000;
+	--hover-highlight: rgba(255, 255, 255, 0.35);
+}
+
+/* Derived colors. They have to be declared on body, where the base colors are,
+   or they would not follow the theme. */
+body {
+	--surface: color-mix(in srgb, var(--background), var(--text) 3%);
+	--control: color-mix(in srgb, var(--background), var(--text) 8%);
+	--line: color-mix(in srgb, var(--text) 14%, transparent);
+	--line-strong: color-mix(in srgb, var(--text) 35%, transparent);
+	--muted: color-mix(in srgb, var(--text) 68%, transparent);
+	--strong: color-mix(in srgb, var(--primary), var(--text) 30%);
+	--tint: color-mix(in srgb, var(--primary) 35%, var(--surface));
+	--primary-hover: color-mix(in srgb, var(--primary), var(--text) 20%);
+	--focus-ring: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+/* Angular Material selects follow the colors of the app's themes */
+body {
+	--mat-select-enabled-trigger-text-color: var(--text);
+	--mat-select-disabled-trigger-text-color: color-mix(
+		in srgb,
+		var(--text) 40%,
+		transparent
+	);
+	--mat-select-placeholder-text-color: color-mix(
+		in srgb,
+		var(--text) 60%,
+		transparent
+	);
+	--mat-select-enabled-arrow-color: var(--text);
+	--mat-select-focused-arrow-color: var(--strong);
+	--mat-select-panel-background-color: var(--on-background);
+	--mat-option-label-text-color: var(--text);
+	--mat-option-selected-state-label-text-color: var(--text);
+	--mat-option-hover-state-layer-color: var(--line);
+	--mat-option-focus-state-layer-color: var(--line);
+	--mat-option-selected-state-layer-color: var(--focus-ring);
+}

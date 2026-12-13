@@ -1,29 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap");
 /* You can add global styles to this file, and also import other style files */
 
-/* https://www.realtimecolors.com/?colors=14120f-ebdacc-00b88a-8a6f9b-fe8d8b&fonts=Inter-Inter */
+/* the colors are in theme.css */
 html {
 	font-size: 18px;
-}
-body {
-	--text: #040316;
-	--background: #dce0e5;
-	--on-background: #c6c8cd;
-	--primary: #a3be8c;
-	--secondary: #74355c;
-	--accent: #a8b6bd;
-	--warn: #ff0000;
-	--hover-highlight: rgba(0, 0, 0, 0.35);
-}
-body.dark-theme {
-	--text: #eae9fc;
-	--background: #1a1e23;
-	--on-background: #33353a;
-	--primary: #a3be8c;
-	--secondary: #74355c;
-	--accent: #425057;
-	--warn: #ff0000;
-	--hover-highlight: rgba(255, 255, 255, 0.35);
 }
 
 * {
@@ -249,25 +229,6 @@ option {
 
 option:hover {
 	background-color: var(--on-background);
-}
-
-/* Angular Material selects follow the colors of the app's themes */
-body {
-	--mat-select-enabled-trigger-text-color: var(--text);
-	--mat-select-disabled-trigger-text-color: color-mix(
-		in srgb,
-		var(--text) 40%,
-		transparent
-	);
-	--mat-select-placeholder-text-color: color-mix(
-		in srgb,
-		var(--text) 60%,
-		transparent
-	);
-	--mat-select-enabled-arrow-color: var(--text);
-	--mat-select-panel-background-color: var(--on-background);
-	--mat-option-label-text-color: var(--text);
-	--mat-option-selected-state-label-text-color: var(--text);
 }
 
 app-color-select .mat-mdc-select-trigger {

@@ -2,11 +2,6 @@
    set on the element that holds the text. */
 :host {
 	display: block;
-	--line: color-mix(in srgb, var(--text) 14%, transparent);
-	--muted: color-mix(in srgb, var(--text) 68%, transparent);
-	--surface: color-mix(in srgb, var(--background), var(--text) 3%);
-	--control: color-mix(in srgb, var(--background), var(--text) 8%);
-	--strong: color-mix(in srgb, var(--primary), var(--text) 30%);
 }
 .page {
 	max-width: 80rem;
@@ -93,7 +88,7 @@ thead th {
 .vendor th {
 	padding-top: 1rem;
 	padding-bottom: 1rem;
-	background-color: color-mix(in srgb, var(--primary) 35%, var(--surface));
+	background-color: var(--tint);
 	box-shadow: inset 5px 0 0 var(--strong);
 }
 .vendor .group-name {
