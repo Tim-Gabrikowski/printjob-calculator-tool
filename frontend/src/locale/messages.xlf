@@ -2,6 +2,13 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="8952650026526049106" datatype="html">
+        <source>Storage location</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="8953033926734869941" datatype="html">
         <source>Name</source>
         <context-group purpose="location">
@@ -11,6 +18,13 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-job-popup/edit-job-popup.component.html</context>
           <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4859508549031839560" datatype="html">
+        <source>No spools yet. Add the first one.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4902817035128594900" datatype="html">
@@ -41,63 +55,61 @@
           <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="3462205311031488475" datatype="html">
+        <source>Hide empty</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="2330577642930707695" datatype="html">
         <source> Cancel </source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">62</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-job-popup/edit-job-popup.component.html</context>
-          <context context-type="linenumber">23</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">26</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/new-job-popup/new-job-popup.component.html</context>
-          <context context-type="linenumber">16</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/new-material-popup/new-material-popup.component.html</context>
-          <context context-type="linenumber">25</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3620188369327429839" datatype="html">
         <source> Save </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
-          <context context-type="linenumber">71</context>
+          <context context-type="linenumber">62</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/edit-job-popup/edit-job-popup.component.html</context>
-          <context context-type="linenumber">32</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5395181210570146653" datatype="html">
         <source>New Plate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.ts</context>
-          <context context-type="linenumber">85</context>
+          <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6022345618502579140" datatype="html">
+        <source>Full (g)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6076291900172649881" datatype="html">
+        <source>Mark as opened</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">117</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6129042537393533213" datatype="html">
         <source>Edit Plate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.ts</context>
-          <context context-type="linenumber">86</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="782334016309261646" datatype="html">
-        <source>Detail Bar</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/detail-bar/detail-bar.component.html</context>
-          <context context-type="linenumber">1</context>
+          <context context-type="linenumber">99</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5233371516393714022" datatype="html">
@@ -125,66 +137,36 @@
           <context context-type="linenumber">15</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="4531647578109337510" datatype="html">
-        <source>Edit Material</source>
+      <trans-unit id="5796346241025245595" datatype="html">
+        <source>Sealed</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
-          <context context-type="linenumber">7</context>
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">106</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1572305220064386648" datatype="html">
+        <source>Sort by remaining</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="158816374076721379" datatype="html">
         <source>Vendor</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
-          <context context-type="linenumber">9</context>
+          <context context-type="sourcefile">src/app/components/color-select/color-select.component.html</context>
+          <context context-type="linenumber">4</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/new-material-popup/new-material-popup.component.html</context>
-          <context context-type="linenumber">9</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="8650499415827640724" datatype="html">
-        <source>Type</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
-          <context context-type="linenumber">12</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/new-material-popup/new-material-popup.component.html</context>
-          <context context-type="linenumber">12</context>
+          <context context-type="sourcefile">src/app/components/color-select/color-select.component.html</context>
+          <context context-type="linenumber">6</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="4725644845595363169" datatype="html">
-        <source>Color Name</source>
+      <trans-unit id="195963474117143295" datatype="html">
+        <source>Add material</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
-          <context context-type="linenumber">15</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/new-material-popup/new-material-popup.component.html</context>
-          <context context-type="linenumber">15</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="5735373766443442650" datatype="html">
-        <source>Color HEX</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
-          <context context-type="linenumber">18</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/new-material-popup/new-material-popup.component.html</context>
-          <context context-type="linenumber">18</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="4389252663356665623" datatype="html">
-        <source>Cost per Kilo (€/Kg)</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/edit-material-popup/edit-material-popup.component.html</context>
-          <context context-type="linenumber">21</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/new-material-popup/new-material-popup.component.html</context>
-          <context context-type="linenumber">21</context>
+          <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1097389982787111158" datatype="html">
@@ -205,7 +187,7 @@
         <source>Jobs</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/header-bar/header-bar.component.html</context>
-          <context context-type="linenumber">2</context>
+          <context context-type="linenumber">3</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8202823632549406810" datatype="html">
@@ -215,8 +197,15 @@
           <context context-type="linenumber">3</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
           <context context-type="linenumber">2</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7804187374681156048" datatype="html">
+        <source>Delete spool <x id="PH" equiv-text="spool.id"/>?</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.ts</context>
+          <context context-type="linenumber">109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7931200234920848800" datatype="html">
@@ -232,6 +221,10 @@
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
           <context context-type="linenumber">3</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">126</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="4344198134988613231" datatype="html">
         <source>Buildplates (<x id="INTERPOLATION" equiv-text="{{ job?.buildplates?.length }}"/>):</source>
@@ -240,74 +233,174 @@
           <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4388492516943801225" datatype="html">
+        <source>Current (g)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="4118605762421602340" datatype="html">
         <source> edit </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="41225979143676993" datatype="html">
+        <source>Spool</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4220597719899609301" datatype="html">
+        <source>Edit spool <x id="INTERPOLATION" equiv-text="{{ spool.id }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4238677993852340715" datatype="html">
+        <source>Empty (g)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">45</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="424356320420294719" datatype="html">
+        <source>All types</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3768927257183755959" datatype="html">
+        <source>Save</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">78</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3843317712823412301" datatype="html">
+        <source>Add spool</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">3</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3843563375774360598" datatype="html">
         <source>Cost per Plate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="9011959596901584887" datatype="html">
+        <source>Color</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/color-select/color-select.component.html</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/color-select/color-select.component.html</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
           <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9034311893377010753" datatype="html">
-        <source> <x id="INTERPOLATION" equiv-text="{{ plate.costCalculation?.plateFixCost | centsConverter | currency : &quot;EUR&quot; }}"/> (fix) + <x id="INTERPOLATION_1" equiv-text="{{ plate.costCalculation?.materialCost | centsConverter | currency : &quot;EUR&quot; }}"/> (material) + <x id="INTERPOLATION_2" equiv-text="{{ plate.costCalculation?.timeCost | centsConverter | currency : &quot;EUR&quot; }}"/> (time) </source>
+        <source> <x id="INTERPOLATION" equiv-text="{{ plate.costCalculation.plateFixCost | centsConverter | currency : &quot;EUR&quot; }}"/> (fix) + <x id="INTERPOLATION_1" equiv-text="{{ plate.costCalculation.materialCost | centsConverter | currency : &quot;EUR&quot; }}"/> (material) + <x id="INTERPOLATION_2" equiv-text="{{ plate.costCalculation.timeCost | centsConverter | currency : &quot;EUR&quot; }}"/> (time) </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">62</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2711327727378610975" datatype="html">
         <source>Base cost</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">87</context>
+          <context context-type="linenumber">91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6492831808763156510" datatype="html">
         <source>Setup</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">89</context>
+          <context context-type="linenumber">93</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7022070615528435141" datatype="html">
+        <source>Delete</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7141650034184121086" datatype="html">
+        <source>Sort by color</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7260321776053111481" datatype="html">
         <source>Color supply</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">107</context>
+          <context context-type="linenumber">111</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7287078438578844087" datatype="html">
+        <source>Opened</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">39</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">104</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9057039757364797976" datatype="html">
         <source>Total Setup Cost:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">125</context>
+          <context context-type="linenumber">129</context>
         </context-group>
       </trans-unit>
       <trans-unit id="647655278357340549" datatype="html">
         <source>Print cost</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">135</context>
+          <context context-type="linenumber">139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9200564459096443114" datatype="html">
         <source>Total Print Cost:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">155</context>
+          <context context-type="linenumber">161</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="991066160113599649" datatype="html">
+        <source>Remaining</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="894478617140317644" datatype="html">
         <source>Total Job Cost:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-detail/job-detail.component.html</context>
-          <context context-type="linenumber">165</context>
+          <context context-type="linenumber">171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6152254006736167834" datatype="html">
@@ -321,78 +414,60 @@
         <source>Create new</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
-          <context context-type="linenumber">31</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3625859417927520024" datatype="html">
         <source>id</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
-          <context context-type="linenumber">10</context>
+          <context context-type="linenumber">14</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
-          <context context-type="linenumber">11</context>
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3325180562659478330" datatype="html">
         <source>name</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
-          <context context-type="linenumber">11</context>
+          <context context-type="linenumber">14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1438388385491299350" datatype="html">
         <source>recipient</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
-          <context context-type="linenumber">12</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1485732315704199306" datatype="html">
+        <source>All vendors</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3336682057311020015" datatype="html">
         <source>status</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
-          <context context-type="linenumber">13</context>
+          <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8094979963789115172" datatype="html">
         <source>plates</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
-          <context context-type="linenumber">14</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8339688406057804495" datatype="html">
         <source>price</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
-          <context context-type="linenumber">15</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="7652014282800283826" datatype="html">
-        <source>vendor</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
-          <context context-type="linenumber">12</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="6537904131139019667" datatype="html">
-        <source>type</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
-          <context context-type="linenumber">13</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="8929794458901708112" datatype="html">
-        <source>color</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
-          <context context-type="linenumber">14</context>
+          <context context-type="linenumber">18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="399086570980824831" datatype="html">
@@ -400,6 +475,13 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/new-job-popup/new-job-popup.component.html</context>
           <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5911214550882917183" datatype="html">
+        <source>State</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">57</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5923354303687392819" datatype="html">
@@ -413,18 +495,14 @@
         <source> Create </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/new-job-popup/new-job-popup.component.html</context>
-          <context context-type="linenumber">25</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/new-material-popup/new-material-popup.component.html</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">26</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="8982740179632811647" datatype="html">
-        <source>New Material</source>
+      <trans-unit id="7980162445026341299" datatype="html">
+        <source>Put on a spool</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/new-material-popup/new-material-popup.component.html</context>
-          <context context-type="linenumber">7</context>
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6578397717654172779" datatype="html">
@@ -441,6 +519,35 @@
           <context context-type="linenumber">2</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2159130950882492111" datatype="html">
+        <source>Cancel</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/buildplate-editor/buildplate-editor.component.html</context>
+          <context context-type="linenumber">53</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">77</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2172600915999498614" datatype="html">
+        <source>Material type</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/color-select/color-select.component.html</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/color-select/color-select.component.html</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4580988005648117665" datatype="html">
+        <source>Search</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">12</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="46110919926798810" datatype="html">
         <source>Not even with x-ray vision.</source>
         <context-group purpose="location">
@@ -448,96 +555,78 @@
           <context context-type="linenumber">3</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="212139863966845204" datatype="html">
-        <source>Current Weight (g):</source>
+      <trans-unit id="471816275243265264" datatype="html">
+        <source>Location</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-item/spool-item.component.html</context>
-          <context context-type="linenumber">17</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="221812201021765326" datatype="html">
-        <source>Empty Weight (g):</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-item/spool-item.component.html</context>
-          <context context-type="linenumber">11</context>
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3038708546611036545" datatype="html">
         <source>Start by adding a new job</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
-          <context context-type="linenumber">30</context>
+          <context context-type="linenumber">36</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="494998423239142742" datatype="html">
-        <source>Start by adding a new material</source>
+      <trans-unit id="630720761282304778" datatype="html">
+        <source>Refill</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
           <context context-type="linenumber">35</context>
         </context-group>
-      </trans-unit>
-      <trans-unit id="518571669552400696" datatype="html">
-        <source>€/Kg</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
-          <context context-type="linenumber">16</context>
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6452798900262644958" datatype="html">
         <source>The list seems to be empty</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
-          <context context-type="linenumber">29</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7682312582629186512" datatype="html">
-        <source>Full Weight (g):</source>
+      <trans-unit id="8712064936296302681" datatype="html">
+        <source>Price per spool (€)</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-item/spool-item.component.html</context>
-          <context context-type="linenumber">14</context>
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">60</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7819314041543176992" datatype="html">
-        <source>Close</source>
+      <trans-unit id="8894377483833272091" datatype="html">
+        <source>Price</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-popup.component.html</context>
-          <context context-type="linenumber">16</context>
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8938580170884282425" datatype="html">
         <source> Create new </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/job-list/job-list.component.html</context>
-          <context context-type="linenumber">3</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
-          <context context-type="linenumber">3</context>
+          <context context-type="linenumber">5</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="8999356796621023381" datatype="html">
-        <source>Spools</source>
+      <trans-unit id="6762504134540024018" datatype="html">
+        <source>Quantity</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/material-list/material-list.component.html</context>
-          <context context-type="linenumber">17</context>
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">65</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="2627449849115918651" datatype="html">
-        <source>New Spool</source>
+      <trans-unit id="6812975232688170613" datatype="html">
+        <source>New spool</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-item/spool-item.component.html</context>
-          <context context-type="linenumber">7</context>
+          <context context-type="sourcefile">src/app/components/spool-form-popup/spool-form-popup.component.html</context>
+          <context context-type="linenumber">9</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6391827977679098782" datatype="html">
-        <source>Edit Spools for <x id="INTERPOLATION" equiv-text="{{ material.type }}"/> (<x id="INTERPOLATION_1" equiv-text="{{ material.colorName }}"/>)</source>
+      <trans-unit id="6907807228975360219" datatype="html">
+        <source>Form</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/spool-popup/spool-popup.component.html</context>
-          <context context-type="linenumber">2</context>
+          <context context-type="sourcefile">src/app/components/spool-list/spool-list.component.html</context>
+          <context context-type="linenumber">56</context>
         </context-group>
       </trans-unit>
     </body>
