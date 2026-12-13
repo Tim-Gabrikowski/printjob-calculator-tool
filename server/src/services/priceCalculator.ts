@@ -7,8 +7,9 @@ import { colorType } from '@models/includes';
 import { config } from '@/config';
 
 /**
- * Price of one gram of a color in cents: the average over its spools that have
- * a price, otherwise the list price of the catalog.
+ * Price of one gram of a color in cents: price per spool divided by the
+ * filament on a full spool. Averaged over the spools of the color that have a
+ * price, otherwise taken from the list price of a spool in the catalog.
  */
 function centsPerGram(color: FilamentColor): number {
 	let cents = 0;
@@ -19,7 +20,8 @@ function centsPerGram(color: FilamentColor): number {
 		cents += spool.priceCents;
 		grams += net;
 	}
-	return grams > 0 ? cents / grams : color.type!.centsPerKilo / 1000;
+	if (grams > 0) return cents / grams;
+	return color.type!.spoolPriceCents / color.type!.netWeight;
 }
 
 export async function calculateBuildplatePrice(

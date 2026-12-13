@@ -10,6 +10,14 @@ const WeightsSchema = z.strictObject({
 	refill: z.int(),
 });
 
+/** Cents per single spool; see FilamentTypeSchema. */
+const PricesSchema = z.strictObject({
+	spool: z.int(),
+	spoolBulk: z.int().optional(),
+	refill: z.int().optional(),
+	refillBulk: z.int().optional(),
+});
+
 /** Entries are matched by `key`, which defaults to `name`. */
 const entry = {
 	key: z.string().optional(),
@@ -24,7 +32,7 @@ export const CatalogFileSchema = z.strictObject({
 			types: z.array(
 				z.strictObject({
 					...entry,
-					centsPerKilo: z.int(),
+					prices: PricesSchema,
 					/** Overrides single weights of the vendor. */
 					weights: WeightsSchema.partial().optional(),
 					colors: z.array(

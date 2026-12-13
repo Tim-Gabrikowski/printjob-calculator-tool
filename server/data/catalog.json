@@ -6,7 +6,7 @@
 			"types": [
 				{
 					"name": "PLA Basic",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 1999, "spoolBulk": 1059, "refill": 1699, "refillBulk": 900 },
 					"colors": [
 						{ "name": "Jade White", "hex": "FFFFFF" },
 						{ "name": "Beige", "hex": "F7E6DE" },
@@ -42,7 +42,7 @@
 				},
 				{
 					"name": "PLA Matte",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 1999, "spoolBulk": 1059, "refill": 1699, "refillBulk": 900 },
 					"colors": [
 						{ "name": "Ivory White", "hex": "FFFFFF" },
 						{ "name": "Bone White", "hex": "CBC6B8" },
@@ -73,7 +73,7 @@
 				},
 				{
 					"name": "PLA Silk+",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 1999, "spoolBulk": 1059, "refill": 1699, "refillBulk": 900 },
 					"colors": [
 						{ "name": "White", "hex": "FFFFFF" },
 						{ "name": "Silver", "hex": "C8C8C8" },
@@ -92,7 +92,7 @@
 				},
 				{
 					"name": "PLA Wood",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 2799 },
 					"colors": [
 						{ "name": "White Oak", "hex": "D6CCA3" },
 						{ "name": "Ochre Yellow", "hex": "C98935" },
@@ -104,7 +104,7 @@
 				},
 				{
 					"name": "PLA Galaxy",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 2799, "spoolBulk": 1483 },
 					"colors": [
 						{ "name": "Brown", "hex": "684A43" },
 						{ "name": "Green", "hex": "3B665E" },
@@ -114,7 +114,7 @@
 				},
 				{
 					"name": "PLA Glow",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 2799, "spoolBulk": 1483 },
 					"colors": [
 						{ "name": "Glow Green", "hex": "A1FFAC" },
 						{ "name": "Glow Yellow", "hex": "F8FF80" },
@@ -125,7 +125,7 @@
 				},
 				{
 					"name": "PLA Metal",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 2799 },
 					"colors": [
 						{ "name": "Iridium Gold Metallic", "hex": "B39B84" },
 						{ "name": "Copper Brown Metallic", "hex": "AA6443" },
@@ -136,7 +136,7 @@
 				},
 				{
 					"name": "PLA Sparkle",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 2799, "spoolBulk": 1483 },
 					"colors": [
 						{ "name": "Classic Gold Sparkle", "hex": "CEA629" },
 						{ "name": "Slate Gray Sparkle", "hex": "8E9089" },
@@ -148,7 +148,7 @@
 				},
 				{
 					"name": "PETG Basic",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 1899, "spoolBulk": 1006, "refill": 1599, "refillBulk": 847 },
 					"colors": [
 						{ "name": "Red", "hex": "D6001C" },
 						{ "name": "Orange", "hex": "FF671F" },
@@ -171,7 +171,7 @@
 				},
 				{
 					"name": "PETG Matte",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 1899, "spoolBulk": 1006, "refill": 1599, "refillBulk": 847 },
 					"colors": [
 						{ "name": "Black", "hex": "000000" },
 						{ "name": "White", "hex": "FFFFFF" },
@@ -185,7 +185,7 @@
 				},
 				{
 					"name": "PETG Translucent",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 1999, "spoolBulk": 1059, "refill": 1699, "refillBulk": 900 },
 					"colors": [
 						{ "name": "Translucent Pink", "hex": "F9C1BD" },
 						{ "name": "Translucent Purple", "hex": "D6ABFF" },
@@ -199,7 +199,7 @@
 				},
 				{
 					"name": "ABS",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 1999, "spoolBulk": 1059, "refill": 1699, "refillBulk": 900 },
 					"colors": [
 						{ "name": "White", "hex": "FFFFFF" },
 						{ "name": "Desert Tan", "hex": "E8DBB7" },
@@ -223,7 +223,7 @@
 			"types": [
 				{
 					"name": "PLA Basic",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 1500 },
 					"colors": [
 						{ "name": "Black", "hex": "000000" },
 						{ "name": "White", "hex": "FFFFFF" }
@@ -231,7 +231,7 @@
 				},
 				{
 					"name": "PLA Matte",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 1500 },
 					"colors": [
 						{ "name": "Black", "hex": "000000" },
 						{ "name": "White", "hex": "FFFFFF" }
@@ -239,7 +239,7 @@
 				},
 				{
 					"name": "PLA Silk",
-					"centsPerKilo": 2000,
+					"prices": { "spool": 1500 },
 					"colors": [
 						{ "name": "Black", "hex": "000000" },
 						{ "name": "White", "hex": "FFFFFF" }

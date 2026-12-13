@@ -7,8 +7,14 @@ export const FilamentTypeSchema = z.object({
 	vendorId: UuidSchema,
 	key: z.string(),
 	name: z.string(),
-	/** List price, used while no spool of a color has a price. */
-	centsPerKilo: z.int(),
+	/**
+	 * List prices of one spool in cents. `spoolPriceCents` is also used for the
+	 * cost of a color while none of its spools has a price.
+	 */
+	spoolPriceCents: z.int(),
+	spoolBulkPriceCents: z.int().nullable(),
+	refillPriceCents: z.int().nullable(),
+	refillBulkPriceCents: z.int().nullable(),
 	/** Filament on a new spool, in grams. */
 	netWeight: z.int(),
 	/** Weight of an empty spool, in grams. */

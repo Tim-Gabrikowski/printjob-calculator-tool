@@ -26,6 +26,8 @@ const weight = () =>
 		validators: [Validators.required, Validators.min(0)],
 	});
 
+const toEuros = (cents: number | null) => (cents === null ? null : cents / 100);
+
 /** Adds new spools, or edits one if `spool` is set. */
 @Component({
 	selector: 'app-spool-form-popup',
@@ -75,7 +77,7 @@ export class SpoolFormPopupComponent implements OnInit {
 			emptyWeight: this.spool.emptyWeight,
 			fullWeight: this.spool.fullWeight,
 			currentWeight: this.spool.currentWeight,
-			price: priceCents === null ? null : priceCents / 100,
+			price: toEuros(priceCents),
 			location: location ?? '',
 		});
 	}
@@ -107,8 +109,20 @@ export class SpoolFormPopupComponent implements OnInit {
 			emptyWeight,
 			fullWeight: emptyWeight + type.netWeight,
 			currentWeight: emptyWeight + type.netWeight,
-			price: Math.round((type.centsPerKilo * type.netWeight) / 1000) / 100,
+			price: toEuros(this.listPrices.normal),
 		});
+	}
+
+	/** List prices of the chosen type, for a spool or a refill. */
+	get listPrices(): { normal: number | null; bulk: number | null } {
+		const type = this.type;
+		const refill = this.spoolForm.controls.form.value === SpoolForms.REFILL;
+		return {
+			normal: (refill ? type?.refillPriceCents : type?.spoolPriceCents) ?? null,
+			bulk:
+				(refill ? type?.refillBulkPriceCents : type?.spoolBulkPriceCents) ??
+				null,
+		};
 	}
 
 	get valid(): boolean {

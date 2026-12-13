@@ -16,7 +16,10 @@ export class FilamentType
 	declare vendorId: string;
 	declare key: string;
 	declare name: string;
-	declare centsPerKilo: number;
+	declare spoolPriceCents: number;
+	declare spoolBulkPriceCents: number | null;
+	declare refillPriceCents: number | null;
+	declare refillBulkPriceCents: number | null;
 	declare netWeight: number;
 	declare spoolWeight: number;
 	declare refillWeight: number;
@@ -40,7 +43,10 @@ export class FilamentType
 				vendorId: { type: DataTypes.UUID, allowNull: false },
 				key: { type: DataTypes.STRING, allowNull: false },
 				name: { type: DataTypes.STRING, allowNull: false },
-				centsPerKilo: { type: DataTypes.INTEGER, allowNull: false },
+				spoolPriceCents: { type: DataTypes.INTEGER, allowNull: false },
+				spoolBulkPriceCents: { type: DataTypes.INTEGER, allowNull: true },
+				refillPriceCents: { type: DataTypes.INTEGER, allowNull: true },
+				refillBulkPriceCents: { type: DataTypes.INTEGER, allowNull: true },
 				netWeight: { type: DataTypes.INTEGER, allowNull: false },
 				spoolWeight: { type: DataTypes.INTEGER, allowNull: false },
 				refillWeight: { type: DataTypes.INTEGER, allowNull: false },

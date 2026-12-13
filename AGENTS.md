@@ -80,8 +80,8 @@ Job 1──* Buildplate *──* FilamentColor
                     (join: buildplateColors, with `amount`)
 ```
 
-- Money is in **cents** (`centsPerKilo`, `priceCents`, `estimatedCost`, all cost
-  fields).
+- Money is in **cents** (`priceCents`, the list prices such as
+  `spoolPriceCents`, `estimatedCost`, all cost fields).
 - `amount` and all weights are in **grams**, `printTime` is in **minutes**.
 - Spool weights are **gross**, as on a scale: filament left is
   `currentWeight - emptyWeight`, spool size is `fullWeight - emptyWeight`.
@@ -98,9 +98,10 @@ job    = sum(plate * count) + jobSetupCost + distinct colors * colorFixCost
 ```
 
 `centsPerGram` is the sum of `priceCents` over the sum of spool sizes, for the
-spools of the color that have a price. Without any it is the catalog's
-`centsPerKilo / 1000`. So a job's cost can change when spools are added or
-deleted.
+spools of the color that have a price. Without any it is the type's list price
+of one spool, `spoolPriceCents / netWeight`; the bulk and refill prices are
+only offered in the spool form. So a job's cost can change when spools are
+added or deleted.
 
 The factors are stored in `server/config/settings.json` (not in git; defaults
 in `server/src/config.ts`). `job.estimatedCost` is the rounded total, saved
@@ -119,7 +120,7 @@ start, so **restart after editing it**.
 	"weights": { "net": 1000, "spool": 250, "refill": 40 },
 	"types": [ {
 		"name": "PLA Basic",
-		"centsPerKilo": 2000,
+		"prices": { "spool": 1999, "spoolBulk": 1499, "refill": 1699, "refillBulk": 1299 },
 		"colors": [ { "name": "Red (10200)", "hex": "C12E1F" } ]
 	} ]
 } ] }
@@ -127,6 +128,7 @@ start, so **restart after editing it**.
 
 - `weights`: filament on a new spool, and the empty weight of a spool and of a
   refill. Set per vendor; a type may override single values.
+- `prices`: cents for one spool, set per type. Only `spool` is required.
 - Entries are matched by `key`, which defaults to `name`. **To rename an entry,
   add `"key": "<old name>"`**, or it becomes a new entry and the spools stay on
   the old one.

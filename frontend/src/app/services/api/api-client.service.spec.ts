@@ -38,7 +38,10 @@ const spool = {
 		type: {
 			...entry,
 			vendorId: ID,
-			centsPerKilo: 2000,
+			spoolPriceCents: 2000,
+			spoolBulkPriceCents: null,
+			refillPriceCents: null,
+			refillBulkPriceCents: null,
 			netWeight: 1000,
 			spoolWeight: 250,
 			refillWeight: 40,
