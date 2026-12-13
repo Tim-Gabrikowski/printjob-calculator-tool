@@ -82,13 +82,13 @@
 					"builder": "@angular-devkit/build-angular:dev-server",
 					"configurations": {
 						"production": {
-							"browserTarget": "frontend:build:production"
+							"buildTarget": "frontend:build:production"
 						},
 						"dev": {
-							"browserTarget": "frontend:build:development"
+							"buildTarget": "frontend:build:development"
 						},
 						"dev-de": {
-							"browserTarget": "frontend:build:development-de"
+							"buildTarget": "frontend:build:development-de"
 						}
 					},
 					"defaultConfiguration": "dev"
