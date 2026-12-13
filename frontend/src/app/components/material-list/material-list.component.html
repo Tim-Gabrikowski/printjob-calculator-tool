@@ -1,58 +1,71 @@
 <div class="flex-row sbtw actr lh2">
 	<h2 i18n>Materials</h2>
-	<button (click)="onNewButton()" *ngIf="materials.length != 0" i18n>
+	@if (materials.length != 0) {
+		<button (click)="onNewButton()" i18n>
 		Create new
 	</button>
+	}
 </div>
 
-<table id="materials" *ngIf="materials.length != 0">
-	<thead>
-		<tr>
-			<th i18n>id</th>
-			<th i18n>vendor</th>
-			<th i18n>type</th>
-			<th i18n>color</th>
-			<th></th>
-			<th i18n>€/Kg</th>
-			<th i18n>Spools</th>
-			<th></th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr
-			*ngFor="let mat of materials"
-			material-list-item
-			[material]="mat"
-			(onEdit)="onEditMaterial(mat)"
-			(onDelete)="onDeleteMaterial(mat)"
-			(onSpool)="onSpoolMaterial(mat)"
-		></tr>
-	</tbody>
-</table>
+@if (materials.length != 0) {
+	<table id="materials">
+		<thead>
+			<tr>
+				<th i18n>id</th>
+				<th i18n>vendor</th>
+				<th i18n>type</th>
+				<th i18n>color</th>
+				<th></th>
+				<th i18n>€/Kg</th>
+				<th i18n>Spools</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@for (mat of materials; track mat) {
+				<tr
+					material-list-item
+					[material]="mat"
+					(onEdit)="onEditMaterial(mat)"
+					(onDelete)="onDeleteMaterial(mat)"
+					(onSpool)="onSpoolMaterial(mat)"
+				></tr>
+			}
+		</tbody>
+	</table>
+}
 
-<div *ngIf="materials.length == 0" id="no-material">
-	<h1 i18n>The list seems to be empty</h1>
-	<p i18n>Start by adding a new material</p>
-	<button (click)="onNewButton()" i18n>Create new</button>
-</div>
+@if (materials.length == 0) {
+	<div id="no-material">
+		<h1 i18n>The list seems to be empty</h1>
+		<p i18n>Start by adding a new material</p>
+		<button (click)="onNewButton()" i18n>Create new</button>
+	</div>
+}
 
-<div id="new-material-popup" *ngIf="newMaterial" (click)="onCloseNewPopup()">
-	<app-new-material-popup
-		(onClose)="onCloseNewPopup()"
-		(onSaved)="onSaved()"
-	></app-new-material-popup>
-</div>
-<div id="edit-material-popup" *ngIf="editMaterial" (click)="onCloseEditPopup()">
-	<app-edit-material-popup
-		[material]="editMaterial"
-		(onClose)="onCloseEditPopup()"
-		(onSaved)="onSaved()"
-	></app-edit-material-popup>
-</div>
-<div id="spool-popup" *ngIf="spoolMaterial" (click)="onCloseSpoolPopup()">
-	<app-spool-popup
-		[material]="spoolMaterial"
-		(onClose)="onCloseSpoolPopup()"
-		(onSaved)="onSaved()"
-	></app-spool-popup>
-</div>
+@if (newMaterial) {
+	<div id="new-material-popup" (click)="onCloseNewPopup()">
+		<app-new-material-popup
+			(onClose)="onCloseNewPopup()"
+			(onSaved)="onSaved()"
+		></app-new-material-popup>
+	</div>
+}
+@if (editMaterial) {
+	<div id="edit-material-popup" (click)="onCloseEditPopup()">
+		<app-edit-material-popup
+			[material]="editMaterial"
+			(onClose)="onCloseEditPopup()"
+			(onSaved)="onSaved()"
+		></app-edit-material-popup>
+	</div>
+}
+@if (spoolMaterial) {
+	<div id="spool-popup" (click)="onCloseSpoolPopup()">
+		<app-spool-popup
+			[material]="spoolMaterial"
+			(onClose)="onCloseSpoolPopup()"
+			(onSaved)="onSaved()"
+		></app-spool-popup>
+	</div>
+}

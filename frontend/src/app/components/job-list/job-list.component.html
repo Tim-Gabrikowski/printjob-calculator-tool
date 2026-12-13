@@ -1,36 +1,45 @@
 <div class="flex-row sbtw actr lh2">
 	<h2 i18n>Print Jobs</h2>
-	<button (click)="onNewButton()" *ngIf="jobs.length != 0" i18n>
+	@if (jobs.length != 0) {
+		<button (click)="onNewButton()" i18n>
 		Create new
 	</button>
+	}
 </div>
-<table id="jobs" *ngIf="jobs.length != 0">
-	<thead>
-		<tr>
-			<th i18n>id</th>
-			<th i18n>name</th>
-			<th i18n>recipient</th>
-			<th i18n>status</th>
-			<th i18n>plates</th>
-			<th i18n>price</th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr
-			*ngFor="let job of jobs"
-			job-list-item
-			[job]="job"
-			(click)="onJobListEvent(job)"
-		></tr>
-	</tbody>
-</table>
+@if (jobs.length != 0) {
+	<table id="jobs">
+		<thead>
+			<tr>
+				<th i18n>id</th>
+				<th i18n>name</th>
+				<th i18n>recipient</th>
+				<th i18n>status</th>
+				<th i18n>plates</th>
+				<th i18n>price</th>
+			</tr>
+		</thead>
+		<tbody>
+			@for (job of jobs; track job) {
+				<tr
+					job-list-item
+					[job]="job"
+					(click)="onJobListEvent(job)"
+				></tr>
+			}
+		</tbody>
+	</table>
+}
 
-<div *ngIf="jobs.length == 0" id="no-jobs">
-	<h1 i18n>The list seems to be empty</h1>
-	<p i18n>Start by adding a new job</p>
-	<button (click)="onNewButton()" i18n>Create new</button>
-</div>
+@if (jobs.length == 0) {
+	<div id="no-jobs">
+		<h1 i18n>The list seems to be empty</h1>
+		<p i18n>Start by adding a new job</p>
+		<button (click)="onNewButton()" i18n>Create new</button>
+	</div>
+}
 
-<div id="new-job-menu" *ngIf="newJob" (click)="onCloseEditor()">
-	<app-new-job-popup (onClose)="onCloseEditor()"></app-new-job-popup>
-</div>
+@if (newJob) {
+	<div id="new-job-menu" (click)="onCloseEditor()">
+		<app-new-job-popup (onClose)="onCloseEditor()"></app-new-job-popup>
+	</div>
+}
