@@ -94,6 +94,18 @@ ls`) and is not published;
 `docker compose down -v` deletes it. It starts empty, so data of a development
 database has to be imported. The schema rules under "Traps" apply to it too.
 
+`compose.traefik.yml` is the same stack behind a Traefik that runs separately:
+
+```sh
+docker compose -f compose.traefik.yml up -d
+```
+
+It needs `APP_HOST` in `.env`, and Traefik with an entrypoint `web` on the
+existing network `web`. It publishes no ports. The UI is at `http://$APP_HOST/`,
+the API at `/api` on the same host: Traefik strips the prefix, and the frontend
+gets `API_URL=/api`. It shares the project name and volumes with `compose.yaml`,
+so a change to the services belongs in both files.
+
 The images also run on their own:
 
 ```sh

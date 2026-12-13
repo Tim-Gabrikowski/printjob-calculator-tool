@@ -1,0 +1,82 @@
+# Database, server and frontend behind a separately run Traefik, which needs the
+# entrypoint "web" and the external network "web". Settings come from .env, see
+# .env.dist:  docker compose -f compose.traefik.yml up -d
+name: printjob
+
+services:
+  db:
+    image: mariadb:11.8
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-printjob}
+      MARIADB_USER: ${DB_USER:-printjob}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env, see .env.dist}
+      # the app only needs its own user
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  server:
+    image: printjob-server:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    # the server does not retry if the database is not ready
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: "3055"
+      DATABASE_HOST: db
+      DATABASE_PORT: "3306"
+      DATABASE_NAME: ${DB_NAME:-printjob}
+      DATABASE_USERNAME: ${DB_USER:-printjob}
+      DATABASE_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - server-config:/app/server/config
+    # default for the database, web for Traefik
+    networks:
+      - default
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=web"
+      - "traefik.http.routers.printjob-api.entrypoints=web"
+      - "traefik.http.routers.printjob-api.rule=Host(`${APP_HOST:?set APP_HOST in .env, see .env.dist}`) && PathPrefix(`/api`)"
+      - "traefik.http.routers.printjob-api.middlewares=printjob-api-strip"
+      # the server's routes are at /
+      - "traefik.http.middlewares.printjob-api-strip.stripprefix.prefixes=/api"
+      - "traefik.http.services.printjob-api.loadbalancer.server.port=3055"
+
+  frontend:
+    image: printjob-frontend:${TAG:-latest}
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    environment:
+      # same host as the UI
+      API_URL: /api
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=web"
+      - "traefik.http.routers.printjob-web.entrypoints=web"
+      - "traefik.http.routers.printjob-web.rule=Host(`${APP_HOST}`)"
+      - "traefik.http.services.printjob-web.loadbalancer.server.port=80"
+
+networks:
+  web:
+    external: true
+
+volumes:
+  db-data:
+  server-config:
