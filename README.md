@@ -10,8 +10,9 @@ contracts work, how to add routes and fields, and known traps.
 Vendors, material types and colors (with prices and spool weights) are
 maintained in [server/data/catalog.json](server/data/catalog.json). Restart the
 server after editing it; the format is described in
-[AGENTS.md](AGENTS.md#the-filament-catalog). The entries in the repository are
-examples: check their weights, prices and color values.
+[AGENTS.md](AGENTS.md#the-filament-catalog). The Bambu Lab colors come from
+their hex code tables, Geeetech has black and white only. All prices and spool
+weights are placeholders: check them.
 
 ## Notes
 
