@@ -8,7 +8,7 @@ import materialRouter from './materials';
 import spoolRouter from './spools';
 
 router.use('/', jobsRouter);
-router.use('/plates', platesRouter);
+router.use('/', platesRouter);
 router.use('/', materialRouter);
 router.use('/', spoolRouter);
 

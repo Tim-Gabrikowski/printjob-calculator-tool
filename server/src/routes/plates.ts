@@ -1,188 +1,112 @@
-import { Router, Request, Response } from 'express';
-import { Buildplate, Material, BuildplateMaterial, Job } from '@models';
+import { Router } from 'express';
+import { contracts } from '@printjob/shared';
+import { Buildplate, BuildplateMaterial, Job, Material } from '@models';
+import { route } from '@/http/route';
+import { NotFoundError } from '@/http/errors';
+
 const router: Router = Router();
+const api = contracts.plates;
 
-router.get('/', async (req: Request, res: Response) => {
-	let plates = await Buildplate.findAll();
-	res.send(plates);
-});
+const withMaterials = { include: [{ model: Material, as: 'materials' }] };
 
-// get Buildplate by ID
-router.get('/:id', async (req: Request, res: Response) => {
-	let id = req.params.id;
-	let plate = await Buildplate.findByPk(id, {
+async function findPlate(id: string): Promise<Buildplate> {
+	const plate = await Buildplate.findByPk(id);
+	if (!plate) throw new NotFoundError('Buildplate');
+	return plate;
+}
+
+async function findMaterial(id: string): Promise<Material> {
+	const material = await Material.findByPk(id);
+	if (!material) throw new NotFoundError('Material');
+	return material;
+}
+
+function findAssignment(buildplateId: string, materialId: string) {
+	return BuildplateMaterial.findOne({ where: { buildplateId, materialId } });
+}
+
+// list all buildplates
+route(router, api.list, async () => Buildplate.findAll());
+
+// get buildplate by ID
+route(router, api.get, async ({ params }) => {
+	const plate = await Buildplate.findByPk(params.id, {
 		include: [
 			{ model: Material, as: 'materials' },
 			{ model: Job, as: 'job' },
 		],
 	});
-
-	if (!plate) {
-		res.status(404).send();
-		return;
-	}
+	if (!plate) throw new NotFoundError('Buildplate');
 
 	await plate.calculateCost();
-
-	res.send(plate);
+	return plate;
 });
-// Create new Buildplate
-router.post('/', async (req: Request, res: Response): Promise<void> => {
-	let plate = new Buildplate({
-		name: req.body.name,
-		description: req.body.description,
-		count: req.body.count,
-		printTime: req.body.printTime,
-		totalMaterial: req.body.totalMaterial,
-		jobId: req.body.jobId,
-	});
-	await plate.save();
 
-	res.send(plate);
+// create new buildplate
+route(router, api.create, async ({ body }) => {
+	const job = await Job.findByPk(body.jobId);
+	if (!job) throw new NotFoundError('Job');
+
+	const plate = await Buildplate.create(body);
+	// reload so nullable/defaulted columns are part of the response
+	return plate.reload();
 });
+
 // edit buildplate
-router.put('/', async (req: Request, res: Response): Promise<void> => {
-	let id = req.body.id;
-	let plate = await Buildplate.findByPk(id);
+route(router, api.update, async ({ params, body }) => {
+	const plate = await findPlate(params.id);
 
-	if (!plate) {
-		res.status(404).send();
-		return;
-	}
-
-	plate.setAttributes(req.body);
+	plate.set(body);
 	await plate.save({
 		fields: ['name', 'description', 'count', 'printed', 'printTime'],
 	});
-	res.send(plate);
+	return plate;
 });
+
 // delete buildplate
-router.delete('/:id', async (req: Request, res: Response): Promise<void> => {
-	let id = req.params.id;
-	let plate = await Buildplate.findByPk(id);
-	if (!plate) {
-		res.status(404).send();
-		return;
-	}
+route(router, api.remove, async ({ params }) => {
+	const plate = await findPlate(params.id);
 	await plate.destroy();
-	res.status(200).send();
 });
-// add material to plate
-router.post(
-	'/:id/material/:mid',
-	async (req: Request, res: Response): Promise<void> => {
-		let id = req.params.id;
-		let plate = await Buildplate.findByPk(id, {
-			include: [{ model: Material, as: 'materials' }],
+
+// add material to plate (no-op if it is already assigned)
+route(router, api.addMaterial, async ({ params, body }) => {
+	const plate = await findPlate(params.id);
+	await findMaterial(params.materialId);
+
+	const assignment = await findAssignment(params.id, params.materialId);
+	if (!assignment) {
+		await BuildplateMaterial.create({
+			buildplateId: params.id,
+			materialId: params.materialId,
+			amount: body.amount,
 		});
-		if (!plate) {
-			res.status(404).send();
-			return;
-		}
-
-		let mid = req.params.mid;
-		let material = await Material.findByPk(mid);
-		if (!material) {
-			res.status(404).send();
-			return;
-		}
-
-		let pm = await BuildplateMaterial.findOne({
-			where: { buildplateId: id, materialId: mid },
-		});
-		if (pm) {
-			res.status(200).send(plate);
-			return;
-		}
-
-		let amount = req.query.amount;
-		if (amount == undefined) {
-			res.status(400).send();
-			return;
-		}
-
-		pm = new BuildplateMaterial({
-			buildplateId: id,
-			materialId: mid,
-			amount: amount,
-		});
-		await pm.save();
-		await plate.reload({ include: [{ model: Material, as: 'materials' }] });
-		res.send(plate);
 	}
-);
-// Update material amount
-router.put(
-	'/:id/material/:mid',
-	async (req: Request, res: Response): Promise<void> => {
-		let id = req.params.id;
-		let plate = await Buildplate.findByPk(id, {
-			include: [{ model: Material, as: 'materials' }],
-		});
-		if (!plate) {
-			res.status(404).send();
-			return;
-		}
+	return plate.reload(withMaterials);
+});
 
-		let mid = req.params.mid;
-		let material = await Material.findByPk(mid);
-		if (!material) {
-			res.status(404).send();
-			return;
-		}
+// update material amount
+route(router, api.updateMaterial, async ({ params, body }) => {
+	const plate = await findPlate(params.id);
+	await findMaterial(params.materialId);
 
-		let pm = await BuildplateMaterial.findOne({
-			where: { buildplateId: id, materialId: mid },
-		});
-		if (!pm) {
-			res.status(200).send(plate);
-			return;
-		}
+	const assignment = await findAssignment(params.id, params.materialId);
+	if (!assignment) throw new NotFoundError('Material assignment');
 
-		let amount = req.query.amount;
-		if (amount == undefined) {
-			res.status(400).send();
-			return;
-		}
+	assignment.amount = body.amount;
+	await assignment.save();
+	return plate.reload(withMaterials);
+});
 
-		pm.amount = Number(amount || 1);
-		await pm.save();
-		await plate.reload({ include: [{ model: Material, as: 'materials' }] });
-		res.send(plate);
-	}
-);
-// remove Material from plate
-router.delete(
-	'/:id/material/:mid',
-	async (req: Request, res: Response): Promise<void> => {
-		let id = req.params.id;
-		let plate = await Buildplate.findByPk(id, {
-			include: [{ model: Material, as: 'materials' }],
-		});
-		if (!plate) {
-			res.status(404).send();
-			return;
-		}
+// remove material from plate
+route(router, api.removeMaterial, async ({ params }) => {
+	await findPlate(params.id);
+	await findMaterial(params.materialId);
 
-		let mid = req.params.mid;
-		let material = await Material.findByPk(mid);
-		if (!material) {
-			res.status(404).send();
-			return;
-		}
+	const assignment = await findAssignment(params.id, params.materialId);
+	if (!assignment) throw new NotFoundError('Material assignment');
 
-		let pm = await BuildplateMaterial.findOne({
-			where: { buildplateId: id, materialId: mid },
-		});
-		if (!pm) {
-			res.status(404).send();
-			return;
-		}
-
-		await pm.destroy();
-
-		res.status(200).send();
-	}
-);
+	await assignment.destroy();
+});
 
 export default router;
