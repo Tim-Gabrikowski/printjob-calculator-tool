@@ -147,6 +147,22 @@
 					]
 				},
 				{
+					"name": "PLA Translucent",
+					"prices": { "spool": 1999, "spoolBulk": 1059 },
+					"colors": [
+						{ "name": "Teal", "hex": "009FA1" },
+						{ "name": "Light Jade", "hex": "96D8AF" },
+						{ "name": "Blue", "hex": "0047BB" },
+						{ "name": "Mellow Yellow", "hex": "F5DBAB" },
+						{ "name": "Purple", "hex": "8344B0" },
+						{ "name": "Cherry Pink", "hex": "F5B6CD" },
+						{ "name": "Orange", "hex": "F74E02" },
+						{ "name": "Ice Blue", "hex": "B8CDE9" },
+						{ "name": "Red", "hex": "B50011" },
+						{ "name": "Lavender", "hex": "B8ACD6" }
+					]
+				},
+				{
 					"name": "PETG Basic",
 					"prices": { "spool": 1899, "spoolBulk": 1006, "refill": 1599, "refillBulk": 847 },
 					"colors": [
@@ -226,7 +242,9 @@
 					"prices": { "spool": 1500 },
 					"colors": [
 						{ "name": "Black", "hex": "000000" },
-						{ "name": "White", "hex": "FFFFFF" }
+						{ "name": "White", "hex": "FFFFFF" },
+						{ "name": "Red", "hex": "C12E1F" },
+						{ "name": "Orange", "hex": "FFA500" }
 					]
 				},
 				{
@@ -234,7 +252,8 @@
 					"prices": { "spool": 1500 },
 					"colors": [
 						{ "name": "Black", "hex": "000000" },
-						{ "name": "White", "hex": "FFFFFF" }
+						{ "name": "White", "hex": "FFFFFF" },
+						{ "name": "Terracotta", "hex": "B15533" }
 					]
 				},
 				{
@@ -242,9 +261,36 @@
 					"prices": { "spool": 1500 },
 					"colors": [
 						{ "name": "Black", "hex": "000000" },
+						{ "name": "White", "hex": "FFFFFF" },
+						{ "name": "Copper", "hex": "B87333" }
+					]
+				}
+			]
+		},
+		{
+			"name": "Giantarm",
+			"weights": { "net": 1000, "spool": 240, "refill": 30 },
+			"types": [
+				{
+					"name": "PLA Basic",
+					"prices": { "spool": 1500 },
+					"colors": [
+						{ "name": "Black", "hex": "000000" },
+						{ "name": "White", "hex": "FFFFFF" },
+						{ "name": "Red", "hex": "C12E1F" },
+						{ "name": "Orange", "hex": "FFA500" },
+						{ "name": "Green", "hex": "00AE42"}
+					]
+				},
+				{
+					"name": "PETG Basic",
+					"prices": { "spool": 1500 },
+					"colors": [
+						{ "name": "Black", "hex": "000000" },
 						{ "name": "White", "hex": "FFFFFF" }
 					]
 				}
+				
 			]
 		}
 	]
